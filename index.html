@@ -2135,3 +2135,8 @@
   </script>
 </body>
 </html>
+<script>
+document.querySelectorAll('button[onclick*="learn"]').forEach(function(b){
+  if(!b.id) b.setAttribute('onclick',"location.href='lab.html'");
+});
+</script>
