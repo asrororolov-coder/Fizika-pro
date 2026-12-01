@@ -1,1 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Virtual laboratoriya — Fizika PRO</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#070815;--card:rgba(21,25,56,.75);--line:rgba(139,92,246,.28);--tx:#f8fafc;--mut:#94a3b8;--cy:#38bdf8;--pu:#8b5cf6;--gold:#fbbf24;--ok:#10b981;--bad:#f43f5e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh;
+background:radial-gradient(circle at 15% 8%,rgba(139,92,246,.25),transparent 40%),radial-gradient(circle at 85% 30%,rgba(56,189,248,.16),transparent 45%),var(--bg)}
+.wrap{max-width:480px;margin:0 auto;padding:14px 14px 90px}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 14px;font-weight:700;font-size:13px}
+.btn.sm{padding:8px 12px;font-size:16px}
+.go{width:100%;border:0;border-radius:16px;padding:15px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#38bdf8,#8b5cf6 60%,#d946ef);box-shadow:0 6px 24px rgba(139,92,246,.4)}
+.go:active,.btn:active{transform:scale(.97)}
+h1{font-size:22px;margin:4px 0 4px}
+.sub{font-size:12.5px;color:var(--mut);line-height:1.5;margin:0 0 14px}
+.sec{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--cy);margin:16px 2px 8px}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;width:100%;text-align:left;color:var(--tx)}
+.item .ic{font-size:26px;width:52px;height:52px;border-radius:14px;background:rgba(56,189,248,.12);display:flex;align-items:center;justify-content:center;flex:none}
+.item b{font-size:14px}.item small{display:block;color:var(--mut);font-size:11.5px;margin-top:3px;line-height:1.35}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px}
+.task{border-color:rgba(251,191,36,.4);display:flex;gap:10px;align-items:center;justify-content:space-between}
+.task small{color:var(--mut);font-size:11px}.task p{margin:3px 0 0;font-size:14px;font-weight:700;line-height:1.4}
+canvas{width:100%;display:block;border-radius:14px;background:#050612;border:1px solid rgba(56,189,248,.25)}
+.sl label{display:flex;justify-content:space-between;font-size:13px;color:#cbd5e1;margin-bottom:6px}.sl label b{color:var(--cy)}
+input[type=range]{width:100%;accent-color:#a855f7;margin:0 0 12px}
+.law{border-left:3px solid var(--gold);font-size:13px;line-height:1.7}.law i{font-family:Georgia,serif;font-size:15px}.law .t{color:var(--gold);font-weight:800}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res div{background:rgba(5,6,18,.8);border:1px solid var(--line);border-radius:14px;padding:10px;font-size:11px;color:var(--mut)}
+.res b{display:block;font:800 19px ui-monospace,Menlo,monospace;color:var(--cy);margin-top:4px}
+.fb{display:none;border-radius:14px;padding:12px;font-size:13px;line-height:1.5;margin-bottom:12px}
+.fb.ok{display:block;background:rgba(16,185,129,.15);border:1px solid var(--ok);color:#a7f3d0}
+.fb.no{display:block;background:rgba(244,63,94,.12);border:1px solid var(--bad);color:#fecdd3}
+.hide{display:none}
+.foot{text-align:center;font-size:10.5px;color:#64748b;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="list">
+  <div class="top"><a class="btn" href="index.html" style="text-decoration:none">← Orqaga</a><span id="books" class="btn">0 📚</span></div>
+  <h1>🧪 Virtual laboratoriya</h1>
+  <p class="sub">Tajribalarni ketma-ket bajaring: topshiriqni o‘qing, slayderlarni sozlang, harakatni boshlang. To‘g‘ri bajarsangiz +2 📚.</p>
+  <div id="items"></div>
+</div>
+
+<div id="lab" class="hide">
+  <div class="top">
+    <button class="btn sm" onclick="showList()">☰</button>
+    <div style="flex:1;min-width:0"><div id="l-title" style="font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><div id="l-cnt" style="font-size:11px;color:var(--mut)"></div></div>
+    <button class="btn sm" onclick="step(-1)">‹</button><button class="btn sm" onclick="step(1)">›</button>
+  </div>
+  <div class="card task"><div><small>🎯 Topshiriq · avval hisoblang, so‘ng qiymatni o‘rnating</small><p id="task"></p></div><button class="btn" onclick="newTask()">🔄 Yangisi</button></div>
+  <canvas id="cv" width="700" height="420"></canvas>
+  <div class="card" style="margin-top:12px" id="sliders"></div>
+  <button class="go" id="run" onclick="run()">▶️ Harakatni boshlash</button>
+  <div id="fb" class="fb" style="margin-top:12px"></div>
+  <div class="card law" style="margin-top:12px" id="law"></div>
+  <div class="res" id="res"></div>
+</div>
+
+<div class="foot">Fizika PRO · virtual laboratoriya</div>
+</div>
+
+<script>
+const tg=window.Telegram&&window.Telegram.WebApp; if(tg){tg.ready();tg.expand();}
+const $=id=>document.getElementById(id), W=700, H=420, G=9.8;
+const f1=n=>(Math.round(n*100)/100).toString().replace('.',',');
+
+const EXPS=[
+{id:'tez',cat:'MEXANIKA',ic:'🚗',title:'Tekis o‘zgaruvchan harakat',desc:'x–t va υ–t grafiklari jonli chiziladi',dur:3.5,
+ sl:[{k:'v0',n:'Boshlang‘ich tezlik υ₀',u:'m/s',min:0,max:20,st:1,v:4},{k:'a',n:'Tezlanish a',u:'m/s²',min:-2,max:5,st:.5,v:1}],
+ task(){const v=2+Math.floor(Math.random()*11),a=.5*(1+Math.floor(Math.random()*6)),S=v*10+a*50;
+  return{t:`Mashina 10 s da aniq ${f1(S)} m yo‘l bossin (±1 m). υ₀ va a ni tanlang.`,ok:s=>Math.abs(s.v0*10+s.a*50-S)<=1}},
+ calc(s){const x=s.v0*10+s.a*50,v=s.v0+s.a*10;return{
+  law:`<div class="t">📐 Bajarilayotgan qonun</div>Tekis o‘zgaruvchan harakatda ko‘chish<br><i>x = υ₀t + at²/2</i><br>x = ${f1(s.v0)}·10 + ${f1(s.a)}·10²/2 = <b>${f1(x)} m</b><br>Tezlik: <i>υ = υ₀ + at</i> = ${f1(s.v0)} + ${f1(s.a)}·10 = <b>${f1(v)} m/s</b>`,
+  res:[['x(10 s)',f1(x)+' m'],['υ(10 s)',f1(v)+' m/s'],['Harakat turi',s.a>0?'tezlanuvchan':s.a<0?'sekinlanuvchan':'tekis'],['Tezlanish',f1(s.a)+' m/s²']]}},
+ draw(c,s,p){const T=10,t=p*T,X=tt=>s.v0*tt+s.a*tt*tt/2,V=tt=>s.v0+s.a*tt,xf=Math.max(50,X(T),X(T/2)),sc=(W-80)/(xf*1.1);
+  c.fillStyle='#1b2142';c.fillRect(0,95,W,50);c.strokeStyle='#8b5cf6';c.setLineDash([22,16]);c.beginPath();c.moveTo(0,122);c.lineTo(W,122);c.stroke();c.setLineDash([]);
+  c.fillStyle='#94a3b8';c.font='13px sans-serif';for(let m=0;m<=xf*1.1;m+=Math.ceil(xf/5/10)*10){c.fillText(m+' m',30+m*sc,166)}
+  c.font='34px sans-serif';c.fillText('🏁',30+(X(T))*sc,98);c.fillText('🚗',20+X(t)*sc,126);
+  const gr=(x0,lab,fn,ymin,ymax)=>{const w=325,h=190,y0=200;c.strokeStyle='rgba(56,189,248,.35)';c.strokeRect(x0,y0,w,h);c.fillStyle='#94a3b8';c.font='13px sans-serif';c.fillText(lab,x0+8,y0+18);
+   c.strokeStyle='#38bdf8';c.lineWidth=3;c.beginPath();for(let i=0;i<=60;i++){const tt=T*i/60;if(tt>t+1e-9)break;const px=x0+8+(w-16)*tt/T,py=y0+h-10-(h-30)*(fn(tt)-ymin)/(ymax-ymin||1);i?c.lineTo(px,py):c.moveTo(px,py)}c.stroke();c.lineWidth=1;c.fillText('t, s',x0+w-34,y0+h-14)};
+  const vs=[V(0),V(T)],xs=[0,X(T),X(T/2)];gr(10,'x(t), m',X,Math.min(...xs,0),Math.max(...xs,1));gr(365,'υ(t), m/s',V,Math.min(...vs,0),Math.max(...vs,1));
+  c.fillStyle='#fbbf24';c.font='14px sans-serif';c.fillText('t = '+f1(t)+' s',W-90,24)}},
+{id:'tush',cat:'MEXANIKA',ic:'🍎',title:'Erkin tushish',desc:'Balandlikni tanlang, tushish vaqtini toping',dur:2.4,
+ sl:[{k:'h',n:'Balandlik h',u:'m',min:5,max:80,st:1,v:20}],
+ task(){const t=2+Math.floor(Math.random()*3),h=G*t*t/2;return{t:`Jism aniq ${t} s da yerga tushsin (g = 9,8 m/s²). Balandlikni tanlang (±1 m).`,ok:s=>Math.abs(s.h-h)<=1}},
+ calc(s){const t=Math.sqrt(2*s.h/G),v=G*t;return{
+  law:`<div class="t">📐 Bajarilayotgan qonun</div>Erkin tushish<br><i>h = gt²/2</i> ⇒ <i>t = √(2h/g)</i><br>t = √(2·${f1(s.h)}/9,8) = <b>${f1(t)} s</b><br>Yerga urilish tezligi <i>υ = gt</i> = <b>${f1(v)} m/s</b>`,
+  res:[['Tushish vaqti',f1(t)+' s'],['Oxirgi tezlik',f1(v)+' m/s'],['Balandlik',f1(s.h)+' m'],['g','9,8 m/s²']]}},
+ draw(c,s,p){const t=Math.sqrt(2*s.h/G)*p,y=s.h-G*t*t/2,top=40,bot=380;
+  c.fillStyle='#14532d';c.fillRect(0,bot+14,W,H-bot);c.strokeStyle='rgba(148,163,184,.4)';c.fillStyle='#94a3b8';c.font='13px sans-serif';
+  for(let i=0;i<=4;i++){const yy=bot-(bot-top)*i/4;c.beginPath();c.moveTo(60,yy);c.lineTo(W-60,yy);c.stroke();c.fillText(f1(s.h*i/4)+' m',8,yy+4)}
+  const py=bot-(bot-top)*Math.max(0,y)/s.h;c.font='34px sans-serif';c.fillText('🍎',W/2-17,py+8);
+  c.font='14px sans-serif';c.fillStyle='#fbbf24';c.fillText('t = '+f1(t)+' s   υ = '+f1(G*t)+' m/s',W-215,26)}},
+{id:'om',cat:'ELEKTR',ic:'💡',title:'Om qonuni',desc:'Kuchlanish va qarshilikni o‘zgartiring',dur:4,
+ sl:[{k:'U',n:'Kuchlanish U',u:'V',min:2,max:24,st:1,v:12},{k:'R',n:'Qarshilik R',u:'Ω',min:1,max:20,st:1,v:6}],
+ task(){const I=1+Math.floor(Math.random()*4);return{t:`Zanjirda tok kuchi aniq ${I} A bo‘lsin. U va R ni tanlang.`,ok:s=>Math.abs(s.U/s.R-I)<.01}},
+ calc(s){const I=s.U/s.R;return{
+  law:`<div class="t">📐 Bajarilayotgan qonun</div>Zanjir qismi uchun Om qonuni<br><i>I = U / R</i><br>I = ${f1(s.U)} / ${f1(s.R)} = <b>${f1(I)} A</b><br>Quvvat <i>P = UI</i> = <b>${f1(s.U*I)} W</b>`,
+  res:[['Tok kuchi I',f1(I)+' A'],['Quvvat P',f1(s.U*I)+' W'],['U',f1(s.U)+' V'],['R',f1(s.R)+' Ω']]}},
+ draw(c,s,p){const I=s.U/s.R,l=110,r=W-110,tp=90,bt=H-90,w=r-l,h=bt-tp,per=2*(w+h);
+  c.strokeStyle='#38bdf8';c.lineWidth=4;c.strokeRect(l,tp,w,h);c.lineWidth=1;
+  c.fillStyle='#050612';c.fillRect(l-22,H/2-24,44,48);c.strokeStyle='#fbbf24';c.lineWidth=5;c.beginPath();c.moveTo(l-20,H/2-8);c.lineTo(l+20,H/2-8);c.stroke();c.lineWidth=2;c.beginPath();c.moveTo(l-11,H/2+9);c.lineTo(l+11,H/2+9);c.stroke();
+  c.fillStyle='#ec4899';c.fillRect(r-14,H/2-32,28,64);c.fillStyle='#fff';c.font='bold 14px sans-serif';c.fillText('R='+s.R+' Ω',r+22,H/2+5);c.fillStyle='#fbbf24';c.fillText('U='+s.U+' V',l-90,H/2+5);
+  c.fillStyle='#10b981';const off=p*per*I*1.6;for(let i=0;i<16;i++){const d=(off+i*per/16)%per;let x,y;
+   if(d<w){x=l+d;y=tp}else if(d<w+h){x=r;y=tp+d-w}else if(d<2*w+h){x=r-(d-w-h);y=bt}else{x=l;y=bt-(d-2*w-h)}c.beginPath();c.arc(x,y,5,0,7);c.fill()}
+  c.fillStyle='#fbbf24';c.font='16px sans-serif';c.fillText('I = '+f1(I)+' A',W/2-40,H/2+5)}}
+];
+
+let cur=0,vals={},task=null,raf=null,solved=false;
+const done=()=>{try{return JSON.parse(localStorage.getItem('fpro_lab_done'))||[]}catch(e){return[]}};
+const books=()=>parseInt(localStorage.getItem('fpro_books'))||0;
+function addBooks(n){try{localStorage.setItem('fpro_books',books()+n)}catch(e){}$('books').textContent=books()+' 📚'}
+
+function renderList(){$('books').textContent=books()+' 📚';const d=done();let h='',cat='';
+ EXPS.forEach((e,i)=>{if(e.cat!==cat){cat=e.cat;h+=`<div class="sec">${cat} · ${EXPS.filter(x=>x.cat===cat).length} TA</div>`}
+  h+=`<button class="item" onclick="openExp(${i})"><span class="ic">${e.ic}</span><span><b>${e.title}${d.includes(e.id)?' ✅':''}</b><small>${e.desc} · 2D, qo‘lda boshqarish</small></span></button>`});
+ $('items').innerHTML=h}
+function showList(){stop();$('lab').classList.add('hide');$('list').classList.remove('hide');renderList();scrollTo(0,0)}
+function openExp(i){cur=(i+EXPS.length)%EXPS.length;const e=EXPS[cur];stop();vals={};
+ $('list').classList.add('hide');$('lab').classList.remove('hide');$('l-title').textContent=e.ic+' '+e.title;$('l-cnt').textContent=e.cat+' · '+(cur+1)+' / '+EXPS.length;
+ $('sliders').innerHTML=e.sl.map(s=>{vals[s.k]=s.v;return`<div class="sl"><label>${s.n}<b id="v-${s.k}">${f1(s.v)} ${s.u}</b></label><input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="${s.st}" value="${s.v}" oninput="onSl('${s.k}','${s.u}',this.value)"></div>`}).join('');
+ newTask();scrollTo(0,0)}
+function step(d){openExp(cur+d)}
+function onSl(k,u,v){vals[k]=parseFloat(v);$('v-'+k).textContent=f1(vals[k])+' '+u;stop();info();frame(0)}
+function newTask(){stop();task=EXPS[cur].task();solved=false;$('task').textContent=task.t;$('fb').className='fb';info();frame(0)}
+function info(){const c=EXPS[cur].calc(vals);$('law').innerHTML=c.law;$('res').innerHTML=c.res.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('')}
+function frame(p){const cv=$('cv'),c=cv.getContext('2d');c.clearRect(0,0,W,H);EXPS[cur].draw(c,vals,p)}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=null;$('run').disabled=false}
+function run(){stop();$('fb').className='fb';$('run').disabled=true;const e=EXPS[cur],t0=performance.now();
+ (function tick(now){const p=Math.min(1,(now-t0)/1000/e.dur);frame(p);if(p<1)raf=requestAnimationFrame(tick);else{raf=null;$('run').disabled=false;check()}})(t0)}
+function check(){const e=EXPS[cur],fb=$('fb');
+ if(task.ok(vals)){let m='✅ <b>Barakalla!</b> Topshiriq to‘g‘ri bajarildi.';const d=done();
+  if(!d.includes(e.id)){d.push(e.id);try{localStorage.setItem('fpro_lab_done',JSON.stringify(d))}catch(x){}addBooks(2);m+=' <b>+2 📚</b>'}
+  fb.className='fb ok';fb.innerHTML=m+'<br>Keyingi tajribaga o‘tish uchun › bosing.'}
+ else{fb.className='fb no';fb.innerHTML='❌ Natija topshiriqqa mos kelmadi. Formula bo‘yicha qayta hisoblang va slayderlarni o‘zgartirib ko‘ring.'}}
+renderList();
+</script>
+</body>
+</html>
 
