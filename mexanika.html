@@ -1,0 +1,197 @@
+<!-- ==================== MEXANIKA MAVZU TESTI MODALI ==================== -->
+<div id="mech-quiz-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="w-full max-w-[440px] rounded-3xl bg-[#0D1128] border border-cyan-400/35 p-4 space-y-3 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+      <div>
+        <span id="mech-q-topic-label" class="text-[11px] font-bold text-cyan-300">1-mavzu</span>
+        <h3 id="mech-q-topic-title" class="text-sm font-extrabold text-white">Mavzu nomi</h3>
+      </div>
+      <button onclick="closeMechQuizModal()" class="w-8 h-8 rounded-xl bg-white/10 text-slate-300 font-bold text-xs">✕</button>
+    </div>
+
+    <div id="mech-q-play-area" class="space-y-3">
+      <div class="flex justify-between text-xs text-slate-400">
+        <span id="mech-q-progress">Savol 1 / 2</span>
+        <span id="mech-q-score" class="text-amber-400 font-bold">To‘g‘ri: 0</span>
+      </div>
+
+      <p id="mech-q-text" class="text-sm font-bold text-white bg-space-900/90 border border-white/10 rounded-2xl p-3.5 leading-relaxed"></p>
+
+      <div id="mech-q-options" class="space-y-2"></div>
+
+      <div id="mech-q-feedback" class="hidden rounded-xl p-2.5 text-xs"></div>
+
+      <button id="mech-q-next-btn" onclick="nextMechQuestion()" class="hidden neon-btn w-full py-2.5 rounded-xl font-bold text-xs text-white">
+        Keyingi savol →
+      </button>
+    </div>
+
+    <div id="mech-q-result-area" class="hidden text-center py-4 space-y-3">
+      <div id="mech-q-stars-result" class="text-2xl tracking-widest">★★★</div>
+      <h4 class="text-base font-extrabold text-white">Mavzu yakunlandi!</h4>
+      <p id="mech-q-summary" class="text-xs text-slate-300"></p>
+      <button onclick="closeMechQuizModal()" class="neon-btn px-5 py-2.5 rounded-xl font-bold text-xs text-white">
+        Mavzularga qaytish
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const MECH_STARS_KEY = "fizika_pro_mech_stars_v1";
+
+  function loadMechStars() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(MECH_STARS_KEY) || "{}");
+      MECHANICS_TOPICS.forEach(t => {
+        if (typeof saved[t.num] === "number") {
+          t.stars = saved[t.num];
+        }
+      });
+    } catch (_) {}
+  }
+
+  function saveMechStars() {
+    const map = {};
+    MECHANICS_TOPICS.forEach(t => { map[t.num] = t.stars; });
+    localStorage.setItem(MECH_STARS_KEY, JSON.stringify(map));
+  }
+
+  let mechActiveQuestions = [];
+  let mechActiveTopic = null;
+  let mechQIndex = 0;
+  let mechCorrectCount = 0;
+  let mechAnswered = false;
+
+  function openMechanicsTopic(topicNum) {
+    loadMechStars();
+    const topic = MECHANICS_TOPICS.find(t => t.num === topicNum);
+    if (!topic) return;
+
+    mechActiveTopic = topic;
+    mechActiveQuestions = [...topic.questions];
+    mechQIndex = 0;
+    mechCorrectCount = 0;
+
+    document.getElementById("mech-q-topic-label").textContent =
+      `${topic.num}-mavzu${topic.infinite ? " · ∞" : ""}`;
+    document.getElementById("mech-q-topic-title").textContent = topic.title;
+    document.getElementById("mech-q-play-area").classList.remove("hidden");
+    document.getElementById("mech-q-result-area").classList.add("hidden");
+    document.getElementById("mech-quiz-modal").classList.remove("hidden");
+
+    renderMechQuestion();
+  }
+
+  function startMechanicsMixedTest() {
+    loadMechStars();
+    const allQ = MECHANICS_TOPICS.flatMap(t =>
+      t.questions.map(q => ({ ...q, topicNum: t.num, topicTitle: t.title }))
+    );
+    mechActiveQuestions = allQ.sort(() => Math.random() - 0.5).slice(0, 5);
+    mechActiveTopic = { num: "MIX", title: "Mexanika — Aralash test" };
+    mechQIndex = 0;
+    mechCorrectCount = 0;
+
+    document.getElementById("mech-q-topic-label").textContent = "🎲 Aralash test";
+    document.getElementById("mech-q-topic-title").textContent = mechActiveTopic.title;
+    document.getElementById("mech-q-play-area").classList.remove("hidden");
+    document.getElementById("mech-q-result-area").classList.add("hidden");
+    document.getElementById("mech-quiz-modal").classList.remove("hidden");
+
+    renderMechQuestion();
+  }
+
+  function renderMechQuestion() {
+    mechAnswered = false;
+    const item = mechActiveQuestions[mechQIndex];
+    const total = mechActiveQuestions.length;
+
+    document.getElementById("mech-q-progress").textContent = `Savol ${mechQIndex + 1} / ${total}`;
+    document.getElementById("mech-q-score").textContent = `To‘g‘ri: ${mechCorrectCount}`;
+    document.getElementById("mech-q-text").textContent = item.q;
+    document.getElementById("mech-q-feedback").classList.add("hidden");
+    document.getElementById("mech-q-next-btn").classList.add("hidden");
+
+    const letters = ["A", "B", "C", "D"];
+    const optsBox = document.getElementById("mech-q-options");
+    optsBox.innerHTML = item.opts.map((opt, idx) => `
+      <button onclick="selectMechAnswer(${idx})" id="mech-opt-${idx}"
+        class="w-full text-left px-3.5 py-2.5 rounded-2xl bg-space-900/90 hover:bg-indigo-900/60 border border-white/10 text-xs font-semibold text-white flex items-center gap-2.5 transition">
+        <span class="w-6 h-6 rounded-lg bg-white/10 flex items-center justify-center font-extrabold text-[11px] text-cyan-300 shrink-0">${letters[idx]}</span>
+        <span>${opt}</span>
+      </button>
+    `).join("");
+  }
+
+  function selectMechAnswer(idx) {
+    if (mechAnswered) return;
+    mechAnswered = true;
+
+    const item = mechActiveQuestions[mechQIndex];
+    const fb = document.getElementById("mech-q-feedback");
+    const chosenBtn = document.getElementById(`mech-opt-${idx}`);
+    const correctBtn = document.getElementById(`mech-opt-${item.ans}`);
+
+    if (idx === item.ans) {
+      mechCorrectCount++;
+      chosenBtn.classList.add("border-emerald-400", "bg-emerald-500/20");
+      fb.className = "rounded-xl p-2.5 text-xs bg-emerald-500/15 border border-emerald-400/40 text-emerald-200";
+      fb.textContent = "✅ To‘g‘ri javob!";
+    } else {
+      chosenBtn.classList.add("border-rose-400", "bg-rose-500/20");
+      if (correctBtn) correctBtn.classList.add("border-emerald-400", "bg-emerald-500/15");
+      fb.className = "rounded-xl p-2.5 text-xs bg-rose-500/15 border border-rose-400/40 text-rose-200";
+      fb.textContent = `❌ Noto‘g‘ri. To‘g‘ri javob: ${item.opts[item.ans]}`;
+    }
+
+    fb.classList.remove("hidden");
+    const nextBtn = document.getElementById("mech-q-next-btn");
+    nextBtn.textContent = mechQIndex + 1 < mechActiveQuestions.length ? "Keyingi savol →" : "Natijani ko‘rish 🏆";
+    nextBtn.classList.remove("hidden");
+  }
+
+  function nextMechQuestion() {
+    if (mechQIndex + 1 < mechActiveQuestions.length) {
+      mechQIndex++;
+      renderMechQuestion();
+    } else {
+      finishMechQuiz();
+    }
+  }
+
+  function finishMechQuiz() {
+    const total = mechActiveQuestions.length || 1;
+    const ratio = mechCorrectCount / total;
+    const earnedStars = ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : mechCorrectCount > 0 ? 1 : 0;
+
+    if (mechActiveTopic && typeof mechActiveTopic.num === "number") {
+      if (earnedStars > mechActiveTopic.stars) {
+        mechActiveTopic.stars = earnedStars;
+        saveMechStars();
+      }
+      renderMechanicsTopics();
+    }
+
+    if (typeof window.saveQuizAttemptToCloud === "function") {
+      window.saveQuizAttemptToCloud({
+        category: `Mexanika (${mechActiveTopic?.title || ""})`,
+        score: mechCorrectCount,
+        total
+      }).catch(() => {});
+    }
+
+    document.getElementById("mech-q-play-area").classList.add("hidden");
+    document.getElementById("mech-q-result-area").classList.remove("hidden");
+    document.getElementById("mech-q-stars-result").textContent =
+      "★".repeat(earnedStars) + "☆".repeat(3 - earnedStars);
+    document.getElementById("mech-q-summary").textContent =
+      `${total} ta savoldan ${mechCorrectCount} tasiga to‘g‘ri javob berdingiz.`;
+  }
+
+  function closeMechQuizModal() {
+    document.getElementById("mech-quiz-modal").classList.add("hidden");
+  }
+
+  loadMechStars();
+</script>
