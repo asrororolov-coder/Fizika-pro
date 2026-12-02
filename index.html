@@ -2140,3 +2140,94 @@ document.querySelectorAll('button[onclick*="learn"]').forEach(function(b){
   if(!b.id) b.setAttribute('onclick',"location.href='lab.html'");
 });
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    query,
+    where,
+    orderBy,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCX0LrNF46VVNt7fahEqBS3KGtfUiCVWGQ",
+    authDomain: "fizika-pro-59de8.firebaseapp.com",
+    projectId: "fizika-pro-59de8",
+    storageBucket: "fizika-pro-59de8.firebasestorage.app",
+    messagingSenderId: "852432669201",
+    appId: "1:852432669201:web:904f700966de12471e3fb0",
+    measurementId: "G-ZGR57MVKJP"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // 1. Yangilik qo'shish (Ustoz panelidan)
+  window.addNewsToCloud = async function (title, text) {
+    if (!title?.trim() || !text?.trim()) return;
+    await addDoc(collection(db, "news"), {
+      title: title.trim(),
+      text: text.trim(),
+      createdAt: Date.now()
+    });
+  };
+
+  // 2. Yangiliklarni jonli o'qish
+  window.listenNews = function (onUpdate) {
+    const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
+    return onSnapshot(q, (snapshot) => {
+      const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      onUpdate(items);
+    });
+  };
+
+  // 3. Test kodi bilan test yaratish
+  // questions: [{ q: "Savol matni", opts: ["A", "B", "C", "D"], ans: 0 }]
+  window.createQuizWithCode = async function (code, title, className, questions) {
+    const cleanCode = code.trim().toUpperCase();
+    await addDoc(collection(db, "custom_quizzes"), {
+      code: cleanCode,
+      title: title.trim(),
+      className: (className || "").trim(),
+      questions,
+      createdAt: Date.now()
+    });
+    return cleanCode;
+  };
+
+  // 4. Test kodi bo'yicha testni topish
+  window.findQuizByCode = async function (code) {
+    const cleanCode = code.trim().toUpperCase();
+    const q = query(collection(db, "custom_quizzes"), where("code", "==", cleanCode));
+    const snap = await getDocs(q);
+    if (snap.empty) return null;
+    const d = snap.docs[0];
+    return { id: d.id, ...d.data() };
+  };
+
+  // 5. Test natijasini bazaga saqlash
+  window.saveQuizResultToCloud = async function ({ studentName, className, quizCode, score, total }) {
+    await addDoc(collection(db, "quiz_results"), {
+      studentName: (studentName || "Noma'lum o'quvchi").trim(),
+      className: (className || "-").trim(),
+      quizCode: (quizCode || "UMUMIY").trim().toUpperCase(),
+      score: Number(score) || 0,
+      total: Number(total) || 0,
+      createdAt: Date.now()
+    });
+  };
+
+  // 6. Ustoz uchun natijalarni yuklash
+  window.loadQuizResults = async function (quizCode = "") {
+    const cleanCode = quizCode.trim().toUpperCase();
+    const q = cleanCode
+      ? query(collection(db, "quiz_results"), where("quizCode", "==", cleanCode), orderBy("createdAt", "desc"))
+      : query(collection(db, "quiz_results"), orderBy("createdAt", "desc"));
+    const snap = await getDocs(q);
+    return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  };
+</script>
