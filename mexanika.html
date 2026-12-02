@@ -27,20 +27,19 @@
 </head>
 <body class="max-w-[480px] mx-auto px-4 pt-3 pb-24">
 
-  <!-- ==================== 1-EKRAN: MEXANIKA MAVZULAR RO'YXATI ==================== -->
+  <!-- 1-EKRAN: MAVZULAR RO'YXATI -->
   <div id="mech-list-view" class="space-y-4">
     <div class="flex items-center justify-between">
-      <button onclick="window.location.href='./index.html'"
+      <button type="button" onclick="window.location.href='./index.html'"
         class="px-3.5 py-2 rounded-2xl card-dark text-xs font-bold text-white flex items-center gap-1.5">
         <span>←</span><span>Orqaga</span>
       </button>
-      <button onclick="window.location.href='./index.html'"
+      <button type="button" onclick="window.location.href='./index.html'"
         class="w-10 h-10 rounded-2xl card-dark flex items-center justify-center text-base">
         🏠
       </button>
     </div>
 
-    <!-- MEXANIKA Banner -->
     <div class="rounded-3xl p-4 bg-gradient-to-r from-cyan-950/90 via-sky-900/75 to-indigo-950/90 border border-cyan-400/35 flex items-center gap-4">
       <div class="w-16 h-16 rounded-2xl bg-slate-950/60 border border-cyan-300/30 flex items-center justify-center text-3xl shrink-0">
         ⚙️
@@ -51,93 +50,89 @@
       </div>
     </div>
 
-    <!-- Qidiruv va Aralash test -->
     <div class="grid grid-cols-12 gap-2.5">
       <div class="col-span-7 relative">
         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
         <input id="mech-search" type="text" oninput="renderTopics()" placeholder="Mavzu nomi yoki raqam"
           class="w-full card-dark rounded-2xl pl-9 pr-3 py-3 text-xs text-white outline-none focus:border-cyan-400" />
       </div>
-      <button onclick="openTopicTest(1, true)"
+      <button type="button" onclick="openTopicTest(1, true)"
         class="col-span-5 py-3 px-3 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
         <span>🎲</span><span>Aralash test</span>
       </button>
     </div>
 
-    <!-- Mavzular kartochkalari -->
     <div id="topics-container" class="space-y-3"></div>
   </div>
 
-  <!-- ==================== 2-EKRAN: 1-MAVZU ICHKI KETMA-KETLIGI ==================== -->
+  <!-- 2-EKRAN: 1-MAVZU KETMA-KETLIGI -->
   <div id="topic-detail-view" class="hidden space-y-5">
-
-    <!-- Yuqori panel va 3 yulduz -->
     <div class="flex items-center justify-between">
-      <button onclick="showTopicsList()"
+      <button type="button" onclick="showTopicsList()"
         class="px-3.5 py-2 rounded-2xl card-dark text-xs font-bold text-white flex items-center gap-1.5">
         <span>←</span><span>Mavzular</span>
       </button>
       <div id="detail-stars" class="text-xl tracking-widest text-slate-500">★★★</div>
-      <button onclick="window.location.href='./index.html'"
+      <button type="button" onclick="window.location.href='./index.html'"
         class="w-10 h-10 rounded-2xl card-dark flex items-center justify-center text-base">
         🏠
       </button>
     </div>
 
-    <!-- 1-BOSQICH: 7 TA ASOSIY VOSITA KARTOCHKASI -->
+    <!-- Vositalar kartochkalari -->
     <div class="space-y-2.5">
       <div class="grid grid-cols-3 gap-2">
-        <a href="#sec-darslik" class="card-dark rounded-2xl p-3 text-center hover:border-cyan-400/50 transition">
+        <button type="button" onclick="scrollToSection('sec-darslik')" class="card-dark rounded-2xl p-3 text-center">
           <div class="text-2xl mb-1">📖</div>
           <p class="text-xs font-extrabold text-white">Darslik</p>
           <p class="text-[10px] text-slate-400">§1</p>
-        </a>
-        <a href="#sec-simulyatsiya" class="card-dark rounded-2xl p-3 text-center hover:border-emerald-400/50 transition">
+        </button>
+        <button type="button" onclick="scrollToSection('sec-simulyatsiya')" class="card-dark rounded-2xl p-3 text-center">
           <div class="text-2xl mb-1">🧪</div>
           <p class="text-xs font-extrabold text-white">Laboratoriya</p>
           <p class="text-[10px] text-slate-400 truncate">Tekis o‘zgaruvcha...</p>
-        </a>
-        <a href="#sec-formulalar" class="card-dark rounded-2xl p-3 text-center hover:border-amber-400/50 transition">
+        </button>
+        <button type="button" onclick="scrollToSection('sec-formulalar')" class="card-dark rounded-2xl p-3 text-center">
           <div class="text-2xl mb-1">📐</div>
           <p class="text-xs font-extrabold text-white">Formulalar</p>
           <p class="text-[10px] text-slate-400">MEXANIKA</p>
-        </a>
+        </button>
       </div>
 
       <div class="grid grid-cols-2 gap-2.5">
-        <button onclick="scrollToSection('sec-darslik')" class="card-dark rounded-2xl p-3.5 text-center border-amber-400/30">
+        <button type="button" onclick="scrollToSection('sec-darslik')" class="card-dark rounded-2xl p-3.5 text-center">
           <div class="text-2xl mb-1">🗂️</div>
           <p class="text-xs font-extrabold text-amber-300">INTERAKTIV DARS</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Konspekt · Chizma · Qoidalar</p>
         </button>
-        <button onclick="scrollToSection('sec-formulalar')" class="card-dark rounded-2xl p-3.5 text-center border-pink-400/30">
+        <button type="button" onclick="scrollToSection('sec-formulalar')" class="card-dark rounded-2xl p-3.5 text-center">
           <div class="text-2xl mb-1">📊</div>
           <p class="text-xs font-extrabold text-pink-300">TAQDIMOT</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Asosiy formulalar va SI</p>
         </button>
-        <button onclick="openTopicTest(1, false)" class="card-dark rounded-2xl p-3.5 text-center border-indigo-400/30">
+        <button type="button" onclick="openTopicTest(1, false)" class="card-dark rounded-2xl p-3.5 text-center">
           <div class="text-2xl mb-1">⚔️</div>
           <p class="text-xs font-extrabold text-indigo-300">JAMOAVIY JANG</p>
           <p class="text-[10px] text-slate-400 mt-0.5">2–4 jamoa tezkor savol-javob</p>
         </button>
-        <button onclick="openTopicTest(1, false)" class="card-dark rounded-2xl p-3.5 text-center border-purple-400/40 shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+        <button type="button" onclick="openTopicTest(1, false)" class="card-dark rounded-2xl p-3.5 text-center">
           <div class="text-2xl mb-1">🧠</div>
           <p class="text-xs font-extrabold text-purple-300">QUIZ</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Mavzu savollari · Yulduzlar</p>
         </button>
       </div>
 
-      <button onclick="openTopicTest(1, true)" class="w-full card-dark rounded-2xl p-3.5 text-center border-amber-500/30">
+      <button type="button" onclick="openTopicTest(1, true)" class="w-full card-dark rounded-2xl p-3.5 text-center">
         <div class="text-2xl mb-0.5">⏱️</div>
         <p class="text-xs font-extrabold text-amber-300">BLITS</p>
         <p class="text-[10px] text-slate-400">60 soniyada iloji boricha ko‘p to‘g‘ri javob</p>
       </button>
     </div>
 
-    <!-- 2-BOSQICH: TA'RIF, QONUN VA FORMULALAR (OCHILADIGAN VARAQ) + DARSLIK MATNI -->
+    <!-- Ta'rif, qonun va formulalar + Darslik -->
     <div id="sec-darslik" class="space-y-3">
       <div class="rounded-2xl overflow-hidden border border-emerald-500/40">
-        <button onclick="toggleFormulaSheet()"
+        <button type="button" onclick="toggleFormulaSheet()"
           class="w-full bg-emerald-900/90 px-4 py-3 flex items-center justify-between text-left">
           <div>
             <p class="text-xs font-extrabold text-white">📘 Ta'rif, qonun va formulalar</p>
@@ -148,18 +143,9 @@
 
         <div id="formula-sheet-body" class="paper-note p-4 space-y-2.5 text-xs leading-relaxed">
           <h3 class="text-sm font-black text-amber-900">1. Mexanikadagi asosiy tushunchalar</h3>
-          <p>
-            <span class="px-1.5 py-0.5 rounded bg-amber-300 font-extrabold text-[10px]">TA'RIF</span>
-            <b>Mexanik harakat</b> — jismning fazodagi vaziyati boshqa jismlarga nisbatan vaqt o‘tishi bilan o‘zgarishi. Uch turi mavjud: <i>ilgarilanma, aylanma va tebranma harakat</i>.
-          </p>
-          <p>
-            <span class="px-1.5 py-0.5 rounded bg-amber-300 font-extrabold text-[10px]">TA'RIF</span>
-            <b>Moddiy nuqta</b> — berilgan masala sharoitida o‘lchamlari hisobga olinmaydigan jism. <b>Sanoq sistemasi</b> — sanoq jismi, koordinatalar sistemasi va vaqt o‘lchagichdan iborat majmua.
-          </p>
-          <p>
-            <span class="px-1.5 py-0.5 rounded bg-amber-300 font-extrabold text-[10px]">TA'RIF</span>
-            <b>Trayektoriya</b> — moddiy nuqta harakati davomida chizgan chizig‘i. <b>Yo‘l (s)</b> — trayektoriyaning uzunligi (skalyar). <b>Ko‘chish (s⃗)</b> — boshlang‘ich va oxirgi vaziyatni tutashtiruvchi yo‘nalgan kesma (vektor).
-          </p>
+          <p><b>Mexanik harakat</b> — jismning fazodagi vaziyati boshqa jismlarga nisbatan vaqt o‘tishi bilan o‘zgarishi. Uch turi mavjud: <i>ilgarilanma, aylanma va tebranma harakat</i>.</p>
+          <p><b>Moddiy nuqta</b> — berilgan masala sharoitida o‘lchamlari hisobga olinmaydigan jism. <b>Sanoq sistemasi</b> — sanoq jismi, koordinatalar sistemasi va vaqt o‘lchagichdan iborat majmua.</p>
+          <p><b>Trayektoriya</b> — moddiy nuqta harakati davomida chizgan chizig‘i. <b>Yo‘l (s)</b> — trayektoriyaning uzunligi (skalyar). <b>Ko‘chish (s⃗)</b> — boshlang‘ich va oxirgi vaziyatni tutashtiruvchi yo‘nalgan kesma (vektor).</p>
           <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
             <span>s = √((x − x₀)² + (y − y₀)²)</span>
             <span>|s⃗| ≤ l</span>
@@ -167,136 +153,93 @@
         </div>
       </div>
 
-      <!-- Nazariy izoh matni -->
       <div class="card-dark rounded-3xl p-4 space-y-2.5 text-xs text-slate-200 leading-relaxed">
-        <p>
-          Mexanika jismlarning harakati va o‘zaro ta’sirini o‘rganadi. Jismning fazodagi vaziyati boshqa jismlarga nisbatan vaqt o‘tishi bilan o‘zgarishi <b>mexanik harakat</b> deyiladi.
-        </p>
-        <p>
-          Yo‘l hech qachon kamaymaydi va har doim ko‘chish modulidan katta yoki unga teng: <b class="text-cyan-300">s ≥ |s⃗|</b>. Ular faqat to‘g‘ri chiziq bo‘ylab bir yo‘nalishda harakatda teng bo‘ladi. Aylana bo‘ylab to‘liq aylanib chiqqanda ko‘chish nolga teng, yo‘l esa <b class="text-cyan-300">2πR</b>.
-        </p>
+        <p>Mexanika jismlarning harakati va o‘zaro ta’sirini o‘rganadi. Jismning fazodagi vaziyati boshqa jismlarga nisbatan vaqt o‘tishi bilan o‘zgarishi <b>mexanik harakat</b> deyiladi.</p>
+        <p>Yo‘l hech qachon kamaymaydi va har doim ko‘chish modulidan katta yoki unga teng: <b class="text-cyan-300">s ≥ |s⃗|</b>. Aylana bo‘ylab to‘liq aylanib chiqqanda ko‘chish nolga teng, yo‘l esa <b class="text-cyan-300">2πR</b>.</p>
       </div>
     </div>
 
-    <!-- 3-BOSQICH: ASOSIY FORMULALAR VA MASALA YECHISHDA -->
+    <!-- Asosiy formulalar -->
     <div id="sec-formulalar" class="space-y-2.5">
-      <h3 class="text-sm font-extrabold text-white flex items-center gap-1.5">
-        <span>📐</span><span>Asosiy formulalar</span>
-      </h3>
-
+      <h3 class="text-sm font-extrabold text-white">📐 Asosiy formulalar</h3>
       <div class="card-dark rounded-2xl p-3.5 space-y-1">
         <p class="text-[11px] text-slate-400">Ko‘chish moduli (tekislikda)</p>
         <p class="text-lg font-mono font-extrabold text-white">s = √(Δx² + Δy²)</p>
         <p class="text-[11px] text-slate-300">Δx, Δy — koordinatalar o‘zgarishi [m]</p>
       </div>
-
       <div class="card-dark rounded-2xl p-3.5 space-y-1">
         <p class="text-[11px] text-slate-400">Aylana bo‘ylab yarim aylanish</p>
         <p class="text-lg font-mono font-extrabold text-white">s = πR,  |s⃗| = 2R</p>
         <p class="text-[11px] text-slate-300">R — aylana radiusi [m]</p>
       </div>
-
       <div class="card-dark rounded-2xl p-3.5 space-y-1">
         <p class="text-[11px] text-slate-400">Asosiy SI birliklari</p>
         <p class="text-base font-mono font-extrabold text-cyan-300">[l] = m,  [m] = kg,  [t] = s</p>
         <p class="text-[11px] text-slate-300">m — metr · kg — kilogramm · s — sekund</p>
       </div>
-
-      <div class="card-dark rounded-2xl p-3.5 border-amber-400/30 space-y-1.5 text-xs text-slate-200">
-        <p class="font-extrabold text-amber-300">💡 Masala yechishda</p>
-        <p>• Vertikal ko‘tarilib, keyin gorizontal siljigan jism uchun yo‘l — kesmalar yig‘indisi, ko‘chish esa <b>Pifagor teoremasi</b> bilan topiladi.</p>
-        <p>• Mexanikada SI ning asosiy birliklari: metr, kilogramm, sekund. Nyuton, Joul — hosilaviy birliklar.</p>
-      </div>
     </div>
 
-    <!-- 4-BOSQICH: MAVZUGA OID JONLI SIMULYATSIYA -->
+    <!-- Mavzuga oid simulyatsiya -->
     <div id="sec-simulyatsiya" class="space-y-3">
       <h3 class="text-sm font-extrabold text-white">🧪 Mavzuga oid simulyatsiya</h3>
-
       <div class="card-dark rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
             <p class="text-xs font-extrabold text-white">🚗 Tekis o‘zgaruvchan harakat</p>
             <p class="text-[10px] text-slate-400">x-t va v-t grafiklari jonli chiziladi</p>
           </div>
-          <button onclick="newSimMission()"
-            class="px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-bold text-cyan-300">
+          <button type="button" onclick="newSimMission()" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-bold text-cyan-300">
             🔄 Yangisi
           </button>
         </div>
 
-        <!-- Topshiriq kartochkasi -->
         <div class="rounded-2xl bg-indigo-950/90 border border-indigo-400/30 p-3 text-xs">
-          <p class="text-[10px] text-slate-400">Topshiriq · avval hisoblang, so‘ng qiymatni o‘rnating</p>
-          <p id="sim-mission-text" class="font-bold text-white mt-1">
-            🎯 Mashina 10 s da aniq 50 m yo‘l bossin (±1 m). v₀ va a ni tanlang.
-          </p>
+          <p id="sim-mission-text" class="font-bold text-white">🎯 Mashina 10 s da aniq 50 m yo‘l bossin (±1 m). v₀ va a ni tanlang.</p>
           <p id="sim-mission-status" class="text-[11px] text-amber-300 mt-1"></p>
         </div>
 
-        <!-- Yo'l va mashina animatsiyasi -->
         <div onclick="runCarSimulation()" class="cursor-pointer rounded-2xl bg-[#070B1E] border border-cyan-400/25 p-3 space-y-2">
           <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-bold">
             👆 Ekranni bosing — mashina yo‘lga chiqadi
           </span>
-
           <div class="relative h-14 border-b-2 border-dashed border-slate-600 flex items-end">
-            <!-- Marraga bayroqcha -->
             <div id="sim-flag" style="left: 20%;" class="absolute bottom-0 -translate-x-1/2 text-lg">🏁</div>
-            <!-- Mashina -->
             <div id="sim-car" style="left: 0%;" class="absolute bottom-0 text-2xl transition-all duration-75">🚗</div>
           </div>
-
           <div class="flex justify-between text-[10px] text-slate-400 font-mono">
             <span>0 m</span><span>50 m</span><span>100 m</span><span>150 m</span><span>200 m</span><span>250 m</span>
           </div>
-
-          <!-- Grafiklarni ko'rsatuvchi mini canvas -->
           <div class="grid grid-cols-2 gap-2 pt-1">
             <canvas id="xt-canvas" width="180" height="110" class="w-full rounded-xl bg-slate-950/90 border border-white/10"></canvas>
             <canvas id="vt-canvas" width="180" height="110" class="w-full rounded-xl bg-slate-950/90 border border-white/10"></canvas>
           </div>
         </div>
 
-        <!-- Slayderlar: v0 va a -->
-        <div class="space-y-2.5">
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-300">Boshlang‘ich tezlik v₀</span>
-              <span id="sim-v0-label" class="font-bold text-cyan-300">4 m/s</span>
-            </div>
-            <input id="sim-v0" type="range" min="0" max="15" step="1" value="4" oninput="updateSimValues()"
-              class="w-full accent-cyan-400" />
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">Boshlang‘ich tezlik v₀</span>
+            <span id="sim-v0-label" class="font-bold text-cyan-300">4 m/s</span>
           </div>
-
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-300">Tezlanish a</span>
-              <span id="sim-a-label" class="font-bold text-cyan-300">1.0 m/s²</span>
-            </div>
-            <input id="sim-a" type="range" min="0" max="4" step="0.2" value="1.0" oninput="updateSimValues()"
-              class="w-full accent-purple-400" />
-          </div>
+          <input id="sim-v0" type="range" min="0" max="15" step="1" value="4" oninput="updateSimValues()" class="w-full accent-cyan-400" />
         </div>
 
-        <button onclick="runCarSimulation()"
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-300">Tezlanish a</span>
+            <span id="sim-a-label" class="font-bold text-cyan-300">1.0 m/s²</span>
+          </div>
+          <input id="sim-a" type="range" min="0" max="4" step="0.2" value="1.0" oninput="updateSimValues()" class="w-full accent-purple-400" />
+        </div>
+
+        <button type="button" onclick="runCarSimulation()"
           class="w-full py-3 rounded-2xl bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 text-white font-extrabold text-xs">
           ▶ Harakatni boshlash
         </button>
 
-        <!-- Bajarilayotgan qonun — hozirgi qiymatlar bilan -->
         <div class="rounded-2xl bg-[#0D1330] border border-amber-400/35 p-3.5 space-y-2 text-xs">
           <p class="font-extrabold text-amber-300">📐 Bajarilayotgan qonun — hozirgi qiymatlar bilan</p>
-          <div>
-            <p class="text-[11px] text-slate-400">Tekis o‘zgaruvchan harakatda ko‘chish</p>
-            <p class="font-mono text-white font-bold">x = v₀t + at² / 2</p>
-            <p id="sim-x-formula" class="font-mono text-cyan-300 font-bold">x = 4·10 + 1·10²/2 = 90 m</p>
-          </div>
-          <div>
-            <p class="text-[11px] text-slate-400">Tezlik tenglamasi</p>
-            <p class="font-mono text-white font-bold">v = v₀ + at</p>
-            <p id="sim-v-formula" class="font-mono text-cyan-300 font-bold">v = 4 + 1·10 = 14 m/s</p>
-          </div>
+          <p id="sim-x-formula" class="font-mono text-cyan-300 font-bold">x = 4·10 + 1·10²/2 = 90 m</p>
+          <p id="sim-v-formula" class="font-mono text-cyan-300 font-bold">v = 4 + 1·10 = 14 m/s</p>
           <div class="grid grid-cols-3 gap-2 pt-1">
             <div class="card-dark rounded-xl p-2">
               <p class="text-[10px] text-slate-400">x(10 s)</p>
@@ -315,37 +258,25 @@
       </div>
     </div>
 
-    <!-- 5-BOSQICH: MAVZU BO'YICHA MATERIALLAR VA TEST -->
+    <!-- Test va keyingi mavzu -->
     <div class="space-y-3">
-      <h3 class="text-sm font-extrabold text-white">📁 Mavzu bo‘yicha materiallar</h3>
-
-      <div class="card-dark rounded-3xl p-4 space-y-2.5">
-        <p class="text-xs font-extrabold text-white">📄 Fayldan tuzilgan testlar</p>
-        <p class="text-[11px] text-slate-400">Mavzuga oid qo‘shimcha testlarni Ustoz panelidan ham qo‘shishingiz mumkin.</p>
-        <button onclick="window.location.href='./index.html'"
-          class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-xs font-bold">
-          + Ustoz panelidan test qo‘shish
-        </button>
-      </div>
-
-      <button onclick="openTopicTest(1, false)"
-        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs shadow-lg">
+      <button type="button" onclick="openTopicTest(1, false)"
+        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs">
         📝 Mavzu bo‘yicha test yechish
       </button>
-
-      <button onclick="showTopicsList()"
+      <button type="button" onclick="showTopicsList()"
         class="w-full py-3 rounded-2xl card-dark text-xs font-bold text-cyan-300">
         §2 To‘g‘ri chiziqli tekis harakat →
       </button>
     </div>
   </div>
 
-  <!-- ==================== TEST MODALI ==================== -->
-  <div id="test-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- TEST MODALI -->
+  <div id="test-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
     <div class="w-full max-w-[440px] rounded-3xl bg-[#0D1128] border border-cyan-400/35 p-4 space-y-3">
       <div class="flex items-center justify-between border-b border-white/10 pb-2">
         <h3 id="modal-title" class="text-sm font-extrabold text-white">1-mavzu testi</h3>
-        <button onclick="closeTestModal()" class="w-8 h-8 rounded-xl bg-white/10 text-xs font-bold">✕</button>
+        <button type="button" onclick="closeTestModal()" class="w-8 h-8 rounded-xl bg-white/10 text-xs font-bold">✕</button>
       </div>
       <div id="modal-play" class="space-y-3">
         <div class="flex justify-between text-xs text-slate-400">
@@ -355,24 +286,22 @@
         <p id="modal-q-text" class="text-sm font-bold text-white bg-slate-900/90 p-3.5 rounded-2xl border border-white/10"></p>
         <div id="modal-opts" class="space-y-2"></div>
         <p id="modal-fb" class="hidden text-xs p-2.5 rounded-xl"></p>
-        <button id="modal-next" onclick="nextModalQ()" class="hidden w-full py-2.5 rounded-xl bg-purple-600 text-xs font-bold">Keyingi →</button>
+        <button type="button" id="modal-next" onclick="nextModalQ()" class="hidden w-full py-2.5 rounded-xl bg-purple-600 text-xs font-bold">Keyingi →</button>
       </div>
       <div id="modal-done" class="hidden text-center py-4 space-y-2.5">
         <div id="modal-stars" class="text-2xl tracking-widest">★★★</div>
         <p id="modal-summary" class="text-xs text-slate-300"></p>
-        <button onclick="closeTestModal()" class="px-5 py-2.5 rounded-xl bg-cyan-600 text-xs font-bold">Yopish</button>
+        <button type="button" onclick="closeTestModal()" class="px-5 py-2.5 rounded-xl bg-cyan-600 text-xs font-bold">Yopish</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== PASTKI SUZUVCHI "BOSH SAHIFA" + MASKOT ==================== -->
+  <!-- PASTKI BOSH SAHIFA TUGMASI -->
   <div class="fixed bottom-3 left-4 z-40 flex items-center gap-2">
-    <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-white/20 flex items-center justify-center text-2xl shadow-lg">
-      🧑‍🎓
-    </div>
-    <button onclick="window.location.href='./index.html'"
-      class="px-4 py-2.5 rounded-2xl bg-[#111634]/95 border border-white/20 text-xs font-extrabold text-white shadow-xl flex items-center gap-1.5">
-      <span>🏠</span><span>Bosh sahifa</span>
+    <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-white/20 flex items-center justify-center text-2xl shadow-lg">🧑‍🎓</div>
+    <button type="button" onclick="window.location.href='./index.html'"
+      class="px-4 py-2.5 rounded-2xl bg-[#111634]/95 border border-white/20 text-xs font-extrabold text-white shadow-xl">
+      🏠 Bosh sahifa
     </button>
   </div>
 
@@ -397,31 +326,32 @@
 
     const STARS_STORAGE = "fizika_pro_mech_stars_v1";
     function getStarsMap() {
-      try { return JSON.parse(localStorage.getItem(STARS_STORAGE) || "{}"); } catch { return {}; }
+      try { return JSON.parse(localStorage.getItem(STARS_STORAGE) || "{}"); } catch (e) { return {}; }
     }
     function setTopicStars(num, stars) {
       const m = getStarsMap();
-      if ((m[num] || 0) < stars) { m[num] = stars; localStorage.setItem(STARS_STORAGE, JSON.stringify(m)); }
+      if ((m[num] || 0) < stars) {
+        m[num] = stars;
+        localStorage.setItem(STARS_STORAGE, JSON.stringify(m));
+      }
     }
 
     function renderTopics() {
       const q = (document.getElementById("mech-search").value || "").trim().toLowerCase();
       const starsMap = getStarsMap();
       const box = document.getElementById("topics-container");
-      box.innerHTML = TOPICS.filter(t => !q || `${t.num}-mavzu`.includes(q) || String(t.num) === q || t.title.toLowerCase().includes(q))
+      box.innerHTML = TOPICS
+        .filter(t => !q || (t.num + "-mavzu").includes(q) || String(t.num) === q || t.title.toLowerCase().includes(q))
         .map(t => {
           const s = starsMap[t.num] || 0;
-          const starsHtml = [1, 2, 3].map(i => `<span class="${i <= s ? "text-amber-400" : "text-slate-500"}">★</span>`).join("");
-          return `
-            <button onclick="openTopicDetail(${t.num})"
-              class="w-full text-left rounded-3xl p-4 card-dark hover:border-cyan-400/60 transition">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-cyan-300">${t.num}-mavzu${t.inf ? " · ∞" : ""}</span>
-                <span class="text-sm tracking-wider">${starsHtml}</span>
-              </div>
-              <p class="text-sm font-extrabold text-white mt-1.5">${t.title}</p>
-            </button>
-          `;
+          const starsHtml = [1, 2, 3].map(i => '<span class="' + (i <= s ? "text-amber-400" : "text-slate-500") + '">★</span>').join("");
+          return '<button type="button" onclick="openTopicDetail(' + t.num + ')" class="w-full text-left rounded-3xl p-4 card-dark hover:border-cyan-400/60 transition">' +
+            '<div class="flex items-center justify-between text-xs">' +
+            '<span class="font-bold text-cyan-300">' + t.num + '-mavzu' + (t.inf ? " · ∞" : "") + '</span>' +
+            '<span class="text-sm tracking-wider">' + starsHtml + '</span>' +
+            '</div>' +
+            '<p class="text-sm font-extrabold text-white mt-1.5">' + t.title + '</p>' +
+            '</button>';
         }).join("");
     }
 
@@ -434,7 +364,7 @@
       document.getElementById("topic-detail-view").classList.remove("hidden");
       const s = getStarsMap()[1] || 0;
       document.getElementById("detail-stars").innerHTML =
-        [1, 2, 3].map(i => `<span class="${i <= s ? "text-amber-400" : "text-slate-500"}">★</span>`).join("");
+        [1, 2, 3].map(i => '<span class="' + (i <= s ? "text-amber-400" : "text-slate-500") + '">★</span>').join("");
       updateSimValues();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -456,7 +386,6 @@
       lbl.textContent = hidden ? "▼ ochish" : "▲ yopish";
     }
 
-    // --- JONLI SIMULYATSIYA LOGIKASI ---
     let targetDist = 50;
     let carTimer = null;
 
@@ -464,9 +393,9 @@
       const options = [40, 50, 60, 80, 90, 100, 120];
       targetDist = options[Math.floor(Math.random() * options.length)];
       document.getElementById("sim-mission-text").textContent =
-        `🎯 Mashina 10 s da aniq ${targetDist} m yo‘l bossin (±1 m). v₀ va a ni tanlang.`;
+        "🎯 Mashina 10 s da aniq " + targetDist + " m yo‘l bossin (±1 m). v₀ va a ni tanlang.";
       document.getElementById("sim-mission-status").textContent = "";
-      document.getElementById("sim-flag").style.left = `${Math.min(95, (targetDist / 250) * 100)}%`;
+      document.getElementById("sim-flag").style.left = Math.min(95, (targetDist / 250) * 100) + "%";
       updateSimValues();
     }
 
@@ -477,12 +406,12 @@
       const x = v0 * t + 0.5 * a * t * t;
       const v = v0 + a * t;
 
-      document.getElementById("sim-v0-label").textContent = `${v0} m/s`;
-      document.getElementById("sim-a-label").textContent = `${a.toFixed(1)} m/s²`;
-      document.getElementById("sim-x-formula").textContent = `x = ${v0}·10 + ${a}·10²/2 = ${x.toFixed(0)} m`;
-      document.getElementById("sim-v-formula").textContent = `v = ${v0} + ${a}·10 = ${v.toFixed(0)} m/s`;
-      document.getElementById("sim-x-box").textContent = `${x.toFixed(0)} m`;
-      document.getElementById("sim-v-box").textContent = `${v.toFixed(0)} m/s`;
+      document.getElementById("sim-v0-label").textContent = v0 + " m/s";
+      document.getElementById("sim-a-label").textContent = a.toFixed(1) + " m/s²";
+      document.getElementById("sim-x-formula").textContent = "x = " + v0 + "·10 + " + a + "·10²/2 = " + x.toFixed(0) + " m";
+      document.getElementById("sim-v-formula").textContent = "v = " + v0 + " + " + a + "·10 = " + v.toFixed(0) + " m/s";
+      document.getElementById("sim-x-box").textContent = x.toFixed(0) + " m";
+      document.getElementById("sim-v-box").textContent = v.toFixed(0) + " m/s";
       document.getElementById("sim-type-box").textContent = a > 0 ? "tekis tezlanuvchan" : "tekis harakat";
 
       drawGraphs(v0, a);
@@ -523,29 +452,28 @@
       carTimer = setInterval(() => {
         elapsed += 0.2;
         const x = v0 * elapsed + 0.5 * a * elapsed * elapsed;
-        car.style.left = `${Math.min(92, (x / 250) * 100)}%`;
+        car.style.left = Math.min(92, (x / 250) * 100) + "%";
 
         if (elapsed >= 10) {
           clearInterval(carTimer);
           const finalX = v0 * 10 + 0.5 * a * 100;
           const status = document.getElementById("sim-mission-status");
           if (Math.abs(finalX - targetDist) <= 1) {
-            status.textContent = `✅ Barakalla! Mashina aniq ${finalX.toFixed(0)} m ga yetdi!`;
+            status.textContent = "✅ Barakalla! Mashina aniq " + finalX.toFixed(0) + " m ga yetdi!";
             status.className = "text-[11px] text-emerald-300 font-bold mt-1";
           } else {
-            status.textContent = `⚠️ Mashina ${finalX.toFixed(0)} m bosdi (maqsad: ${targetDist} m). Qayta sozlang.`;
+            status.textContent = "⚠️ Mashina " + finalX.toFixed(0) + " m bosdi (maqsad: " + targetDist + " m). Qayta sozlang.";
             status.className = "text-[11px] text-amber-300 mt-1";
           }
         }
       }, 40);
     }
 
-    // --- TEST MODALI ---
     let qList = [], qIdx = 0, qScore = 0, qLock = false;
     function openTopicTest(num, isMixed) {
-      qList = [...TOPIC1_QUESTIONS].sort(() => Math.random() - 0.5);
+      qList = TOPIC1_QUESTIONS.slice().sort(() => Math.random() - 0.5);
       qIdx = 0; qScore = 0;
-      document.getElementById("modal-title").textContent = isMixed ? "🎲 Aralash test" : `${num}-mavzu testi`;
+      document.getElementById("modal-title").textContent = isMixed ? "🎲 Aralash test" : (num + "-mavzu testi");
       document.getElementById("modal-play").classList.remove("hidden");
       document.getElementById("modal-done").classList.add("hidden");
       document.getElementById("test-modal").classList.remove("hidden");
@@ -554,17 +482,15 @@
     function renderModalQ() {
       qLock = false;
       const item = qList[qIdx];
-      document.getElementById("modal-progress").textContent = `Savol ${qIdx + 1} / ${qList.length}`;
-      document.getElementById("modal-score").textContent = `To‘g‘ri: ${qScore}`;
+      document.getElementById("modal-progress").textContent = "Savol " + (qIdx + 1) + " / " + qList.length;
+      document.getElementById("modal-score").textContent = "To‘g‘ri: " + qScore;
       document.getElementById("modal-q-text").textContent = item.q;
       document.getElementById("modal-fb").classList.add("hidden");
       document.getElementById("modal-next").classList.add("hidden");
-      document.getElementById("modal-opts").innerHTML = item.opts.map((o, i) => `
-        <button onclick="pickModalOpt(${i})" id="mopt-${i}"
-          class="w-full text-left p-3 rounded-2xl bg-slate-900 border border-white/10 text-xs font-semibold">
-          ${["A","B","C","D"][i]}) ${o}
-        </button>
-      `).join("");
+      document.getElementById("modal-opts").innerHTML = item.opts.map((o, i) =>
+        '<button type="button" onclick="pickModalOpt(' + i + ')" id="mopt-' + i + '" class="w-full text-left p-3 rounded-2xl bg-slate-900 border border-white/10 text-xs font-semibold">' +
+        ["A","B","C","D"][i] + ") " + o + "</button>"
+      ).join("");
     }
     function pickModalOpt(i) {
       if (qLock) return; qLock = true;
@@ -572,13 +498,13 @@
       const fb = document.getElementById("modal-fb");
       if (i === item.ans) {
         qScore++;
-        document.getElementById(`mopt-${i}`).classList.add("border-emerald-400", "bg-emerald-500/20");
+        document.getElementById("mopt-" + i).classList.add("border-emerald-400", "bg-emerald-500/20");
         fb.className = "text-xs p-2.5 rounded-xl bg-emerald-500/20 text-emerald-200";
         fb.textContent = "✅ To‘g‘ri!";
       } else {
-        document.getElementById(`mopt-${i}`).classList.add("border-rose-400", "bg-rose-500/20");
+        document.getElementById("mopt-" + i).classList.add("border-rose-400", "bg-rose-500/20");
         fb.className = "text-xs p-2.5 rounded-xl bg-rose-500/20 text-rose-200";
-        fb.textContent = `❌ To‘g‘ri javob: ${item.opts[item.ans]}`;
+        fb.textContent = "❌ To‘g‘ri javob: " + item.opts[item.ans];
       }
       fb.classList.remove("hidden");
       document.getElementById("modal-next").classList.remove("hidden");
@@ -591,7 +517,7 @@
         document.getElementById("modal-play").classList.add("hidden");
         document.getElementById("modal-done").classList.remove("hidden");
         document.getElementById("modal-stars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
-        document.getElementById("modal-summary").textContent = `${qList.length} ta savoldan ${qScore} tasiga to‘g‘ri javob berdingiz.`;
+        document.getElementById("modal-summary").textContent = qList.length + " ta savoldan " + qScore + " tasiga to‘g‘ri javob berdingiz.";
       }
     }
     function closeTestModal() {
@@ -603,4 +529,3 @@
   </script>
 </body>
 </html>
- 
