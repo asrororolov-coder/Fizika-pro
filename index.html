@@ -2231,3 +2231,13 @@ document.querySelectorAll('button[onclick*="learn"]').forEach(function(b){
     return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   };
 </script>
+<script>
+  function goToMechanics() {
+    window.location.href = "./mexanika.html";
+  }
+
+  // Agar avvalroq openMechanicsScreen() ishlatilgan bo'lsa, uni ham shunga bog'laymiz:
+  function openMechanicsScreen() {
+    goToMechanics();
+  }
+</script>
