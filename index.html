@@ -194,7 +194,7 @@
             <span>Keling, tanishaylik!</span>
             <span>👋</span>
           </h2>
-          <button type="button" id="close-profile-btn" onclick="closeProfileModal()" class="hidden w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
+          <button type="button" id="close-profile-btn" onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center text-sm">✕</button>
         </div>
         <p class="text-xs text-slate-300 leading-relaxed mb-4">
           Qisqa ma’lumot: qaysi hudud va maktabdansiz? Bu sizga mos darslar, testlar va maktab reytingini shakllantirishga yordam beradi.
@@ -285,6 +285,9 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="goToMechanics()" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-xs font-bold">
+            ⚙️ Mexanika
+          </button>
           <button type="button" onclick="switchTab('ustoz')" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-300 text-xs font-bold flex items-center gap-1 shadow-[0_0_12px_rgba(245,158,11,0.2)]">
             <span>👑</span>
             <span>PRO</span>
@@ -423,10 +426,10 @@
               <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Ballarni kiriting — tahlil avtomatik</p>
             </button>
 
-            <button type="button" onclick="switchTab('learn')" class="glass-card-hover text-left p-3.5 rounded-2xl bg-purple-950/60 border border-purple-500/30">
-              <div class="text-2xl mb-1.5">🧪</div>
-              <h4 class="text-xs font-bold text-white">Virtual laboratoriya</h4>
-              <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Mexanika, mayatnik, prizma va zanjir</p>
+            <button type="button" onclick="goToMechanics()" class="glass-card-hover text-left p-3.5 rounded-2xl bg-purple-950/60 border border-purple-500/30">
+              <div class="text-2xl mb-1.5">⚙️</div>
+              <h4 class="text-xs font-bold text-white">Mexanika (1–56)</h4>
+              <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">56 ta mavzu, formula va simulyatsiya</p>
             </button>
 
             <button type="button" onclick="switchTab('games')" class="glass-card-hover text-left p-3.5 rounded-2xl bg-amber-950/50 border border-amber-500/30">
@@ -466,64 +469,26 @@
               <p class="text-xs text-slate-300 mt-0.5">Parametrlarni o‘zgartirib fizik qonuniyatlarni jonli kuzating.</p>
             </div>
             <button type="button" onclick="goToMechanics()" class="shrink-0 px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[11px] font-bold">
-              ⚙️ 1–56 Mexanika
+              ⚙️ Mexanika
             </button>
           </div>
 
-          <div class="grid grid-cols-4 gap-1.5 mt-3">
-            <button type="button" onclick="selectSimulation('mechanics')" id="sim-btn-mechanics"
-              class="sim-tab-btn py-2 px-1.5 rounded-xl text-[11px] font-bold bg-purple-600 text-white border border-purple-400">
-              ⚙️ Mexanika
-            </button>
+          <div class="grid grid-cols-3 gap-2 mt-3">
             <button type="button" onclick="selectSimulation('pendulum')" id="sim-btn-pendulum"
-              class="sim-tab-btn py-2 px-1.5 rounded-xl text-[11px] font-bold bg-space-900 text-slate-300 border border-white/10">
+              class="sim-tab-btn py-2 px-2 rounded-xl text-xs font-bold bg-purple-600 text-white border border-purple-400">
               🎱 Mayatnik
             </button>
             <button type="button" onclick="selectSimulation('prism')" id="sim-btn-prism"
-              class="sim-tab-btn py-2 px-1.5 rounded-xl text-[11px] font-bold bg-space-900 text-slate-300 border border-white/10">
+              class="sim-tab-btn py-2 px-2 rounded-xl text-xs font-bold bg-space-900 text-slate-300 border border-white/10">
               🌈 Prizma
             </button>
             <button type="button" onclick="selectSimulation('circuit')" id="sim-btn-circuit"
-              class="sim-tab-btn py-2 px-1.5 rounded-xl text-[11px] font-bold bg-space-900 text-slate-300 border border-white/10">
+              class="sim-tab-btn py-2 px-2 rounded-xl text-xs font-bold bg-space-900 text-slate-300 border border-white/10">
               ⚡ Om qonuni
             </button>
           </div>
 
-          <!-- MEXANIKA (1–56 MAVZULAR) TEZKOR LABORATORIYASI -->
-          <div id="sim-panel-mechanics" class="sim-panel mt-3 space-y-3">
-            <div class="bg-space-900/80 rounded-2xl p-3 space-y-2 border border-cyan-400/20">
-              <div class="flex items-center justify-between gap-2">
-                <label for="mech-topic-select" class="text-[11px] font-bold text-cyan-300">Mavzu (1–56):</label>
-                <button type="button" onclick="goToMechanics()" class="text-[11px] font-bold text-amber-300 hover:underline">
-                  To‘liq sahifa →
-                </button>
-              </div>
-              <select id="mech-topic-select" onchange="updateMechanicsLab()"
-                class="w-full bg-space-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
-              </select>
-            </div>
-
-            <canvas id="mechanics-canvas" class="sim-canvas"></canvas>
-
-            <div class="bg-space-900/80 rounded-2xl p-3 space-y-2.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-slate-300 font-semibold">Asosiy formula:</span>
-                <span id="mech-lab-formula" class="font-mono font-extrabold text-cyan-300 bg-cyan-500/15 px-2.5 py-1 rounded-lg">x = x₀ + v₀t + at²/2</span>
-              </div>
-              <p id="mech-lab-desc" class="text-[11px] text-slate-300 leading-relaxed"></p>
-              <div>
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="text-slate-300">Parametr (v / F / ω / ν):</span>
-                  <span id="mech-param-val" class="font-bold text-purple-300">5</span>
-                </div>
-                <input type="range" id="mech-param-slider" min="1" max="10" step="1" value="5"
-                  oninput="document.getElementById('mech-param-val').textContent = this.value"
-                  class="w-full accent-cyan-400" />
-              </div>
-            </div>
-          </div>
-
-          <div id="sim-panel-pendulum" class="sim-panel hidden mt-3 space-y-3">
+          <div id="sim-panel-pendulum" class="sim-panel mt-3 space-y-3">
             <canvas id="pendulum-canvas" class="sim-canvas"></canvas>
             <div class="bg-space-900/80 rounded-2xl p-3 space-y-2">
               <div class="flex justify-between text-xs">
@@ -585,9 +550,9 @@
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <h3 class="text-sm font-extrabold text-white">📘 Muhim formulalar jadvali</h3>
           <div class="space-y-2">
-            <div class="bg-space-900/80 border border-white/10 rounded-2xl p-3 flex items-center justify-between">
+            <div onclick="goToMechanics()" class="cursor-pointer bg-space-900/80 hover:bg-space-800 border border-cyan-500/20 rounded-2xl p-3 flex items-center justify-between transition">
               <div>
-                <span class="text-[10px] text-cyan-400 font-bold uppercase">Mexanika</span>
+                <span class="text-[10px] text-cyan-400 font-bold uppercase">Mexanika (1–56) →</span>
                 <p class="text-xs font-semibold text-white">Nyutonning ikkinchi qonuni</p>
               </div>
               <span class="font-mono text-sm font-extrabold text-purple-300 bg-purple-500/15 px-3 py-1 rounded-xl">F = m · a</span>
@@ -921,73 +886,16 @@
 
   <!-- ==================== ASOSIY JAVASCRIPT MANTIQI ==================== -->
   <script>
-    const MECHANICS_TOPICS_56 = [
-      "Mexanikadagi asosiy tushunchalar",
-      "To'g'ri chiziqli tekis harakat",
-      "To'g'ri chiziqli tekis harakatni grafik tasvirlash",
-      "Harakatning nisbiyligi",
-      "Notekis harakat",
-      "Tekis o'zgaruvchan harakat. Tezlanish. Oniy tezlik",
-      "Tekis o'zgaruvchan harakatda ko'chish",
-      "Ikki jismning harakati",
-      "Tekis o'zgaruvchan harakatni grafik tasvirlash",
-      "Egri chiziqli harakat",
-      "Egri chiziqli harakatda tezlanish",
-      "Aylanma harakatni uzatish",
-      "Aylana bo'ylab notekis harakat",
-      "Kuch. Nyutonning birinchi qonuni",
-      "Massa. Zichlik",
-      "Nyutonning ikkinchi qonuni",
-      "Nyutonning uchinchi qonuni",
-      "Butun olam tortishish qonuni",
-      "Og'irlik kuchi",
-      "Elastiklik kuchi",
-      "Vazn",
-      "Vaznsizlik",
-      "Jismning og'irlik kuchi ta'siridagi vertikal harakati",
-      "Gorizontal otilgan jismning harakati",
-      "Gorizontga burchak ostida otilgan jismning harakati",
-      "Yerning sun'iy yo'ldoshlari",
-      "Ishqalanish kuchi. Tinchlikdagi ishqalanish",
-      "Sirpanish ishqalanish kuchi",
-      "Bir necha kuch ta'siridagi harakat",
-      "Jismning og'irlik markazi",
-      "Muvozanat shartlari",
-      "Kuch va impuls",
-      "Impulsning saqlanish qonuni",
-      "Mexanik ish",
-      "Kinetik energiya",
-      "Potensial energiya",
-      "Deformatsiyalangan prujinaning potensial energiyasi",
-      "To'liq mexanik energiyaning saqlanish qonuni",
-      "Mexanik energiyaning issiqlikka aylanishi",
-      "Quvvat",
-      "Foydali ish koeffitsienti (FIK)",
-      "Bosim. Paskal qonuni",
-      "Gidrostatik bosim",
-      "Tutash idishlar",
-      "Atmosfera bosimi",
-      "Gidravlik press",
-      "Arximed kuchi",
-      "Bernulli qonuni",
-      "Tebranma harakatning asosiy tushunchalari",
-      "Prujinali mayatnik",
-      "Matematik mayatnik",
-      "Garmonik tebranishlar tenglamasi",
-      "Tebranma jismning energiyasi",
-      "Rezonans",
-      "Mexanik to'lqinlar",
-      "Tovush to'lqinlari"
-    ];
-
     function goToMechanics() {
       window.location.href = "./mexanika.html";
     }
 
     const tg = window.Telegram?.WebApp;
     if (tg) {
-      tg.ready();
-      tg.expand();
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (e) {}
     }
 
     const REGIONS_DATA = {
@@ -1088,8 +996,8 @@
       {
         id: 2,
         date: 'E’lon',
-        title: 'BSB / CHSB natijalarini avtomatik hisoblang',
-        body: 'Ustoz bo‘limiga o‘tib o‘quvchilar ballarini kiriting va sifat ko‘rsatkichini bir zumda oling.'
+        title: 'Mexanika (1–56 mavzular) bo‘limi tayyor',
+        body: 'Bosh sahifadagi Mexanika kartochkasini bosing va 56 ta mavzu bilan ishlang.'
       }
     ];
 
@@ -1100,20 +1008,29 @@
       { name: 'Raxmonova Nilufar', score: 14 }
     ];
 
+    function safeGetJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
     let state = {
-      profile: JSON.parse(localStorage.getItem('fpro_profile')) || null,
-      books: parseInt(localStorage.getItem('fpro_books')) || 0,
-      solvedMap: JSON.parse(localStorage.getItem('fpro_solved_map')) || {
+      profile: safeGetJSON('fpro_profile', null),
+      books: parseInt(localStorage.getItem('fpro_books'), 10) || 0,
+      solvedMap: safeGetJSON('fpro_solved_map', {
         'Mexanika': 4,
         'Molekulyar fizika': 2,
         'Elektr va magnit': 3,
         'Optika': 1,
         'Atom va yadro': 1,
         'Astronomiya': 2
-      },
-      customQuestions: JSON.parse(localStorage.getItem('fpro_custom_questions')) || [],
-      news: JSON.parse(localStorage.getItem('fpro_news')) || DEFAULT_NEWS,
-      bsbRecords: JSON.parse(localStorage.getItem('fpro_bsb')) || DEFAULT_BSB,
+      }),
+      customQuestions: safeGetJSON('fpro_custom_questions', []),
+      news: safeGetJSON('fpro_news', DEFAULT_NEWS),
+      bsbRecords: safeGetJSON('fpro_bsb', DEFAULT_BSB),
       activeGrade: 'Umumiy fizika',
       fontScaleIndex: 0,
       newsIndex: 0
@@ -1131,19 +1048,14 @@
 
     function enterApp() {
       document.getElementById('welcome-screen').classList.add('hidden');
-      if (!state.profile) {
-        openProfileModal(false);
-      }
     }
 
-    function openProfileModal(canClose) {
+    function openProfileModal(canClose = true) {
       const modal = document.getElementById('profile-modal');
       const closeBtn = document.getElementById('close-profile-btn');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-
-      if (canClose) closeBtn.classList.remove('hidden');
-      else closeBtn.classList.add('hidden');
+      if (closeBtn) closeBtn.classList.remove('hidden');
 
       if (state.profile) {
         document.getElementById('input-name').value = state.profile.name || '';
@@ -1185,7 +1097,1063 @@
 
     function saveUserProfile(e) {
       e.preventDefault();
-      const name = document.getElementById('input-name').value.
+      const name = document.getElementById('input-name').value.trim();
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const region = document.getElementById('input-region').value;
+      const district = document.getElementById('input-district').value;
+      const school = document.getElementById('input-school').value.trim();
+
+      state.profile = { name, role, region, district, school };
+      localStorage.setItem('fpro_profile', JSON.stringify(state.profile));
+
+      applyProfileUI();
+      closeProfileModal();
+      showToast(`Xush kelibsiz, ${name}!`);
+    }
+
+    function applyProfileUI() {
+      if (!state.profile) return;
+      document.getElementById('header-greeting').textContent = `Salom, ${state.profile.name}! Bugun nimani o‘rganamiz?`;
+      document.getElementById('welcome-school-badge').textContent = `${state.profile.district}, ${state.profile.school}`;
+      document.getElementById('footer-school-name').textContent = `🏫 ${state.profile.region}, ${state.profile.school}`;
+    }
+
+    const FONT_SCALES = [
+      { scale: 1, label: 'A' },
+      { scale: 1.1, label: 'A+' },
+      { scale: 1.2, label: 'A++' }
+    ];
+    function cycleFontSize() {
+      state.fontScaleIndex = (state.fontScaleIndex + 1) % FONT_SCALES.length;
+      const item = FONT_SCALES[state.fontScaleIndex];
+      document.documentElement.style.setProperty('--font-scale', item.scale);
+      document.getElementById('font-btn-label').textContent = item.label;
+      showToast(`Matn o‘lchami: ${item.label}`);
+    }
+
+    function switchTab(tabName, subOption) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      const targetTab = document.getElementById(`tab-${tabName}`);
+      if (targetTab) targetTab.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-gradient-to-b', 'from-cyan-400/25', 'to-purple-500/25', 'border', 'border-cyan-400/40', 'text-white');
+        btn.classList.add('text-slate-400');
+      });
+
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('bg-gradient-to-b', 'from-cyan-400/25', 'to-purple-500/25', 'border', 'border-cyan-400/40', 'text-white');
+      }
+
+      if (tabName === 'ustoz' && subOption) {
+        switchUstozSubTab(subOption);
+      }
+      if (tabName === 'learn') {
+        resizeAllSimCanvases();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderGradePills() {
+      const container = document.getElementById('grade-pills');
+      container.innerHTML = '';
+      GRADES_LIST.forEach(g => {
+        const isActive = state.activeGrade === g.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-purple-600/50 border border-purple-400 text-white shadow'
+          : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-space-900/80 border border-white/10 text-slate-300 hover:border-purple-400/40';
+        btn.textContent = g.label;
+        btn.onclick = () => {
+          state.activeGrade = g.id;
+          document.getElementById('active-grade-badge').textContent = g.label;
+          renderGradePills();
+          showToast(`${g.id} dasturi tanlandi`);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCategoriesGrid() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = '';
+      PHYSICS_CATEGORIES.forEach(cat => {
+        const done = state.solvedMap[cat.name] || 0;
+        const pct = Math.min(100, Math.round((done / cat.total) * 100));
+
+        const card = document.createElement('div');
+        card.onclick = () => {
+          if (cat.name === 'Mexanika') {
+            goToMechanics();
+            return;
+          }
+          switchTab('mashq');
+          document.getElementById('quiz-filter-select').value = cat.name;
+          startQuiz(cat.name);
+        };
+        card.className = 'glass-card glass-card-hover cursor-pointer rounded-3xl p-4 text-center flex flex-col items-center justify-between';
+        card.innerHTML = `
+          <div class="text-4xl mb-2 drop-shadow-[0_4px_12px_rgba(139,92,246,0.4)]">${cat.icon}</div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wide ${cat.color}">${cat.name}</h4>
+          <p class="text-[10px] text-slate-400 mt-0.5">${cat.range}</p>
+          <div class="w-full h-1.5 bg-space-950 rounded-full overflow-hidden mt-2.5">
+            <div class="h-full bg-gradient-to-r from-cyan-400 to-purple-500" style="width: ${pct}%"></div>
+          </div>
+          <span class="text-[10px] text-slate-300 mt-1.5 font-medium">${done}/${cat.total} mavzu</span>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateGamificationUI() {
+      document.getElementById('user-books-count').textContent = `${state.books} 📚`;
+      const level = Math.floor(state.books / 50) + 1;
+      const titles = ['Yosh tadqiqotchi', 'Fizika bilimdoni', 'Kvant ustasi', 'Koinot kashfiyotchisi', 'Akademik PRO'];
+      const title = titles[Math.min(level - 1, titles.length - 1)];
+      document.getElementById('user-level-label').textContent = `${level}-bosqich • ${title}`;
+
+      const remainder = state.books % 50;
+      document.getElementById('level-progress-text').textContent = `${remainder} / 50 📚`;
+      document.getElementById('level-progress-bar').style.width = `${Math.max(8, (remainder / 50) * 100)}%`;
+
+      renderPlanetStages();
+    }
+
+    function addBooks(amount) {
+      state.books += amount;
+      localStorage.setItem('fpro_books', state.books);
+      updateGamificationUI();
+    }
+
+    function renderNewsBanner() {
+      if (!state.news.length) return;
+      const item = state.news[state.newsIndex % state.news.length];
+      document.getElementById('news-date').textContent = item.date;
+      document.getElementById('news-title').textContent = item.title;
+      document.getElementById('news-body').textContent = item.body;
+    }
+
+    function nextNews() {
+      if (!state.news.length) return;
+      state.newsIndex = (state.newsIndex + 1) % state.news.length;
+      renderNewsBanner();
+    }
+
+    let currentQuizList = [];
+    let currentQuizIndex = 0;
+    let currentQuizScore = 0;
+    let quizAnswered = false;
+
+    function getAllQuestions() {
+      return [...state.customQuestions, ...DEFAULT_QUESTIONS];
+    }
+
+    function startQuiz(category = 'all', isDaily = false) {
+      if (isDaily) switchTab('mashq');
+      const all = getAllQuestions();
+      let filtered = category === 'all' ? all : all.filter(q => q.category === category);
+      if (!filtered.length) filtered = all;
+
+      currentQuizList = [...filtered].sort(() => Math.random() - 0.5).slice(0, 5);
+      currentQuizIndex = 0;
+      currentQuizScore = 0;
+
+      document.getElementById('quiz-category-label').textContent = isDaily
+        ? '🎯 Kunlik maxsus vazifa (5 savol)'
+        : `Bo‘lim: ${category === 'all' ? 'Barcha mavzular' : category}`;
+
+      document.getElementById('quiz-container').classList.remove('hidden');
+      document.getElementById('quiz-result-screen').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = currentQuizList[currentQuizIndex];
+      document.getElementById('quiz-counter').textContent = `Savol ${currentQuizIndex + 1} / ${currentQuizList.length}`;
+      document.getElementById('quiz-score-badge').textContent = `To‘g‘ri: ${currentQuizScore}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIndex + 1) / currentQuizList.length) * 100}%`;
+      document.getElementById('quiz-tag').textContent = q.category;
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optsContainer = document.getElementById('quiz-options');
+      optsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `quiz-opt-btn-${idx}`;
+        btn.onclick = () => selectQuizAnswer(idx);
+        btn.className = 'w-full text-left p-3.5 rounded-2xl bg-space-900/90 hover:bg-space-800 border border-white/10 text-xs font-semibold text-white flex items-center gap-3 transition';
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-xl bg-white/10 flex items-center justify-center font-extrabold text-cyan-300 shrink-0">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+        optsContainer.appendChild(btn);
+      });
+    }
+
+    function selectQuizAnswer(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = currentQuizList[currentQuizIndex];
+      const isCorrect = selectedIdx === q.correct;
+      const feedback = document.getElementById('quiz-feedback');
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`quiz-opt-btn-${idx}`);
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.classList.remove('bg-space-900/90', 'border-white/10');
+          btn.classList.add('bg-emerald-500/25', 'border-emerald-400', 'text-emerald-200');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove('bg-space-900/90', 'border-white/10');
+          btn.classList.add('bg-rose-500/25', 'border-rose-400', 'text-rose-200');
+        }
+      });
+
+      if (isCorrect) {
+        currentQuizScore++;
+        state.solvedMap[q.category] = (state.solvedMap[q.category] || 0) + 1;
+        localStorage.setItem('fpro_solved_map', JSON.stringify(state.solvedMap));
+        renderCategoriesGrid();
+
+        feedback.className = 'rounded-2xl p-3 text-xs leading-relaxed bg-emerald-500/15 border border-emerald-400/40 text-emerald-200';
+        feedback.innerHTML = `✅ <strong>Barakalla!</strong> ${q.explanation || ''}`;
+      } else {
+        feedback.className = 'rounded-2xl p-3 text-xs leading-relaxed bg-rose-500/15 border border-rose-400/40 text-rose-200';
+        feedback.innerHTML = `❌ <strong>Noto‘g‘ri.</strong> ${q.explanation || ''}`;
+      }
+
+      feedback.classList.remove('hidden');
+      document.getElementById('quiz-next-btn').classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      currentQuizIndex++;
+      if (currentQuizIndex < currentQuizList.length) {
+        renderQuizQuestion();
+      } else {
+        document.getElementById('quiz-container').classList.add('hidden');
+        document.getElementById('quiz-result-screen').classList.remove('hidden');
+        const earned = currentQuizScore * 5;
+        addBooks(earned);
+        document.getElementById('quiz-final-summary').textContent =
+          `Siz ${currentQuizList.length} ta savoldan ${currentQuizScore} tasiga to‘g‘ri javob berdingiz.`;
+        document.getElementById('quiz-earned-books').textContent = earned;
+
+        if (typeof window.saveQuizResultToCloud === 'function') {
+          window.saveQuizResultToCloud({
+            studentName: state.profile?.name || "O‘quvchi",
+            className: state.activeGrade || "-",
+            quizCode: "MASHQ",
+            score: currentQuizScore,
+            total: currentQuizList.length
+          }).catch(() => {});
+        }
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const mashqActive = document.getElementById('tab-mashq').classList.contains('active');
+      if (!mashqActive) return;
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        selectQuizAnswer(parseInt(e.key, 10) - 1);
+      } else if (e.key === 'Enter' && quizAnswered) {
+        nextQuizQuestion();
+      }
+    });
+
+    const DUEL_FORMULAS = [
+      { prompt: 'Zichlik (ρ)', answer: 'ρ = m / V', wrong: ['ρ = F / S', 'ρ = m · g', 'ρ = U / I'] },
+      { prompt: 'Bosim (P)', answer: 'P = F / S', wrong: ['P = A / t', 'P = m · v', 'P = I · U'] },
+      { prompt: 'Kinetik energiya (Ek)', answer: 'Ek = mv² / 2', wrong: ['Ek = mgh', 'Ek = kx² / 2', 'Ek = qU'] },
+      { prompt: 'Elektr quvvati (P)', answer: 'P = U · I', wrong: ['P = I / R', 'P = q / t', 'P = U / R'] },
+      { prompt: 'Mexanik ish (A)', answer: 'A = F · s', wrong: ['A = F / t', 'A = m · a', 'A = P · V'] },
+      { prompt: 'Tezlik (v)', answer: 'v = s / t', wrong: ['v = a / t', 'v = F · m', 'v = s · t'] },
+      { prompt: 'Gravitatsiya kuchi', answer: 'F = G·m₁m₂/r²', wrong: ['F = k·q₁q₂/r²', 'F = m · a', 'F = ρ · g · V'] },
+      { prompt: 'Foton energiyasi (E)', answer: 'E = h · ν', wrong: ['E = m · c', 'E = U · q', 'E = k · T'] }
+    ];
+
+    let duelTimerInt = null;
+    let duelSeconds = 60;
+    let duelScore = 0;
+    let duelCombo = 0;
+    let currentDuelItem = null;
+
+    function startFormulaDuel() {
+      duelSeconds = 60;
+      duelScore = 0;
+      duelCombo = 0;
+      document.getElementById('duel-score').textContent = '0';
+      document.getElementById('duel-combo').textContent = '0';
+      document.getElementById('duel-timer').textContent = '60s';
+
+      document.getElementById('duel-start-box').classList.add('hidden');
+      document.getElementById('duel-play-box').classList.remove('hidden');
+
+      nextDuelRound();
+
+      clearInterval(duelTimerInt);
+      duelTimerInt = setInterval(() => {
+        duelSeconds--;
+        document.getElementById('duel-timer').textContent = `${duelSeconds}s`;
+        if (duelSeconds <= 0) {
+          clearInterval(duelTimerInt);
+          endFormulaDuel();
+        }
+      }, 1000);
+    }
+
+    function nextDuelRound() {
+      currentDuelItem = DUEL_FORMULAS[Math.floor(Math.random() * DUEL_FORMULAS.length)];
+      document.getElementById('duel-prompt').textContent = currentDuelItem.prompt;
+
+      const options = [currentDuelItem.answer, ...currentDuelItem.wrong].sort(() => Math.random() - 0.5);
+      const box = document.getElementById('duel-options');
+      box.innerHTML = '';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'p-3.5 rounded-2xl bg-space-900 hover:bg-purple-600/30 border border-white/15 font-mono text-xs font-extrabold text-cyan-300 transition active:scale-95';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (opt === currentDuelItem.answer) {
+            duelCombo++;
+            duelScore += 10 + duelCombo * 2;
+            addBooks(2);
+            showToast(`⚡ To‘g‘ri! +${10 + duelCombo * 2} ball`);
+          } else {
+            duelCombo = 0;
+            showToast(`❌ Xato! To‘g‘risi: ${currentDuelItem.answer}`);
+          }
+          document.getElementById('duel-score').textContent = duelScore;
+          document.getElementById('duel-combo').textContent = duelCombo;
+          nextDuelRound();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function endFormulaDuel() {
+      document.getElementById('duel-play-box').classList.add('hidden');
+      const startBox = document.getElementById('duel-start-box');
+      startBox.classList.remove('hidden');
+      startBox.innerHTML = `
+        <div class="text-4xl">🏁</div>
+        <h4 class="text-base font-extrabold text-white">Vaqt tugadi!</h4>
+        <p class="text-xs text-slate-300">Yakuniy natijangiz: <span class="text-amber-400 font-extrabold">${duelScore} ball</span></p>
+        <button type="button" onclick="startFormulaDuel()" class="neon-btn px-6 py-3 rounded-xl font-bold text-xs text-white">🔄 Yana o‘ynash</button>
+      `;
+    }
+
+    function renderPlanetStages() {
+      const stages = [
+        { name: 'Oy bazasi', req: 0, icon: '🌕', desc: 'Boshlang‘ich fizika qonunlari' },
+        { name: 'Mars stansiyasi', req: 30, icon: '🔴', desc: 'Mexanika va harakat' },
+        { name: 'Yupiter orbitasi', req: 80, icon: '🟠', desc: 'Elektr va magnetizm' },
+        { name: 'Saturn halqalari', req: 150, icon: '🪐', desc: 'Optika va to‘lqinlar' },
+        { name: 'Kvant galaktikasi', req: 250, icon: '🌌', desc: 'Atom va yadro fizikasi' }
+      ];
+      const list = document.getElementById('planet-stages-list');
+      list.innerHTML = '';
+
+      stages.forEach(st => {
+        const unlocked = state.books >= st.req;
+        const div = document.createElement('div');
+        div.className = `p-3 rounded-2xl border flex items-center justify-between ${
+          unlocked ? 'bg-indigo-950/60 border-cyan-400/40' : 'bg-space-900/50 border-white/10 opacity-60'
+        }`;
+        div.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${st.icon}</span>
+            <div>
+              <h4 class="text-xs font-bold text-white">${st.name}</h4>
+              <p class="text-[10px] text-slate-300">${st.desc}</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl ${
+            unlocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-slate-400'
+          }">
+            ${unlocked ? '✓ Ochiq' : `🔒 ${st.req} 📚`}
+          </span>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function switchUstozSubTab(sub) {
+      document.querySelectorAll('.ustoz-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`ustoz-panel-${sub}`).classList.remove('hidden');
+
+      document.querySelectorAll('.ustoz-sub-btn').forEach(b => {
+        b.classList.remove('bg-purple-600', 'text-white');
+        b.classList.add('text-slate-300');
+      });
+      const active = document.getElementById(`ustoz-tab-${sub}`);
+      if (active) {
+        active.classList.add('bg-purple-600', 'text-white');
+        active.classList.remove('text-slate-300');
+      }
+    }
+
+    function addBsbStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById('bsb-student-name').value.trim();
+      const score = parseFloat(document.getElementById('bsb-student-score').value);
+      if (!name || isNaN(score)) return;
+
+      state.bsbRecords.push({ name, score });
+      localStorage.setItem('fpro_bsb', JSON.stringify(state.bsbRecords));
+      document.getElementById('bsb-student-name').value = '';
+      document.getElementById('bsb-student-score').value = '';
+      renderBsbTable();
+      showToast(`${name} qo‘shildi`);
+    }
+
+    function removeBsbStudent(idx) {
+      state.bsbRecords.splice(idx, 1);
+      localStorage.setItem('fpro_bsb', JSON.stringify(state.bsbRecords));
+      renderBsbTable();
+    }
+
+    function clearBsbList() {
+      state.bsbRecords = [];
+      localStorage.setItem('fpro_bsb', JSON.stringify(state.bsbRecords));
+      renderBsbTable();
+      showToast('Ro‘yxat tozalandi');
+    }
+
+    function getGradeFromPct(pct) {
+      if (pct >= 86) return { mark: 5, cls: 'text-emerald-400' };
+      if (pct >= 71) return { mark: 4, cls: 'text-cyan-400' };
+      if (pct >= 56) return { mark: 3, cls: 'text-amber-400' };
+      return { mark: 2, cls: 'text-rose-400' };
+    }
+
+    function renderBsbTable() {
+      const tbody = document.getElementById('bsb-table-body');
+      const maxScore = parseFloat(document.getElementById('bsb-max-score').value) || 25;
+      tbody.innerHTML = '';
+
+      if (!state.bsbRecords.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">Hozircha o‘quvchilar kiritilmagan</td></tr>';
+        document.getElementById('bsb-avg-score').textContent = '0';
+        document.getElementById('bsb-pass-rate').textContent = '0%';
+        document.getElementById('bsb-quality-rate').textContent = '0%';
+        return;
+      }
+
+      let totalScore = 0;
+      let passCount = 0;
+      let qualityCount = 0;
+
+      state.bsbRecords.forEach((item, idx) => {
+        const pct = Math.min(100, Math.round((item.score / maxScore) * 100));
+        const gradeObj = getGradeFromPct(pct);
+        totalScore += item.score;
+        if (gradeObj.mark >= 3) passCount++;
+        if (gradeObj.mark >= 4) qualityCount++;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="p-2.5 font-medium text-white">${item.name}</td>
+          <td class="p-2.5 text-center text-slate-200">${item.score}/${maxScore}</td>
+          <td class="p-2.5 text-center text-slate-300">${pct}%</td>
+          <td class="p-2.5 text-center font-extrabold ${gradeObj.cls}">${gradeObj.mark}</td>
+          <td class="p-2.5 text-right">
+            <button type="button" onclick="removeBsbStudent(${idx})" class="text-rose-400 hover:text-rose-300 px-1">✕</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const n = state.bsbRecords.length;
+      document.getElementById('bsb-avg-score').textContent = (totalScore / n).toFixed(1);
+      document.getElementById('bsb-pass-rate').textContent = `${Math.round((passCount / n) * 100)}%`;
+      document.getElementById('bsb-quality-rate').textContent = `${Math.round((qualityCount / n) * 100)}%`;
+    }
+
+    function copyBsbReport() {
+      const className = document.getElementById('bsb-class-name').value;
+      const maxScore = document.getElementById('bsb-max-score').value;
+      const avg = document.getElementById('bsb-avg-score').textContent;
+      const pass = document.getElementById('bsb-pass-rate').textContent;
+      const qual = document.getElementById('bsb-quality-rate').textContent;
+
+      let text = `📊 FIZIKA BSB/CHSB HISOBOTI (${className})\nMaksimal ball: ${maxScore}\n`;
+      state.bsbRecords.forEach((r, i) => {
+        const pct = Math.round((r.score / maxScore) * 100);
+        text += `${i + 1}. ${r.name}: ${r.score} ball (${pct}%)\n`;
+      });
+      text += `\nO‘rtacha ball: ${avg} | O‘zlashtirish: ${pass} | Sifat: ${qual}`;
+
+      copyToClipboard(text, 'BSB hisoboti nusxalandi!');
+    }
+
+    function addCustomQuestion(e) {
+      e.preventDefault();
+      const category = document.getElementById('new-q-category').value;
+      const correct = parseInt(document.getElementById('new-q-correct').value, 10);
+      const question = document.getElementById('new-q-text').value.trim();
+      const options = [
+        document.getElementById('new-q-opt0').value.trim(),
+        document.getElementById('new-q-opt1').value.trim(),
+        document.getElementById('new-q-opt2').value.trim(),
+        document.getElementById('new-q-opt3').value.trim()
+      ];
+      const explanation = document.getElementById('new-q-exp').value.trim() || 'O‘qituvchi tomonidan qo‘shilgan savol.';
+
+      state.customQuestions.unshift({
+        id: Date.now(),
+        category,
+        question,
+        options,
+        correct,
+        explanation
+      });
+
+      localStorage.setItem('fpro_custom_questions', JSON.stringify(state.customQuestions));
+      e.target.reset();
+      renderCustomQuestionsList();
+      showToast('✅ Yangi savol qo‘shildi!');
+    }
+
+    function deleteCustomQuestion(id) {
+      state.customQuestions = state.customQuestions.filter(q => q.id !== id);
+      localStorage.setItem('fpro_custom_questions', JSON.stringify(state.customQuestions));
+      renderCustomQuestionsList();
+      showToast('Savol o‘chirildi');
+    }
+
+    function renderCustomQuestionsList() {
+      document.getElementById('custom-q-count').textContent = state.customQuestions.length;
+      const list = document.getElementById('custom-questions-list');
+      list.innerHTML = '';
+
+      if (!state.customQuestions.length) {
+        list.innerHTML = '<p class="text-[11px] text-slate-400">Hozircha qo‘shimcha savollar yo‘q.</p>';
+        return;
+      }
+
+      state.customQuestions.forEach(q => {
+        const div = document.createElement('div');
+        div.className = 'bg-space-900/90 border border-white/10 rounded-xl p-2.5 flex items-start justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">${q.category}</span>
+            <p class="text-xs text-white font-medium mt-1">${q.question}</p>
+          </div>
+          <button type="button" onclick="deleteCustomQuestion(${q.id})" class="text-rose-400 text-xs px-1">✕</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function addNewsItem(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-news-title').value.trim();
+      const body = document.getElementById('new-news-body').value.trim();
+
+      state.news.unshift({
+        id: Date.now(),
+        date: 'Yangi',
+        title,
+        body
+      });
+      state.newsIndex = 0;
+      localStorage.setItem('fpro_news', JSON.stringify(state.news));
+      if (typeof window.addNewsToCloud === 'function') {
+        window.addNewsToCloud(title, body).catch(() => {});
+      }
+      e.target.reset();
+      renderNewsBanner();
+      renderNewsManageList();
+      showToast('📢 Yangilik bosh sahifaga chiqarildi!');
+    }
+
+    function deleteNewsItem(id) {
+      if (state.news.length <= 1) {
+        showToast('Kamida 1 ta yangilik qolishi kerak');
+        return;
+      }
+      state.news = state.news.filter(n => n.id !== id);
+      state.newsIndex = 0;
+      localStorage.setItem('fpro_news', JSON.stringify(state.news));
+      renderNewsBanner();
+      renderNewsManageList();
+    }
+
+    function renderNewsManageList() {
+      const list = document.getElementById('news-manage-list');
+      list.innerHTML = '';
+      state.news.forEach(n => {
+        const div = document.createElement('div');
+        div.className = 'bg-space-900/80 border border-white/10 rounded-xl p-2.5 flex items-start justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <p class="text-xs font-bold text-white">${n.title}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${n.body}</p>
+          </div>
+          <button type="button" onclick="deleteNewsItem(${n.id})" class="text-rose-400 text-xs px-1">✕</button>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function copyToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Nusxalashda xatolik yuz berdi');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportAppData() {
+      const backup = {
+        app: 'Fizika PRO',
+        exportedAt: new Date().toISOString(),
+        news: state.news,
+        customQuestions: state.customQuestions,
+        bsbRecords: state.bsbRecords
+      };
+      copyToClipboard(JSON.stringify(backup, null, 2), '📤 JSON zaxira nusxalandi!');
+    }
+
+    function resetAllDemoData() {
+      localStorage.removeItem('fpro_news');
+      localStorage.removeItem('fpro_custom_questions');
+      localStorage.removeItem('fpro_bsb');
+      state.news = [...DEFAULT_NEWS];
+      state.customQuestions = [];
+      state.bsbRecords = [...DEFAULT_BSB];
+      renderNewsBanner();
+      renderNewsManageList();
+      renderCustomQuestionsList();
+      renderBsbTable();
+      showToast('🔄 Standart ma’lumotlar tiklandi');
+    }
+
+    let solarRunning = true;
+    let solarAngle = 0;
+    let activeSim = 'pendulum';
+    let simTime = 0;
+
+    function toggleSolarAnimation() {
+      solarRunning = !solarRunning;
+      document.getElementById('solar-toggle-btn').textContent = solarRunning ? '⏸ To‘xtatish' : '▶ Davom etish';
+    }
+
+    function selectSimulation(type) {
+      activeSim = type;
+      document.querySelectorAll('.sim-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`sim-panel-${type}`).classList.remove('hidden');
+
+      document.querySelectorAll('.sim-tab-btn').forEach(b => {
+        b.classList.remove('bg-purple-600', 'text-white', 'border-purple-400');
+        b.classList.add('bg-space-900', 'text-slate-300', 'border-white/10');
+      });
+      const activeBtn = document.getElementById(`sim-btn-${type}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-space-900', 'text-slate-300', 'border-white/10');
+        activeBtn.classList.add('bg-purple-600', 'text-white', 'border-purple-400');
+      }
+
+      resizeAllSimCanvases();
+    }
+
+    function updateCircuitStats() {
+      const u = parseFloat(document.getElementById('circuit-u').value);
+      const r = parseFloat(document.getElementById('circuit-r').value);
+      const i = (u / r).toFixed(2);
+      document.getElementById('circuit-u-val').textContent = `${u} V`;
+      document.getElementById('circuit-r-val').textContent = `${r} Ω`;
+      document.getElementById('circuit-i-val').textContent = `${i} A`;
+    }
+
+    function resizeCanvasToDisplaySize(canvas) {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width * window.devicePixelRatio;
+        canvas.height = rect.height * window.devicePixelRatio;
+      }
+    }
+
+    function resizeAllSimCanvases() {
+      resizeCanvasToDisplaySize(document.getElementById('solar-canvas'));
+      resizeCanvasToDisplaySize(document.getElementById('pendulum-canvas'));
+      resizeCanvasToDisplaySize(document.getElementById('prism-canvas'));
+      resizeCanvasToDisplaySize(document.getElementById('circuit-canvas'));
+    }
+
+    function drawSolarSystem() {
+      const canvas = document.getElementById('solar-canvas');
+      if (!canvas || !canvas.width) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      for (let i = 0; i < 28; i++) {
+        const sx = ((i * 73) % w);
+        const sy = ((i * 41) % h);
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+
+      const sunGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 26);
+      sunGrad.addColorStop(0, '#FEF08A');
+      sunGrad.addColorStop(0.5, '#F59E0B');
+      sunGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      const planets = [
+        { name: 'Merkuriy', rx: 42, ry: 16, speed: 1.8, r: 4, color: '#94A3B8' },
+        { name: 'Yer', rx: 72, ry: 28, speed: 1.2, r: 6, color: '#38BDF8' },
+        { name: 'Mars', rx: 102, ry: 40, speed: 0.9, r: 5, color: '#F87171' },
+        { name: 'Yupiter', rx: 138, ry: 54, speed: 0.55, r: 9, color: '#FBBF24' },
+        { name: 'Saturn', rx: 175, ry: 68, speed: 0.38, r: 8, color: '#C084FC', ring: true }
+      ];
+
+      planets.forEach((p, idx) => {
+        if (p.rx > w * 0.46) return;
+        ctx.strokeStyle = 'rgba(139, 92, 246, 0.28)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, p.rx, p.ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const ang = solarAngle * p.speed + idx * 1.3;
+        const px = cx + Math.cos(ang) * p.rx;
+        const py = cy + Math.sin(ang) * p.ry;
+
+        if (p.ring) {
+          ctx.strokeStyle = 'rgba(216, 180, 254, 0.7)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(px, py, p.r * 2.1, p.r * 0.7, -0.3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(px, py, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#E2E8F0';
+        ctx.font = `${Math.max(10, w * 0.024)}px Inter`;
+        ctx.fillText(p.name, px + p.r + 4, py + 3);
+      });
+
+      if (solarRunning) {
+        solarAngle += 0.015;
+      }
+    }
+
+    function drawPendulumWave() {
+      const canvas = document.getElementById('pendulum-canvas');
+      if (!canvas || !canvas.width) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const speed = parseFloat(document.getElementById('pendulum-speed').value) || 1;
+      const count = 11;
+      const topY = 22;
+
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.1, topY);
+      ctx.lineTo(w * 0.9, topY);
+      ctx.stroke();
+
+      for (let i = 0; i < count; i++) {
+        const x = w * 0.14 + (i / (count - 1)) * (w * 0.72);
+        const freq = 1 + i * 0.08;
+        const angle = Math.sin(simTime * speed * freq) * 0.45;
+        const len = h * 0.45 + i * (h * 0.028);
+
+        const bx = x + Math.sin(angle) * len;
+        const by = topY + Math.cos(angle) * len;
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(x, topY);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+
+        const hue = 190 + i * 12;
+        ctx.fillStyle = `hsl(${hue}, 85%, 62%)`;
+        ctx.beginPath();
+        ctx.arc(bx, by, 8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawPrismDispersion() {
+      const canvas = document.getElementById('prism-canvas');
+      if (!canvas || !canvas.width) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const angleDeg = parseFloat(document.getElementById('prism-angle').value) || 35;
+      const cx = w * 0.46;
+      const topY = h * 0.18;
+      const botY = h * 0.84;
+      const halfBase = (botY - topY) * 0.58;
+
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.85)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx, topY);
+      ctx.lineTo(cx - halfBase, botY);
+      ctx.lineTo(cx + halfBase, botY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      const hitX = cx - halfBase * 0.48;
+      const hitY = topY + (botY - topY) * 0.52;
+      const startY = hitY + (angleDeg - 35) * 1.4;
+
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(20, startY);
+      ctx.lineTo(hitX, hitY);
+      ctx.stroke();
+
+      const rainbow = ['#EF4444', '#F97316', '#EAB308', '#22C55E', '#06B6D4', '#3B82F6', '#A855F7'];
+      const exitX = cx + halfBase * 0.48;
+
+      rainbow.forEach((col, idx) => {
+        const spread = (idx - 3) * (angleDeg * 0.14);
+        const ey = hitY + idx * 2.2;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(hitX, hitY);
+        ctx.lineTo(exitX, ey);
+        ctx.lineTo(w - 15, ey + spread + 18);
+        ctx.stroke();
+      });
+    }
+
+    function drawCircuitSim() {
+      const canvas = document.getElementById('circuit-canvas');
+      if (!canvas || !canvas.width) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const u = parseFloat(document.getElementById('circuit-u').value) || 12;
+      const r = parseFloat(document.getElementById('circuit-r').value) || 6;
+      const current = u / r;
+
+      const left = w * 0.18;
+      const right = w * 0.82;
+      const top = h * 0.24;
+      const bot = h * 0.76;
+
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(left, top, right - left, bot - top);
+
+      ctx.fillStyle = '#070815';
+      ctx.fillRect(left - 14, (top + bot) / 2 - 16, 28, 32);
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(left - 14, (top + bot) / 2 - 6);
+      ctx.lineTo(left + 14, (top + bot) / 2 - 6);
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(left - 8, (top + bot) / 2 + 6);
+      ctx.lineTo(left + 8, (top + bot) / 2 + 6);
+      ctx.stroke();
+
+      ctx.fillStyle = '#EC4899';
+      ctx.fillRect(right - 10, (top + bot) / 2 - 22, 20, 44);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 11px Inter';
+      ctx.fillText(`R=${r}Ω`, right + 15, (top + bot) / 2 + 4);
+      ctx.fillStyle = '#FBBF24';
+      ctx.fillText(`U=${u}V`, left - 48, (top + bot) / 2 + 4);
+
+      const perimeter = 2 * ((right - left) + (bot - top));
+      const electronCount = 12;
+      const offset = (simTime * current * 25) % perimeter;
+
+      ctx.fillStyle = '#10B981';
+      for (let i = 0; i < electronCount; i++) {
+        let d = (offset + (i / electronCount) * perimeter) % perimeter;
+        let ex, ey;
+        const wLen = right - left;
+        const hLen = bot - top;
+
+        if (d < wLen) {
+          ex = left + d; ey = top;
+        } else if (d < wLen + hLen) {
+          ex = right; ey = top + (d - wLen);
+        } else if (d < 2 * wLen + hLen) {
+          ex = right - (d - wLen - hLen); ey = bot;
+        } else {
+          ex = left; ey = bot - (d - 2 * wLen - hLen);
+        }
+
+        ctx.beginPath();
+        ctx.arc(ex, ey, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function animateLoop() {
+      simTime += 0.03;
+      drawSolarSystem();
+
+      if (document.getElementById('tab-learn').classList.contains('active')) {
+        if (activeSim === 'pendulum') drawPendulumWave();
+        else if (activeSim === 'prism') drawPrismDispersion();
+        else if (activeSim === 'circuit') drawCircuitSim();
+      }
+      requestAnimationFrame(animateLoop);
+    }
+
+    function initApp() {
+      if (state.profile) {
+        applyProfileUI();
+      }
+      renderGradePills();
+      renderCategoriesGrid();
+      updateGamificationUI();
+      renderNewsBanner();
+      renderNewsManageList();
+      renderCustomQuestionsList();
+      renderBsbTable();
+      startQuiz('all');
+
+      resizeAllSimCanvases();
+      window.addEventListener('resize', resizeAllSimCanvases);
+      animateLoop();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+
+  <!-- ==================== FIREBASE FIRESTORE ULANISHI ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      query,
+      where,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCX0LrNF46VVNt7fahEqBS3KGtfUiCVWGQ",
+      authDomain: "fizika-pro-59de8.firebaseapp.com",
+      projectId: "fizika-pro-59de8",
+      storageBucket: "fizika-pro-59de8.firebasestorage.app",
+      messagingSenderId: "852432669201",
+      appId: "1:852432669201:web:904f700966de12471e3fb0",
+      measurementId: "G-ZGR57MVKJP"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.addNewsToCloud = async function (title, body) {
+      if (!title?.trim() || !body?.trim()) return;
+      await addDoc(collection(db, "news"), {
+        title: title.trim(),
+        body: body.trim(),
+        createdAt: Date.now()
+      });
+    };
+
+    window.createQuizWithCode = async function (code, title, className, questions) {
+      const cleanCode = code.trim().toUpperCase();
+      await addDoc(collection(db, "custom_quizzes"), {
+        code: cleanCode,
+        title: title.trim(),
+        className: (className || "").trim(),
+        questions,
+        createdAt: Date.now()
+      });
+      return cleanCode;
+    };
+
+    window.findQuizByCode = async function (code) {
+      const cleanCode = code.trim().toUpperCase();
+      const q = query(collection(db, "custom_quizzes"), where("code", "==", cleanCode));
+      const snap = await getDocs(q);
+      if (snap.empty) return null;
+      const d = snap.docs[0];
+      return { id: d.id, ...d.data() };
+    };
+
+    window.saveQuizResultToCloud = async function ({ studentName, className, quizCode, score, total }) {
+      await addDoc(collection(db, "quiz_results"), {
+        studentName: (studentName || "Noma'lum o'quvchi").trim(),
+        className: (className || "-").trim(),
+        quizCode: (quizCode || "UMUMIY").trim().toUpperCase(),
+        score: Number(score) || 0,
+        total: Number(total) || 0,
+        createdAt: Date.now()
+      });
+    };
+
+    window.loadQuizResults = async function (quizCode = "") {
+      const cleanCode = quizCode.trim().toUpperCase();
+      const q = cleanCode
+        ? query(collection(db, "quiz_results"), where("quizCode", "==", cleanCode), orderBy("createdAt", "desc"))
+        : query(collection(db, "quiz_results"), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+      return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    };
+  </script>
+</body>
+</html>
 <script>
 (function(){const _rc=renderCategoriesGrid;renderCategoriesGrid=function(){_rc();document.querySelectorAll('#categories-grid h4').forEach(function(h){if(h.textContent.trim()==='Molekulyar fizika'){h.parentElement.onclick=function(){location.href='molekulyar.html'}}})}})();
 </script>
