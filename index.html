@@ -4,11 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Fizika PRO — O'yin orqali o'qish platformasi</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -62,7 +59,6 @@
       overflow-x: hidden;
     }
 
-    /* Glassmorphism kartochkalar */
     .glass-card {
       background: rgba(21, 25, 56, 0.68);
       backdrop-filter: blur(14px);
@@ -87,7 +83,6 @@
       transform: scale(0.97);
     }
 
-    /* Orbit animatsiyasi (Kirish ekrani uchun) */
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
@@ -99,7 +94,6 @@
     .orbit-1 { animation: spinSlow 14s linear infinite; }
     .orbit-2 { animation: spinReverse 18s linear infinite; }
 
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -112,7 +106,6 @@
       border-radius: 9999px;
     }
 
-    /* Tab o'tish effekti */
     .tab-view {
       display: none;
       animation: fadeIn 0.25s ease-out;
@@ -125,7 +118,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Canvas responsive */
     canvas.sim-canvas {
       width: 100%;
       height: 190px;
@@ -138,12 +130,10 @@
 </head>
 <body class="antialiased selection:bg-purple-500 selection:text-white">
 
-  <!-- Asosiy mobil konteyner -->
   <div id="app-wrapper" class="max-w-[480px] mx-auto min-h-screen relative pb-24">
 
-    <!-- ==================== 1. KIRISH EKRANI (WELCOME OVERLAY) ==================== -->
+    <!-- ==================== 1. KIRISH EKRANI ==================== -->
     <div id="welcome-screen" class="fixed inset-0 z-50 bg-[#070815] flex flex-col justify-between p-6 max-w-[480px] mx-auto">
-      <!-- Yuqori maktab / platforma nishoni -->
       <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-center gap-2.5 text-center mt-2">
         <span class="text-xl">🏫</span>
         <span id="welcome-school-badge" class="text-xs font-medium text-slate-200 leading-snug">
@@ -151,17 +141,14 @@
         </span>
       </div>
 
-      <!-- Markaziy atom animatsiyasi -->
       <div class="flex flex-col items-center my-auto">
         <div class="relative w-52 h-52 flex items-center justify-center mb-6">
-          <!-- Tashqi orbital halqalar -->
           <div class="orbit-1 absolute inset-0 rounded-full border-2 border-cyan-400/50 border-dashed">
             <span class="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_#38BDF8] absolute -top-1.5 left-1/2 -translate-x-1/2"></span>
           </div>
           <div class="orbit-2 absolute inset-4 rounded-full border border-fuchsia-500/60">
             <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_12px_#F59E0B] absolute bottom-2 right-3"></span>
           </div>
-          <!-- Markaziy yadro / ikonka -->
           <div class="w-28 h-28 rounded-full bg-gradient-to-tr from-indigo-600 via-purple-600 to-cyan-500 p-1 shadow-[0_0_35px_rgba(139,92,246,0.55)]">
             <div class="w-full h-full rounded-full bg-space-900 flex flex-col items-center justify-center">
               <svg class="w-12 h-12 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -184,7 +171,6 @@
         </p>
       </div>
 
-      <!-- Pastki tugma -->
       <div class="space-y-3 mb-2">
         <div class="glass-card rounded-2xl p-4 text-center">
           <div class="flex items-center justify-center gap-2 mb-1">
@@ -200,7 +186,7 @@
       </div>
     </div>
 
-    <!-- ==================== 2. BIR MARTALIK TANISHUV / SOZLAMALAR MODALI ==================== -->
+    <!-- ==================== 2. PROFIL / SOZLAMALAR MODALI ==================== -->
     <div id="profile-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 max-w-[480px] mx-auto">
       <div class="glass-card rounded-3xl p-5 w-full border border-purple-500/40 max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between mb-2">
@@ -215,14 +201,12 @@
         </p>
 
         <form id="profile-form" onsubmit="saveUserProfile(event)" class="space-y-3.5">
-          <!-- Ism familiya -->
           <div>
             <label class="block text-xs font-semibold text-slate-200 mb-1">1. Ism va familiyangiz</label>
             <input type="text" id="input-name" required placeholder="Masalan: Sardor Karimov"
               class="w-full bg-space-900/90 border border-slate-700 focus:border-purple-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
           </div>
 
-          <!-- Rol tanlash -->
           <div>
             <label class="block text-xs font-semibold text-slate-200 mb-1">2. Maqomingiz</label>
             <div class="grid grid-cols-2 gap-2">
@@ -241,7 +225,6 @@
             </div>
           </div>
 
-          <!-- Viloyat -->
           <div>
             <label class="block text-xs font-semibold text-slate-200 mb-1">3. Viloyat</label>
             <select id="input-region" onchange="populateDistricts()" required
@@ -264,7 +247,6 @@
             </select>
           </div>
 
-          <!-- Tuman yoki shahar -->
           <div>
             <label class="block text-xs font-semibold text-slate-200 mb-1">4. Tuman yoki shahar</label>
             <select id="input-district" required
@@ -273,7 +255,6 @@
             </select>
           </div>
 
-          <!-- Maktab -->
           <div>
             <label class="block text-xs font-semibold text-slate-200 mb-1">5. Maktab nomi</label>
             <input type="text" id="input-school" required placeholder="Masalan: Angor tumani ixtisoslashtirilgan maktabi"
@@ -288,10 +269,9 @@
       </div>
     </div>
 
-    <!-- ==================== 3. YUQORI HEADER (DOIMIY) ==================== -->
+    <!-- ==================== 3. YUQORI HEADER ==================== -->
     <header class="sticky top-0 z-30 bg-[#070815]/85 backdrop-blur-lg border-b border-white/10 px-4 py-3">
       <div class="flex items-center justify-between gap-2">
-        <!-- Chap tomon: Brend va salomlashuv -->
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <span class="w-4 h-4 rounded-md bg-gradient-to-tr from-cyan-400 to-purple-500 inline-block shadow-[0_0_10px_#38BDF8]"></span>
@@ -304,7 +284,6 @@
           </p>
         </div>
 
-        <!-- O'ng tomon: PRO badge, Shrift (A), Sozlamalar -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button onclick="switchTab('ustoz')" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-300 text-xs font-bold flex items-center gap-1 shadow-[0_0_12px_rgba(245,158,11,0.2)]">
             <span>👑</span>
@@ -325,7 +304,7 @@
     <!-- ==================== ASOSIY KONTENT MAYDONI ==================== -->
     <main class="px-4 pt-3 space-y-4">
 
-      <!-- YANGILIKLAR VA E'LONLAR BANNERI (Admin paneldan o'zgartiriladi) -->
+      <!-- YANGILIKLAR BANNERI -->
       <div id="news-banner" class="glass-card rounded-2xl p-3 border-l-4 border-l-cyan-400 flex items-start justify-between gap-2.5">
         <div class="flex items-start gap-2.5 min-w-0">
           <span class="text-lg shrink-0 mt-0.5">📢</span>
@@ -348,7 +327,6 @@
       <!-- ==================== TAB 1: BOSH SAHIFA ==================== -->
       <section id="tab-home" class="tab-view active space-y-4">
 
-        <!-- O'quv dasturi / Sinf filtri -->
         <div class="glass-card rounded-3xl p-4">
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-bold text-slate-200">O‘quv dasturi:</span>
@@ -356,13 +334,9 @@
               🌐 Umumiy fizika
             </span>
           </div>
-
-          <div id="grade-pills" class="flex flex-wrap gap-2">
-            <!-- JS orqali to'ldiriladi -->
-          </div>
+          <div id="grade-pills" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- Hero & 3D Quyosh sistemasi vidjeti -->
         <div class="glass-card rounded-3xl p-4 relative overflow-hidden">
           <h2 class="text-xl font-extrabold leading-tight text-white">
             Fizika — atrofingizda.<br />
@@ -374,7 +348,6 @@
             Jonli simulyatsiyalar, virtual laboratoriya, o‘yinlar va BSB/CHSB tahlili — bitta ilovada.
           </p>
 
-          <!-- Interaktiv Koinot / Quyosh sistemasi Canvas -->
           <div class="mt-3 relative">
             <canvas id="solar-canvas" class="sim-canvas"></canvas>
             <div class="flex items-center justify-between mt-2.5 text-[11px] text-slate-300">
@@ -390,7 +363,6 @@
           </div>
         </div>
 
-        <!-- Koinot sayohati & Kunlik vazifa (Gamifikatsiya) -->
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between bg-gradient-to-r from-indigo-900/80 to-purple-900/80 border border-purple-500/30 rounded-2xl p-3">
             <div class="flex items-center gap-2.5">
@@ -406,7 +378,6 @@
             </div>
           </div>
 
-          <!-- Progress chiziq -->
           <div>
             <div class="flex justify-between text-[11px] text-slate-400 mb-1">
               <span>Keyingi darajagacha</span>
@@ -417,7 +388,6 @@
             </div>
           </div>
 
-          <!-- Kunlik vazifa -->
           <div onclick="startQuiz('all', true)" class="cursor-pointer bg-amber-500/10 hover:bg-amber-500/15 border border-amber-400/30 rounded-2xl p-3 flex items-center justify-between transition">
             <div class="flex items-center gap-3">
               <span class="text-2xl">🎯</span>
@@ -430,7 +400,6 @@
           </div>
         </div>
 
-        <!-- NIMA QILAMIZ? (Ustoz va O'quvchi tezkor vositalari) -->
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
@@ -477,12 +446,9 @@
             <span class="text-[11px] text-purple-400 font-semibold">6 bo‘lim</span>
           </div>
 
-          <div id="categories-grid" class="grid grid-cols-2 gap-3">
-            <!-- JS orqali 6 ta bo'lim yaratiladi -->
-          </div>
+          <div id="categories-grid" class="grid grid-cols-2 gap-3"></div>
         </div>
 
-        <!-- Mualliflik / Maktab footer kartochkasi -->
         <div class="glass-card rounded-3xl p-4 text-center space-y-1.5 border border-white/10">
           <p id="footer-school-name" class="text-xs font-bold text-cyan-300">🏫 Fizika PRO Ta'lim Hamjamiyati</p>
           <p class="text-[11px] text-slate-400">
@@ -491,13 +457,12 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2: O'RGANISH (SIMULYATSIYA & FORMULALAR) ==================== -->
+      <!-- ==================== TAB 2: O'RGANISH ==================== -->
       <section id="tab-learn" class="tab-view space-y-4">
         <div class="glass-card rounded-3xl p-4">
           <h2 class="text-lg font-extrabold text-white">🔬 Interaktiv Laboratoriya</h2>
           <p class="text-xs text-slate-300 mt-0.5">Parametrlarni o‘zgartirib fizik qonuniyatlarni jonli kuzating.</p>
 
-          <!-- Simulyatsiya tanlash tugmalari -->
           <div class="grid grid-cols-3 gap-2 mt-3">
             <button onclick="selectSimulation('pendulum')" id="sim-btn-pendulum"
               class="sim-tab-btn py-2 px-2 rounded-xl text-xs font-bold bg-purple-600 text-white border border-purple-400">
@@ -513,7 +478,6 @@
             </button>
           </div>
 
-          <!-- 1. Mayatnik simulyatsiyasi -->
           <div id="sim-panel-pendulum" class="sim-panel mt-3 space-y-3">
             <canvas id="pendulum-canvas" class="sim-canvas"></canvas>
             <div class="bg-space-900/80 rounded-2xl p-3 space-y-2">
@@ -530,7 +494,6 @@
             </div>
           </div>
 
-          <!-- 2. Yorug'lik dispersiyasi (Prizma) -->
           <div id="sim-panel-prism" class="sim-panel hidden mt-3 space-y-3">
             <canvas id="prism-canvas" class="sim-canvas"></canvas>
             <div class="bg-space-900/80 rounded-2xl p-3 space-y-2">
@@ -547,7 +510,6 @@
             </div>
           </div>
 
-          <!-- 3. Elektr zanjiri (Om qonuni) -->
           <div id="sim-panel-circuit" class="sim-panel hidden mt-3 space-y-3">
             <canvas id="circuit-canvas" class="sim-canvas"></canvas>
             <div class="bg-space-900/80 rounded-2xl p-3 space-y-2.5">
@@ -575,7 +537,6 @@
           </div>
         </div>
 
-        <!-- Asosiy formulalar to'plami -->
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <h3 class="text-sm font-extrabold text-white">📘 Muhim formulalar jadvali</h3>
           <div class="space-y-2">
@@ -611,7 +572,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 3: MASHQ (INTERAKTIV TESTLAR) ==================== -->
+      <!-- ==================== TAB 3: MASHQ ==================== -->
       <section id="tab-mashq" class="tab-view space-y-4">
         <div class="glass-card rounded-3xl p-4">
           <div class="flex items-center justify-between mb-3">
@@ -631,7 +592,6 @@
             </select>
           </div>
 
-          <!-- Test savoli kartochkasi -->
           <div id="quiz-container" class="space-y-3">
             <div class="flex items-center justify-between text-xs text-slate-400">
               <span id="quiz-counter">Savol 1 / 5</span>
@@ -649,12 +609,7 @@
               </p>
             </div>
 
-            <!-- Variantlar A, B, C, D -->
-            <div id="quiz-options" class="space-y-2">
-              <!-- JS orqali yaratiladi -->
-            </div>
-
-            <!-- Izoh va keyingi savol tugmasi -->
+            <div id="quiz-options" class="space-y-2"></div>
             <div id="quiz-feedback" class="hidden rounded-2xl p-3 text-xs leading-relaxed"></div>
 
             <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden neon-btn w-full py-3 rounded-xl font-bold text-xs text-white">
@@ -662,7 +617,6 @@
             </button>
           </div>
 
-          <!-- Test yakuni ekrani -->
           <div id="quiz-result-screen" class="hidden text-center py-6 space-y-3">
             <div class="text-5xl">🏆</div>
             <h3 class="text-xl font-extrabold text-white">Test yakunlandi!</h3>
@@ -679,9 +633,8 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 4: O'YINLAR (FORMULA DUELI & KOINOT XARITASI) ==================== -->
+      <!-- ==================== TAB 4: O'YINLAR ==================== -->
       <section id="tab-games" class="tab-view space-y-4">
-        <!-- Tezkor Formula Dueli -->
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -710,22 +663,17 @@
               <p class="text-[11px] text-purple-300 uppercase">Ushbu kattalik formulasini toping:</p>
               <h3 id="duel-prompt" class="text-lg font-extrabold text-white mt-1">Zichlik (ρ)</h3>
             </div>
-            <div id="duel-options" class="grid grid-cols-2 gap-2.5">
-              <!-- JS orqali yaratiladi -->
-            </div>
+            <div id="duel-options" class="grid grid-cols-2 gap-2.5"></div>
           </div>
         </div>
 
-        <!-- Koinot sayohati bosqichlari -->
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <h3 class="text-sm font-extrabold text-white">🪐 Koinot sayohati xaritasi</h3>
-          <div class="space-y-2.5" id="planet-stages-list">
-            <!-- JS orqali sayyoralar bosqichi -->
-          </div>
+          <div class="space-y-2.5" id="planet-stages-list"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 5: USTOZ (ADMIN, YANGILIK, TEST QO'SHISH, BSB/CHSB) ==================== -->
+      <!-- ==================== TAB 5: USTOZ ==================== -->
       <section id="tab-ustoz" class="tab-view space-y-4">
         <div class="glass-card rounded-3xl p-4">
           <div class="flex items-center justify-between mb-3">
@@ -736,7 +684,6 @@
             <span class="px-2.5 py-1 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-300 text-[10px] font-bold">ADMIN</span>
           </div>
 
-          <!-- Ichki bo'lim tugmalari -->
           <div class="grid grid-cols-3 gap-1.5 bg-space-950/80 p-1 rounded-2xl border border-white/10">
             <button onclick="switchUstozSubTab('bsb')" id="ustoz-tab-bsb"
               class="ustoz-sub-btn py-2 rounded-xl text-[11px] font-bold bg-purple-600 text-white">
@@ -753,7 +700,6 @@
           </div>
         </div>
 
-        <!-- 5.1 BSB / CHSB HISOBOT KALKULYATORI -->
         <div id="ustoz-panel-bsb" class="ustoz-panel glass-card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-extrabold text-white">📊 BSB / CHSB Tahlil va Hisobot</h3>
@@ -781,7 +727,6 @@
             <button type="submit" class="neon-btn px-3.5 py-2 rounded-xl font-bold text-xs text-white shrink-0">+ Qo‘shish</button>
           </form>
 
-          <!-- Natijalar jadvali -->
           <div class="bg-space-900/80 rounded-2xl border border-white/10 overflow-hidden">
             <table class="w-full text-left text-xs">
               <thead class="bg-white/5 text-slate-300 text-[10px] uppercase">
@@ -793,13 +738,10 @@
                   <th class="p-2.5 text-right"></th>
                 </tr>
               </thead>
-              <tbody id="bsb-table-body" class="divide-y divide-white/5">
-                <!-- JS orqali -->
-              </tbody>
+              <tbody id="bsb-table-body" class="divide-y divide-white/5"></tbody>
             </table>
           </div>
 
-          <!-- Umumiy statistika -->
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-space-900/90 border border-white/10 rounded-2xl p-2.5">
               <p class="text-[10px] text-slate-400">O‘rtacha ball</p>
@@ -820,7 +762,6 @@
           </button>
         </div>
 
-        <!-- 5.2 YANGI TEST SAVOLI QO'SHISH -->
         <div id="ustoz-panel-questions" class="ustoz-panel hidden glass-card rounded-3xl p-4 space-y-3">
           <h3 class="text-sm font-extrabold text-white">➕ Yangi test savoli qo‘shish</h3>
           <p class="text-[11px] text-slate-300">Qo‘shilgan savollar darhol «Mashq» bo‘limida paydo bo‘ladi.</p>
@@ -867,7 +808,6 @@
           </div>
         </div>
 
-        <!-- 5.3 YANGILIKLAR VA E'LONLARNI BOSHQARISH -->
         <div id="ustoz-panel-news" class="ustoz-panel hidden glass-card rounded-3xl p-4 space-y-3">
           <h3 class="text-sm font-extrabold text-white">📢 Yangilik va E'lon qo‘shish</h3>
           <form onsubmit="addNewsItem(event)" class="space-y-2.5">
@@ -880,12 +820,9 @@
             </button>
           </form>
 
-          <div id="news-manage-list" class="space-y-2 pt-2 border-t border-white/10">
-            <!-- JS orqali -->
-          </div>
+          <div id="news-manage-list" class="space-y-2 pt-2 border-t border-white/10"></div>
         </div>
 
-        <!-- Ma'lumotlarni zaxiralash (JSON Export/Import) -->
         <div class="glass-card rounded-3xl p-4 space-y-2.5">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">💾 Ma'lumotlar zaxirasi (Backup)</h3>
           <p class="text-[11px] text-slate-400">Barcha qo‘shilgan testlar, yangiliklar va BSB natijalarini JSON ko‘rinishida nusxalab olishingiz mumkin.</p>
@@ -902,11 +839,10 @@
 
     </main>
 
-    <!-- ==================== BILDIRISHNOMA (TOAST MESSAGE) ==================== -->
     <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-cyan-400/50 text-xs font-bold text-white shadow-2xl transition-all">
     </div>
 
-    <!-- ==================== 4. PASTKI NAVIGATSIYA PANELI (5 TA TAB) ==================== -->
+    <!-- ==================== 4. PASTKI NAVIGATSIYA PANELI ==================== -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 max-w-[480px] mx-auto px-2 pb-2 pt-1">
       <div class="glass-card rounded-3xl p-1.5 grid grid-cols-5 gap-1 border border-purple-500/30 bg-[#0D1025]/95">
         <button onclick="switchTab('home')" id="nav-home" class="nav-btn active flex flex-col items-center justify-center py-2 rounded-2xl bg-gradient-to-b from-cyan-400/25 to-purple-500/25 border border-cyan-400/40 text-white transition">
@@ -938,16 +874,18 @@
 
   </div>
 
-  <!-- ==================== JAVASCRIPT MANTIQI ==================== -->
+  <!-- ==================== ASOSIY JAVASCRIPT MANTIQI ==================== -->
   <script>
-    // Telegram WebApp SDK initsializatsiyasi
+    function goToMechanics() {
+      window.location.href = "./mexanika.html";
+    }
+
     const tg = window.Telegram?.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
     }
 
-    // Hududlar va tumanlar ma'lumotlari
     const REGIONS_DATA = {
       "Surxondaryo viloyati": ["Termiz shahri", "Angor tumani", "Boysun tumani", "Denov tumani", "Jarqo'rg'on tumani", "Muzrabot tumani", "Oltinsoy tumani", "Qiziriq tumani", "Qumqo'rg'on tumani", "Sariosiyo tumani", "Sherobod tumani", "Sho'rchi tumani", "Termiz tumani", "Uzun tumani"],
       "Toshkent shahri": ["Chilonzor tumani", "Mirzo Ulug'bek tumani", "Yunusobod tumani", "Shayxontohur tumani", "Yakkasaroy tumani", "Olmazor tumani", "Sergeli tumani"],
@@ -965,7 +903,6 @@
       "Qoraqalpog'iston Respublikasi": ["Nukus shahri", "To'rtko'l tumani", "Beruniy tumani", "Qo'ng'irot tumani"]
     };
 
-    // O'quv dasturlari / sinflar
     const GRADES_LIST = [
       { id: 'Umumiy fizika', label: '🌐 Umumiy fizika' },
       { id: '6-sinf', label: '📘 6-sinf' },
@@ -977,7 +914,6 @@
       { id: 'Ixtisoslashgan dastur', label: '🏫 Ixtisoslashgan' }
     ];
 
-    // 6 ta asosiy fizika bo'limi
     const PHYSICS_CATEGORIES = [
       { name: 'Mexanika', range: '1–56-mavzular', total: 56, icon: '⚙️', color: 'text-cyan-400' },
       { name: 'Molekulyar fizika', range: '57–76-mavzular', total: 20, icon: '🌡️', color: 'text-orange-400' },
@@ -987,7 +923,6 @@
       { name: 'Astronomiya', range: '147–186-mavzular', total: 40, icon: '🪐', color: 'text-purple-400' }
     ];
 
-    // Standart test savollari bazasi
     const DEFAULT_QUESTIONS = [
       {
         id: 1,
@@ -1039,7 +974,6 @@
       }
     ];
 
-    // Standart yangiliklar
     const DEFAULT_NEWS = [
       {
         id: 1,
@@ -1055,7 +989,6 @@
       }
     ];
 
-    // Standart BSB namuna ro'yxati
     const DEFAULT_BSB = [
       { name: 'Aliyev Azizbek', score: 23 },
       { name: 'Karimova Madina', score: 25 },
@@ -1063,7 +996,6 @@
       { name: 'Raxmonova Nilufar', score: 14 }
     ];
 
-    // Ilova holati (State)
     let state = {
       profile: JSON.parse(localStorage.getItem('fpro_profile')) || null,
       books: parseInt(localStorage.getItem('fpro_books')) || 0,
@@ -1083,7 +1015,6 @@
       newsIndex: 0
     };
 
-    // Toast xabarnoma
     function showToast(msg) {
       const box = document.getElementById('toast-box');
       box.textContent = msg;
@@ -1094,7 +1025,6 @@
       }, 2600);
     }
 
-    // ==================== KIRISH VA PROFIL BOSHQARUVI ====================
     function enterApp() {
       document.getElementById('welcome-screen').classList.add('hidden');
       if (!state.profile) {
@@ -1108,13 +1038,9 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
 
-      if (canClose) {
-        closeBtn.classList.remove('hidden');
-      } else {
-        closeBtn.classList.add('hidden');
-      }
+      if (canClose) closeBtn.classList.remove('hidden');
+      else closeBtn.classList.add('hidden');
 
-      // Mavjud profilni formaga yuklash
       if (state.profile) {
         document.getElementById('input-name').value = state.profile.name || '';
         document.getElementById('input-region').value = state.profile.region || '';
@@ -1176,7 +1102,6 @@
       document.getElementById('footer-school-name').textContent = `🏫 ${state.profile.region}, ${state.profile.school}`;
     }
 
-    // Shrift o'lchami (A / A+ / A++)
     const FONT_SCALES = [
       { scale: 1, label: 'A' },
       { scale: 1.1, label: 'A+' },
@@ -1190,7 +1115,6 @@
       showToast(`Matn o‘lchami: ${item.label}`);
     }
 
-    // ==================== NAVIGATSIYA (5 TA TAB) ====================
     function switchTab(tabName, subOption) {
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
       document.getElementById(`tab-${tabName}`).classList.add('active');
@@ -1215,7 +1139,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== BOSH SAHIFA RENDER ====================
     function renderGradePills() {
       const container = document.getElementById('grade-pills');
       container.innerHTML = '';
@@ -1245,6 +1168,10 @@
 
         const card = document.createElement('div');
         card.onclick = () => {
+          if (cat.name === 'Mexanika') {
+            goToMechanics();
+            return;
+          }
           switchTab('mashq');
           document.getElementById('quiz-filter-select').value = cat.name;
           startQuiz(cat.name);
@@ -1283,7 +1210,6 @@
       updateGamificationUI();
     }
 
-    // ==================== YANGILIKLAR BOSHQARUVI ====================
     function renderNewsBanner() {
       if (!state.news.length) return;
       const item = state.news[state.newsIndex % state.news.length];
@@ -1298,7 +1224,6 @@
       renderNewsBanner();
     }
 
-    // ==================== TESTLAR (MASHQ) TIZIMI ====================
     let currentQuizList = [];
     let currentQuizIndex = 0;
     let currentQuizScore = 0;
@@ -1309,14 +1234,11 @@
     }
 
     function startQuiz(category = 'all', isDaily = false) {
-      if (isDaily) {
-        switchTab('mashq');
-      }
+      if (isDaily) switchTab('mashq');
       const all = getAllQuestions();
       let filtered = category === 'all' ? all : all.filter(q => q.category === category);
       if (!filtered.length) filtered = all;
 
-      // Aralashtirish
       currentQuizList = [...filtered].sort(() => Math.random() - 0.5).slice(0, 5);
       currentQuizIndex = 0;
       currentQuizScore = 0;
@@ -1402,7 +1324,6 @@
       if (currentQuizIndex < currentQuizList.length) {
         renderQuizQuestion();
       } else {
-        // Test yakuni
         document.getElementById('quiz-container').classList.add('hidden');
         document.getElementById('quiz-result-screen').classList.remove('hidden');
         const earned = currentQuizScore * 5;
@@ -1410,10 +1331,19 @@
         document.getElementById('quiz-final-summary').textContent =
           `Siz ${currentQuizList.length} ta savoldan ${currentQuizScore} tasiga to‘g‘ri javob berdingiz.`;
         document.getElementById('quiz-earned-books').textContent = earned;
+
+        if (typeof window.saveQuizResultToCloud === 'function') {
+          window.saveQuizResultToCloud({
+            studentName: state.profile?.name || "O‘quvchi",
+            className: state.activeGrade || "-",
+            quizCode: "MASHQ",
+            score: currentQuizScore,
+            total: currentQuizList.length
+          }).catch(() => {});
+        }
       }
     }
 
-    // Klaviatura boshqaruvi (1-4 va Enter)
     document.addEventListener('keydown', (e) => {
       const mashqActive = document.getElementById('tab-mashq').classList.contains('active');
       if (!mashqActive) return;
@@ -1425,7 +1355,6 @@
       }
     });
 
-    // ==================== O'YINLAR: FORMULA DUELI & SAYYORALAR ====================
     const DUEL_FORMULAS = [
       { prompt: 'Zichlik (ρ)', answer: 'ρ = m / V', wrong: ['ρ = F / S', 'ρ = m · g', 'ρ = U / I'] },
       { prompt: 'Bosim (P)', answer: 'P = F / S', wrong: ['P = A / t', 'P = m · v', 'P = I · U'] },
@@ -1544,7 +1473,6 @@
       });
     }
 
-    // ==================== USTOZ / ADMIN PANEL MANTIQI ====================
     function switchUstozSubTab(sub) {
       document.querySelectorAll('.ustoz-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`ustoz-panel-${sub}`).classList.remove('hidden');
@@ -1560,7 +1488,6 @@
       }
     }
 
-    // 1. BSB / CHSB Hisoboti
     function addBsbStudent(e) {
       e.preventDefault();
       const name = document.getElementById('bsb-student-name').value.trim();
@@ -1655,7 +1582,6 @@
       copyToClipboard(text, 'BSB hisoboti nusxalandi!');
     }
 
-    // 2. Yangi test savoli qo'shish
     function addCustomQuestion(e) {
       e.preventDefault();
       const category = document.getElementById('new-q-category').value;
@@ -1715,7 +1641,6 @@
       });
     }
 
-    // 3. Yangilik qo'shish va boshqarish
     function addNewsItem(e) {
       e.preventDefault();
       const title = document.getElementById('new-news-title').value.trim();
@@ -1729,6 +1654,9 @@
       });
       state.newsIndex = 0;
       localStorage.setItem('fpro_news', JSON.stringify(state.news));
+      if (typeof window.addNewsToCloud === 'function') {
+        window.addNewsToCloud(title, body).catch(() => {});
+      }
       e.target.reset();
       renderNewsBanner();
       renderNewsManageList();
@@ -1764,7 +1692,6 @@
       });
     }
 
-    // Backup va Nusxalash
     function copyToClipboard(text, successMsg) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1804,7 +1731,6 @@
       showToast('🔄 Standart ma’lumotlar tiklandi');
     }
 
-    // ==================== HTML5 CANVAS SIMULYATSIYALAR ====================
     let solarRunning = true;
     let solarAngle = 0;
     let activeSim = 'pendulum';
@@ -1867,7 +1793,6 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Yulduzlar foni
       ctx.fillStyle = 'rgba(255,255,255,0.4)';
       for (let i = 0; i < 28; i++) {
         const sx = ((i * 73) % w);
@@ -1875,7 +1800,6 @@
         ctx.fillRect(sx, sy, 2, 2);
       }
 
-      // Quyosh
       const sunGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 26);
       sunGrad.addColorStop(0, '#FEF08A');
       sunGrad.addColorStop(0.5, '#F59E0B');
@@ -1895,7 +1819,6 @@
 
       planets.forEach((p, idx) => {
         if (p.rx > w * 0.46) return;
-        // Orbita chizig'i
         ctx.strokeStyle = 'rgba(139, 92, 246, 0.28)';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
@@ -1941,7 +1864,6 @@
       const count = 11;
       const topY = 22;
 
-      // Yuqori ustun
       ctx.strokeStyle = '#64748B';
       ctx.lineWidth = 4;
       ctx.beginPath();
@@ -1987,7 +1909,6 @@
       const botY = h * 0.84;
       const halfBase = (botY - topY) * 0.58;
 
-      // Prizma uchburchagi
       ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
       ctx.strokeStyle = 'rgba(186, 230, 253, 0.85)';
       ctx.lineWidth = 2.5;
@@ -1999,7 +1920,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Oq nur tushishi
       const hitX = cx - halfBase * 0.48;
       const hitY = topY + (botY - topY) * 0.52;
       const startY = hitY + (angleDeg - 35) * 1.4;
@@ -2011,7 +1931,6 @@
       ctx.lineTo(hitX, hitY);
       ctx.stroke();
 
-      // Kamalak ranglari chiqishi
       const rainbow = ['#EF4444', '#F97316', '#EAB308', '#22C55E', '#06B6D4', '#3B82F6', '#A855F7'];
       const exitX = cx + halfBase * 0.48;
 
@@ -2045,12 +1964,10 @@
       const top = h * 0.24;
       const bot = h * 0.76;
 
-      // Sim konturi
       ctx.strokeStyle = '#38BDF8';
       ctx.lineWidth = 3;
       ctx.strokeRect(left, top, right - left, bot - top);
 
-      // Batareya (chap tomon)
       ctx.fillStyle = '#070815';
       ctx.fillRect(left - 14, (top + bot) / 2 - 16, 28, 32);
       ctx.strokeStyle = '#F59E0B';
@@ -2065,7 +1982,6 @@
       ctx.lineTo(left + 8, (top + bot) / 2 + 6);
       ctx.stroke();
 
-      // Rezistor (o'ng tomon)
       ctx.fillStyle = '#EC4899';
       ctx.fillRect(right - 10, (top + bot) / 2 - 22, 20, 44);
       ctx.fillStyle = '#FFFFFF';
@@ -2074,7 +1990,6 @@
       ctx.fillStyle = '#FBBF24';
       ctx.fillText(`U=${u}V`, left - 48, (top + bot) / 2 + 4);
 
-      // Harakatlanuvchi elektronlar
       const perimeter = 2 * ((right - left) + (bot - top));
       const electronCount = 12;
       const offset = (simTime * current * 25) % perimeter;
@@ -2114,7 +2029,6 @@
       requestAnimationFrame(animateLoop);
     }
 
-    // ==================== ILOVANI ISHGA TUSHIRISH ====================
     window.onload = function () {
       if (state.profile) {
         applyProfileUI();
@@ -2133,106 +2047,82 @@
       animateLoop();
     };
   </script>
+
+  <!-- ==================== FIREBASE FIRESTORE ULANISHI ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      query,
+      where,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCX0LrNF46VVNt7fahEqBS3KGtfUiCVWGQ",
+      authDomain: "fizika-pro-59de8.firebaseapp.com",
+      projectId: "fizika-pro-59de8",
+      storageBucket: "fizika-pro-59de8.firebasestorage.app",
+      messagingSenderId: "852432669201",
+      appId: "1:852432669201:web:904f700966de12471e3fb0",
+      measurementId: "G-ZGR57MVKJP"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.addNewsToCloud = async function (title, body) {
+      if (!title?.trim() || !body?.trim()) return;
+      await addDoc(collection(db, "news"), {
+        title: title.trim(),
+        body: body.trim(),
+        createdAt: Date.now()
+      });
+    };
+
+    window.createQuizWithCode = async function (code, title, className, questions) {
+      const cleanCode = code.trim().toUpperCase();
+      await addDoc(collection(db, "custom_quizzes"), {
+        code: cleanCode,
+        title: title.trim(),
+        className: (className || "").trim(),
+        questions,
+        createdAt: Date.now()
+      });
+      return cleanCode;
+    };
+
+    window.findQuizByCode = async function (code) {
+      const cleanCode = code.trim().toUpperCase();
+      const q = query(collection(db, "custom_quizzes"), where("code", "==", cleanCode));
+      const snap = await getDocs(q);
+      if (snap.empty) return null;
+      const d = snap.docs[0];
+      return { id: d.id, ...d.data() };
+    };
+
+    window.saveQuizResultToCloud = async function ({ studentName, className, quizCode, score, total }) {
+      await addDoc(collection(db, "quiz_results"), {
+        studentName: (studentName || "Noma'lum o'quvchi").trim(),
+        className: (className || "-").trim(),
+        quizCode: (quizCode || "UMUMIY").trim().toUpperCase(),
+        score: Number(score) || 0,
+        total: Number(total) || 0,
+        createdAt: Date.now()
+      });
+    };
+
+    window.loadQuizResults = async function (quizCode = "") {
+      const cleanCode = quizCode.trim().toUpperCase();
+      const q = cleanCode
+        ? query(collection(db, "quiz_results"), where("quizCode", "==", cleanCode), orderBy("createdAt", "desc"))
+        : query(collection(db, "quiz_results"), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+      return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    };
+  </script>
 </body>
 </html>
-<script>
-document.querySelectorAll('button[onclick*="learn"]').forEach(function(b){
-  if(!b.id) b.setAttribute('onclick',"location.href='lab.html'");
-});
-</script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    getDocs,
-    query,
-    where,
-    orderBy,
-    onSnapshot
-  } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCX0LrNF46VVNt7fahEqBS3KGtfUiCVWGQ",
-    authDomain: "fizika-pro-59de8.firebaseapp.com",
-    projectId: "fizika-pro-59de8",
-    storageBucket: "fizika-pro-59de8.firebasestorage.app",
-    messagingSenderId: "852432669201",
-    appId: "1:852432669201:web:904f700966de12471e3fb0",
-    measurementId: "G-ZGR57MVKJP"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  // 1. Yangilik qo'shish (Ustoz panelidan)
-  window.addNewsToCloud = async function (title, text) {
-    if (!title?.trim() || !text?.trim()) return;
-    await addDoc(collection(db, "news"), {
-      title: title.trim(),
-      text: text.trim(),
-      createdAt: Date.now()
-    });
-  };
-
-  // 2. Yangiliklarni jonli o'qish
-  window.listenNews = function (onUpdate) {
-    const q = query(collection(db, "news"), orderBy("createdAt", "desc"));
-    return onSnapshot(q, (snapshot) => {
-      const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      onUpdate(items);
-    });
-  };
-
-  // 3. Test kodi bilan test yaratish
-  // questions: [{ q: "Savol matni", opts: ["A", "B", "C", "D"], ans: 0 }]
-  window.createQuizWithCode = async function (code, title, className, questions) {
-    const cleanCode = code.trim().toUpperCase();
-    await addDoc(collection(db, "custom_quizzes"), {
-      code: cleanCode,
-      title: title.trim(),
-      className: (className || "").trim(),
-      questions,
-      createdAt: Date.now()
-    });
-    return cleanCode;
-  };
-
-  // 4. Test kodi bo'yicha testni topish
-  window.findQuizByCode = async function (code) {
-    const cleanCode = code.trim().toUpperCase();
-    const q = query(collection(db, "custom_quizzes"), where("code", "==", cleanCode));
-    const snap = await getDocs(q);
-    if (snap.empty) return null;
-    const d = snap.docs[0];
-    return { id: d.id, ...d.data() };
-  };
-
-  // 5. Test natijasini bazaga saqlash
-  window.saveQuizResultToCloud = async function ({ studentName, className, quizCode, score, total }) {
-    await addDoc(collection(db, "quiz_results"), {
-      studentName: (studentName || "Noma'lum o'quvchi").trim(),
-      className: (className || "-").trim(),
-      quizCode: (quizCode || "UMUMIY").trim().toUpperCase(),
-      score: Number(score) || 0,
-      total: Number(total) || 0,
-      createdAt: Date.now()
-    });
-  };
-
-  // 6. Ustoz uchun natijalarni yuklash
-  window.loadQuizResults = async function (quizCode = "") {
-    const cleanCode = quizCode.trim().toUpperCase();
-    const q = cleanCode
-      ? query(collection(db, "quiz_results"), where("quizCode", "==", cleanCode), orderBy("createdAt", "desc"))
-      : query(collection(db, "quiz_results"), orderBy("createdAt", "desc"));
-    const snap = await getDocs(q);
-    return snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-  };
-</script>
-<script>
-  function goToMechanics() {
-    window.location.href = "./mexanika.html";
-  }
-</script>
