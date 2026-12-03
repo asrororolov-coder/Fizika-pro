@@ -231,4 +231,961 @@
               class="w-full bg-space-900/90 border border-slate-700 focus:border-purple-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
               <option value="">— Viloyatni tanlang —</option>
               <option value="Surxondaryo viloyati">Surxondaryo viloyati</option>
-              <option value="Toshkent shahri">Toshkent sh
+              <option value="Toshkent shahri">Toshkent shahri</option>
+              <option value="Toshkent viloyati">Toshkent viloyati</option>
+              <option value="Farg'ona viloyati">Farg‘ona viloyati</option>
+              <option value="Andijon viloyati">Andijon viloyati</option>
+              <option value="Namangan viloyati">Namangan viloyati</option>
+              <option value="Samarqand viloyati">Samarqand viloyati</option>
+              <option value="Buxoro viloyati">Buxoro viloyati</option>
+              <option value="Qashqadaryo viloyati">Qashqadaryo viloyati</option>
+              <option value="Xorazm viloyati">Xorazm viloyati</option>
+              <option value="Navoiy viloyati">Navoiy viloyati</option>
+              <option value="Jizzax viloyati">Jizzax viloyati</option>
+              <option value="Sirdaryo viloyati">Sirdaryo viloyati</option>
+              <option value="Qoraqalpog'iston Respublikasi">Qoraqalpog‘iston Respublikasi</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-200 mb-1">4. Tuman yoki shahar</label>
+            <select id="input-district" required
+              class="w-full bg-space-900/90 border border-slate-700 focus:border-purple-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+              <option value="">Avval viloyatni tanlang</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-200 mb-1">5. Maktab nomi</label>
+            <input type="text" id="input-school" required placeholder="Masalan: Angor tumani ixtisoslashtirilgan maktabi"
+              class="w-full bg-space-900/90 border border-slate-700 focus:border-purple-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+
+          <button type="submit" class="neon-btn w-full py-3 rounded-xl font-bold text-sm text-white flex items-center justify-center gap-2 mt-2">
+            <span>✅ Saqlash va davom etish</span>
+          </button>
+          <p class="text-[11px] text-center text-slate-400">🔒 Sozlamalar bo‘limidan istalgan vaqtda o‘zgartirishingiz mumkin.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== 3. YUQORI HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-[#070815]/85 backdrop-blur-lg border-b border-white/10 px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-md bg-gradient-to-tr from-cyan-400 to-purple-500 inline-block shadow-[0_0_10px_#38BDF8]"></span>
+            <span class="font-extrabold tracking-wide text-base bg-gradient-to-r from-cyan-300 to-purple-400 bg-clip-text text-transparent">
+              FIZIKA PRO
+            </span>
+          </div>
+          <p id="header-greeting" class="text-xs text-slate-300 truncate mt-0.5">
+            Salom! Bugun nimani o‘rganamiz?
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="switchTab('ustoz')" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-300 text-xs font-bold flex items-center gap-1 shadow-[0_0_12px_rgba(245,158,11,0.2)]">
+            <span>👑</span>
+            <span>PRO</span>
+          </button>
+          <button type="button" onclick="cycleFontSize()" title="Matn o'lchamini o'zgartirish"
+            class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 flex items-center justify-center font-extrabold text-xs text-white">
+            <span id="font-btn-label">A</span>
+          </button>
+          <button type="button" onclick="openProfileModal(true)" title="Profil va sozlamalar"
+            class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-200">
+            ⚙️
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== ASOSIY KONTENT MAYDONI ==================== -->
+    <main class="px-4 pt-3 space-y-4">
+
+      <!-- YANGILIKLAR BANNERI -->
+      <div id="news-banner" class="glass-card rounded-2xl p-3 border-l-4 border-l-cyan-400 flex items-start justify-between gap-2.5">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="text-lg shrink-0 mt-0.5">📢</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">Yangilik</span>
+              <span id="news-date" class="text-[10px] text-slate-400">Bugun</span>
+            </div>
+            <p id="news-title" class="text-xs font-bold text-white mt-1 truncate">Fizika PRO platformasi ishga tushdi!</p>
+            <p id="news-body" class="text-[11px] text-slate-300 line-clamp-2 mt-0.5">
+              Barcha sinflar uchun testlar, simulyatsiyalar va Ustoz bo‘limida BSB/CHSB hisobot tizimi faol.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="nextNews()" class="shrink-0 px-2 py-1 rounded-lg bg-white/10 text-[10px] text-slate-300 hover:bg-white/20">
+          Keyingi ›
+        </button>
+      </div>
+
+      <!-- ==================== TAB 1: BOSH SAHIFA ==================== -->
+      <section id="tab-home" class="tab-view active space-y-4">
+
+        <div class="glass-card rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-200">O‘quv dasturi:</span>
+            <span id="active-grade-badge" class="px-3 py-1 rounded-full bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-bold shadow">
+              🌐 Umumiy fizika
+            </span>
+          </div>
+          <div id="grade-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 relative overflow-hidden">
+          <h2 class="text-xl font-extrabold leading-tight text-white">
+            Fizika — atrofingizda.<br />
+            <span class="bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
+              Sinang va kashf eting.
+            </span>
+          </h2>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+            Jonli simulyatsiyalar, virtual laboratoriya, o‘yinlar va BSB/CHSB tahlili — bitta ilovada.
+          </p>
+
+          <div class="mt-3 relative">
+            <canvas id="solar-canvas" class="sim-canvas"></canvas>
+            <div class="flex items-center justify-between mt-2.5 text-[11px] text-slate-300">
+              <div class="flex items-center gap-3">
+                <span>✓ 186 mavzu</span>
+                <span>✓ 3D Simulyatsiya</span>
+              </div>
+              <button type="button" id="solar-toggle-btn" onclick="toggleSolarAnimation()"
+                class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 font-semibold text-white">
+                ⏸ To‘xtatish
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between bg-gradient-to-r from-indigo-900/80 to-purple-900/80 border border-purple-500/30 rounded-2xl p-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🚀</span>
+              <div>
+                <h3 class="text-sm font-bold text-white">Koinot sayohati</h3>
+                <p id="user-level-label" class="text-[11px] text-purple-300">1-bosqich • Yosh tadqiqotchi</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <span id="user-books-count" class="text-sm font-extrabold text-amber-400">0 📚</span>
+              <p id="user-streak-count" class="text-[10px] text-slate-300">🔥 1 kun seriya</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+              <span>Keyingi darajagacha</span>
+              <span id="level-progress-text">0 / 50 ball</span>
+            </div>
+            <div class="w-full h-2.5 bg-space-950 rounded-full overflow-hidden p-0.5 border border-white/10">
+              <div id="level-progress-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-500" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <div onclick="startQuiz('all', true)" class="cursor-pointer bg-amber-500/10 hover:bg-amber-500/15 border border-amber-400/30 rounded-2xl p-3 flex items-center justify-between transition">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🎯</span>
+              <div>
+                <h4 class="text-xs font-bold text-white">Kunlik vazifa</h4>
+                <p class="text-[11px] text-slate-300">5 ta tezkor savol • +25 📚 bonus</p>
+              </div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-amber-500 text-space-950 font-extrabold text-xs">Boshlash →</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-white flex items-center gap-1.5">
+              <span>🧭</span>
+              <span>Nima qilamiz?</span>
+            </h3>
+            <span class="text-[11px] text-slate-400">Tezkor vositalar</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="switchTab('ustoz', 'questions')" class="glass-card-hover text-left p-3.5 rounded-2xl bg-sky-950/60 border border-sky-500/30">
+              <div class="text-2xl mb-1.5">🧑‍🏫</div>
+              <h4 class="text-xs font-bold text-white">O‘qituvchi xonasi</h4>
+              <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Yangi test savoli va yangilik qo‘shish</p>
+            </button>
+
+            <button type="button" onclick="switchTab('ustoz', 'bsb')" class="glass-card-hover text-left p-3.5 rounded-2xl bg-emerald-950/60 border border-emerald-500/30 relative">
+              <span class="absolute top-2.5 right-2.5 px-1.5 py-0.5 rounded-md bg-emerald-500 text-space-950 text-[9px] font-extrabold">Faol</span>
+              <div class="text-2xl mb-1.5">📊</div>
+              <h4 class="text-xs font-bold text-white">BSB / CHSB hisoboti</h4>
+              <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Ballarni kiriting — tahlil avtomatik</p>
+            </button>
+
+            <button type="button" onclick="switchTab('learn')" class="glass-card-hover text-left p-3.5 rounded-2xl bg-purple-950/60 border border-purple-500/30">
+              <div class="text-2xl mb-1.5">🧪</div>
+              <h4 class="text-xs font-bold text-white">Virtual laboratoriya</h4>
+              <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">Mexanika, mayatnik, prizma va zanjir</p>
+            </button>
+
+            <button type="button" onclick="switchTab('games')" class="glass-card-hover text-left p-3.5 rounded-2xl bg-amber-950/50 border border-amber-500/30">
+              <div class="text-2xl mb-1.5">⚡</div>
+              <h4 class="text-xs font-bold text-white">Formula dueli</h4>
+              <p class="text-[10px] text-slate-300 mt-0.5 leading-snug">60 soniyalik tezkor bellashuv</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- BO'LIMLAR: TESTLAR VA O'YINLAR (6 ta asosiy yo'nalish) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-200">
+              Bo‘limlar: Testlar va O‘yinlar
+            </h3>
+            <span class="text-[11px] text-purple-400 font-semibold">6 bo‘lim</span>
+          </div>
+
+          <div id="categories-grid" class="grid grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 text-center space-y-1.5 border border-white/10">
+          <p id="footer-school-name" class="text-xs font-bold text-cyan-300">🏫 Fizika PRO Ta'lim Hamjamiyati</p>
+          <p class="text-[11px] text-slate-400">
+            FIZIKA PRO • Klaviatura: <span class="text-slate-200 font-semibold">1–4 (A–D)</span> — javob, <span class="text-slate-200 font-semibold">Enter</span> — keyingi savol
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: O'RGANISH ==================== -->
+      <section id="tab-learn" class="tab-view space-y-4">
+        <div class="glass-card rounded-3xl p-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">🔬 Interaktiv Laboratoriya</h2>
+              <p class="text-xs text-slate-300 mt-0.5">Parametrlarni o‘zgartirib fizik qonuniyatlarni jonli kuzating.</p>
+            </div>
+            <button type="button" onclick="goToMechanics()" class="shrink-0 px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-[11px] font-bold">
+              ⚙️ 1–56 Mexanika
+            </button>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5 mt-3">
+            <button type="button" onclick="selectSimulation('mechanics')" id="sim-btn-mechanics"
+              class="sim-tab-btn py-2 px-1.5 rounded-xl text-[11px] font-bold bg-purple-600 text-white border border-purple-400">
+              ⚙️ Mexanika
+            </button>
+            <button type="button" onclick="selectSimulation('pendulum')" id="sim-btn-pendulum"
+              class="sim-tab-btn py-2 px-1.5 rounded-xl text-[11px] font-bold bg-space-900 text-slate-300 border border-white/10">
+              🎱 Mayatnik
+            </button>
+            <button type="button" onclick="selectSimulation('prism')" id="sim-btn-prism"
+              class="sim-tab-btn py-2 px-1.5 rounded-xl text-[11px] font-bold bg-space-900 text-slate-300 border border-white/10">
+              🌈 Prizma
+            </button>
+            <button type="button" onclick="selectSimulation('circuit')" id="sim-btn-circuit"
+              class="sim-tab-btn py-2 px-1.5 rounded-xl text-[11px] font-bold bg-space-900 text-slate-300 border border-white/10">
+              ⚡ Om qonuni
+            </button>
+          </div>
+
+          <!-- MEXANIKA (1–56 MAVZULAR) TEZKOR LABORATORIYASI -->
+          <div id="sim-panel-mechanics" class="sim-panel mt-3 space-y-3">
+            <div class="bg-space-900/80 rounded-2xl p-3 space-y-2 border border-cyan-400/20">
+              <div class="flex items-center justify-between gap-2">
+                <label for="mech-topic-select" class="text-[11px] font-bold text-cyan-300">Mavzu (1–56):</label>
+                <button type="button" onclick="goToMechanics()" class="text-[11px] font-bold text-amber-300 hover:underline">
+                  To‘liq sahifa →
+                </button>
+              </div>
+              <select id="mech-topic-select" onchange="updateMechanicsLab()"
+                class="w-full bg-space-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-400">
+              </select>
+            </div>
+
+            <canvas id="mechanics-canvas" class="sim-canvas"></canvas>
+
+            <div class="bg-space-900/80 rounded-2xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300 font-semibold">Asosiy formula:</span>
+                <span id="mech-lab-formula" class="font-mono font-extrabold text-cyan-300 bg-cyan-500/15 px-2.5 py-1 rounded-lg">x = x₀ + v₀t + at²/2</span>
+              </div>
+              <p id="mech-lab-desc" class="text-[11px] text-slate-300 leading-relaxed"></p>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Parametr (v / F / ω / ν):</span>
+                  <span id="mech-param-val" class="font-bold text-purple-300">5</span>
+                </div>
+                <input type="range" id="mech-param-slider" min="1" max="10" step="1" value="5"
+                  oninput="document.getElementById('mech-param-val').textContent = this.value"
+                  class="w-full accent-cyan-400" />
+              </div>
+            </div>
+          </div>
+
+          <div id="sim-panel-pendulum" class="sim-panel hidden mt-3 space-y-3">
+            <canvas id="pendulum-canvas" class="sim-canvas"></canvas>
+            <div class="bg-space-900/80 rounded-2xl p-3 space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300">Tebranish tezligi (g):</span>
+                <span id="pendulum-speed-val" class="font-bold text-cyan-400">1.0x</span>
+              </div>
+              <input type="range" id="pendulum-speed" min="0.4" max="2.5" step="0.1" value="1.0"
+                oninput="document.getElementById('pendulum-speed-val').textContent = this.value + 'x'"
+                class="w-full accent-purple-500" />
+              <p class="text-[11px] text-slate-400">
+                Formula: <span class="text-white font-mono">T = 2π√(l / g)</span> — uzunlik ortishi bilan tebranish davri ortadi.
+              </p>
+            </div>
+          </div>
+
+          <div id="sim-panel-prism" class="sim-panel hidden mt-3 space-y-3">
+            <canvas id="prism-canvas" class="sim-canvas"></canvas>
+            <div class="bg-space-900/80 rounded-2xl p-3 space-y-2">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-300">Tushish burchagi (α):</span>
+                <span id="prism-angle-val" class="font-bold text-amber-400">35°</span>
+              </div>
+              <input type="range" id="prism-angle" min="15" max="60" step="1" value="35"
+                oninput="document.getElementById('prism-angle-val').textContent = this.value + '°'"
+                class="w-full accent-cyan-400" />
+              <p class="text-[11px] text-slate-400">
+                Dispersiya: Oq yorug‘lik prizmadan o‘tganda sindirish ko‘rsatkichi turlicha bo‘lgani uchun 7 xil rangga ajraladi.
+              </p>
+            </div>
+          </div>
+
+          <div id="sim-panel-circuit" class="sim-panel hidden mt-3 space-y-3">
+            <canvas id="circuit-canvas" class="sim-canvas"></canvas>
+            <div class="bg-space-900/80 rounded-2xl p-3 space-y-2.5">
+              <div>
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-300">Kuchlanish (U):</span>
+                  <span id="circuit-u-val" class="font-bold text-cyan-400">12 V</span>
+                </div>
+                <input type="range" id="circuit-u" min="2" max="24" step="1" value="12"
+                  oninput="updateCircuitStats()" class="w-full accent-cyan-400" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-300">Qarshilik (R):</span>
+                  <span id="circuit-r-val" class="font-bold text-pink-400">6 Ω</span>
+                </div>
+                <input type="range" id="circuit-r" min="1" max="20" step="1" value="6"
+                  oninput="updateCircuitStats()" class="w-full accent-pink-500" />
+              </div>
+              <div class="flex items-center justify-between pt-1 border-t border-white/10">
+                <span class="text-xs text-slate-300">Tok kuchi (<span class="font-mono">I = U / R</span>):</span>
+                <span id="circuit-i-val" class="text-sm font-extrabold text-emerald-400">2.00 A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-sm font-extrabold text-white">📘 Muhim formulalar jadvali</h3>
+          <div class="space-y-2">
+            <div class="bg-space-900/80 border border-white/10 rounded-2xl p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-cyan-400 font-bold uppercase">Mexanika</span>
+                <p class="text-xs font-semibold text-white">Nyutonning ikkinchi qonuni</p>
+              </div>
+              <span class="font-mono text-sm font-extrabold text-purple-300 bg-purple-500/15 px-3 py-1 rounded-xl">F = m · a</span>
+            </div>
+            <div class="bg-space-900/80 border border-white/10 rounded-2xl p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-amber-400 font-bold uppercase">Molekulyar fizika</span>
+                <p class="text-xs font-semibold text-white">Mendeleyev–Klapeyron tenglamasi</p>
+              </div>
+              <span class="font-mono text-sm font-extrabold text-amber-300 bg-amber-500/15 px-3 py-1 rounded-xl">PV = νRT</span>
+            </div>
+            <div class="bg-space-900/80 border border-white/10 rounded-2xl p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-emerald-400 font-bold uppercase">Elektr</span>
+                <p class="text-xs font-semibold text-white">Joul–Lens qonuni</p>
+              </div>
+              <span class="font-mono text-sm font-extrabold text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-xl">Q = I²Rt</span>
+            </div>
+            <div class="bg-space-900/80 border border-white/10 rounded-2xl p-3 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] text-pink-400 font-bold uppercase">Optika</span>
+                <p class="text-xs font-semibold text-white">Yupqa linza formulasi</p>
+              </div>
+              <span class="font-mono text-sm font-extrabold text-pink-300 bg-pink-500/15 px-3 py-1 rounded-xl">1/F = 1/d + 1/f</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: MASHQ ==================== -->
+      <section id="tab-mashq" class="tab-view space-y-4">
+        <div class="glass-card rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">📝 Fizika Testlari</h2>
+              <p id="quiz-category-label" class="text-xs text-cyan-300">Bo‘lim: Barcha mavzular</p>
+            </div>
+            <select id="quiz-filter-select" onchange="startQuiz(this.value)"
+              class="bg-space-900 border border-purple-500/40 rounded-xl px-2.5 py-1.5 text-xs text-white outline-none">
+              <option value="all">Barcha bo‘limlar</option>
+              <option value="Mexanika">Mexanika</option>
+              <option value="Molekulyar fizika">Molekulyar fizika</option>
+              <option value="Elektr va magnit">Elektr va magnit</option>
+              <option value="Optika">Optika</option>
+              <option value="Atom va yadro">Atom va yadro</option>
+              <option value="Astronomiya">Astronomiya</option>
+            </select>
+          </div>
+
+          <div id="quiz-container" class="space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span id="quiz-counter">Savol 1 / 5</span>
+              <span id="quiz-score-badge" class="text-amber-400 font-bold">Ball: 0</span>
+            </div>
+
+            <div class="w-full h-1.5 bg-space-950 rounded-full overflow-hidden">
+              <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-300" style="width: 20%;"></div>
+            </div>
+
+            <div class="bg-space-900/90 border border-white/10 rounded-2xl p-4">
+              <span id="quiz-tag" class="text-[10px] px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 font-bold">Mexanika</span>
+              <p id="quiz-question-text" class="text-sm font-bold text-white mt-2 leading-relaxed">
+                Savol yuklanmoqda...
+              </p>
+            </div>
+
+            <div id="quiz-options" class="space-y-2"></div>
+            <div id="quiz-feedback" class="hidden rounded-2xl p-3 text-xs leading-relaxed"></div>
+
+            <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden neon-btn w-full py-3 rounded-xl font-bold text-xs text-white">
+              Keyingi savol (Enter) →
+            </button>
+          </div>
+
+          <div id="quiz-result-screen" class="hidden text-center py-6 space-y-3">
+            <div class="text-5xl">🏆</div>
+            <h3 class="text-xl font-extrabold text-white">Test yakunlandi!</h3>
+            <p id="quiz-final-summary" class="text-sm text-slate-300">Siz 5 ta savoldan 4 tasiga to‘g‘ri javob berdingiz.</p>
+            <div class="inline-block px-4 py-2 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-300 font-extrabold text-sm">
+              +<span id="quiz-earned-books">20</span> 📚 kitob qo‘shildi!
+            </div>
+            <div class="pt-2">
+              <button type="button" onclick="startQuiz(document.getElementById('quiz-filter-select').value)" class="neon-btn px-6 py-3 rounded-xl font-bold text-xs text-white">
+                🔄 Qayta ishlash
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: O'YINLAR ==================== -->
+      <section id="tab-games" class="tab-view space-y-4">
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">⚡ Tezkor Formula Dueli</h2>
+              <p class="text-xs text-slate-300">60 soniya ichida fizik kattalik va formulani toping!</p>
+            </div>
+            <div class="text-right">
+              <span id="duel-timer" class="px-3 py-1 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 font-mono font-extrabold text-sm">60s</span>
+            </div>
+          </div>
+
+          <div id="duel-start-box" class="bg-space-900/80 rounded-2xl p-5 text-center space-y-3">
+            <div class="text-4xl">🎮</div>
+            <p class="text-xs text-slate-300">Har bir to‘g‘ri javob uchun <span class="text-amber-400 font-bold">+10 ball</span> va <span class="text-cyan-400 font-bold">+2 📚</span> beriladi.</p>
+            <button type="button" onclick="startFormulaDuel()" class="neon-btn px-6 py-3 rounded-xl font-bold text-xs text-white">
+              🚀 O‘yinni boshlash
+            </button>
+          </div>
+
+          <div id="duel-play-box" class="hidden space-y-3">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-cyan-400">Hisob: <span id="duel-score">0</span></span>
+              <span class="text-amber-400">Seriya: <span id="duel-combo">0</span>x</span>
+            </div>
+            <div class="bg-gradient-to-r from-indigo-900/90 to-purple-900/90 border border-purple-400/30 rounded-2xl p-4 text-center">
+              <p class="text-[11px] text-purple-300 uppercase">Ushbu kattalik formulasini toping:</p>
+              <h3 id="duel-prompt" class="text-lg font-extrabold text-white mt-1">Zichlik (ρ)</h3>
+            </div>
+            <div id="duel-options" class="grid grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-sm font-extrabold text-white">🪐 Koinot sayohati xaritasi</h3>
+          <div class="space-y-2.5" id="planet-stages-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: USTOZ ==================== -->
+      <section id="tab-ustoz" class="tab-view space-y-4">
+        <div class="glass-card rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">👨‍🏫 Ustoz va Boshqaruv Paneli</h2>
+              <p class="text-xs text-slate-300">Yangiliklar, testlar va BSB/CHSB hisobotlarini boshqaring</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-300 text-[10px] font-bold">ADMIN</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 bg-space-950/80 p-1 rounded-2xl border border-white/10">
+            <button type="button" onclick="switchUstozSubTab('bsb')" id="ustoz-tab-bsb"
+              class="ustoz-sub-btn py-2 rounded-xl text-[11px] font-bold bg-purple-600 text-white">
+              📊 BSB / CHSB
+            </button>
+            <button type="button" onclick="switchUstozSubTab('questions')" id="ustoz-tab-questions"
+              class="ustoz-sub-btn py-2 rounded-xl text-[11px] font-bold text-slate-300">
+              ➕ Test qo‘shish
+            </button>
+            <button type="button" onclick="switchUstozSubTab('news')" id="ustoz-tab-news"
+              class="ustoz-sub-btn py-2 rounded-xl text-[11px] font-bold text-slate-300">
+              📢 Yangiliklar
+            </button>
+          </div>
+        </div>
+
+        <div id="ustoz-panel-bsb" class="ustoz-panel glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-white">📊 BSB / CHSB Tahlil va Hisobot</h3>
+            <button type="button" onclick="clearBsbList()" class="text-[11px] text-rose-400 hover:underline">Tozalash</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Sinf / Guruh</label>
+              <input type="text" id="bsb-class-name" value="8-A sinf"
+                class="w-full bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Maksimal ball</label>
+              <input type="number" id="bsb-max-score" value="25" min="5" max="100" onchange="renderBsbTable()"
+                class="w-full bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            </div>
+          </div>
+
+          <form onsubmit="addBsbStudent(event)" class="flex gap-2">
+            <input type="text" id="bsb-student-name" required placeholder="O‘quvchi F.I.Sh."
+              class="flex-1 bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            <input type="number" id="bsb-student-score" required placeholder="Ball" min="0" step="0.5"
+              class="w-20 bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            <button type="submit" class="neon-btn px-3.5 py-2 rounded-xl font-bold text-xs text-white shrink-0">+ Qo‘shish</button>
+          </form>
+
+          <div class="bg-space-900/80 rounded-2xl border border-white/10 overflow-hidden">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-white/5 text-slate-300 text-[10px] uppercase">
+                <tr>
+                  <th class="p-2.5">O‘quvchi</th>
+                  <th class="p-2.5 text-center">Ball</th>
+                  <th class="p-2.5 text-center">%</th>
+                  <th class="p-2.5 text-center">Baho</th>
+                  <th class="p-2.5 text-right"></th>
+                </tr>
+              </thead>
+              <tbody id="bsb-table-body" class="divide-y divide-white/5"></tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-space-900/90 border border-white/10 rounded-2xl p-2.5">
+              <p class="text-[10px] text-slate-400">O‘rtacha ball</p>
+              <p id="bsb-avg-score" class="text-sm font-extrabold text-cyan-400 mt-0.5">0</p>
+            </div>
+            <div class="bg-space-900/90 border border-white/10 rounded-2xl p-2.5">
+              <p class="text-[10px] text-slate-400">O‘zlashtirish</p>
+              <p id="bsb-pass-rate" class="text-sm font-extrabold text-emerald-400 mt-0.5">0%</p>
+            </div>
+            <div class="bg-space-900/90 border border-white/10 rounded-2xl p-2.5">
+              <p class="text-[10px] text-slate-400">Sifat (4 va 5)</p>
+              <p id="bsb-quality-rate" class="text-sm font-extrabold text-amber-400 mt-0.5">0%</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="copyBsbReport()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white">
+            📋 Hisobot matnini nusxalash
+          </button>
+        </div>
+
+        <div id="ustoz-panel-questions" class="ustoz-panel hidden glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-sm font-extrabold text-white">➕ Yangi test savoli qo‘shish</h3>
+          <p class="text-[11px] text-slate-300">Qo‘shilgan savollar darhol «Mashq» bo‘limida paydo bo‘ladi.</p>
+
+          <form onsubmit="addCustomQuestion(event)" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="new-q-category" class="bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                <option value="Mexanika">Mexanika</option>
+                <option value="Molekulyar fizika">Molekulyar fizika</option>
+                <option value="Elektr va magnit">Elektr va magnit</option>
+                <option value="Optika">Optika</option>
+                <option value="Atom va yadro">Atom va yadro</option>
+                <option value="Astronomiya">Astronomiya</option>
+              </select>
+              <select id="new-q-correct" class="bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-emerald-300 font-bold outline-none">
+                <option value="0">To‘g‘ri javob: A</option>
+                <option value="1">To‘g‘ri javob: B</option>
+                <option value="2">To‘g‘ri javob: C</option>
+                <option value="3">To‘g‘ri javob: D</option>
+              </select>
+            </div>
+
+            <textarea id="new-q-text" rows="2" required placeholder="Savol matnini kiriting..."
+              class="w-full bg-space-900 border border-white/15 rounded-xl p-3 text-xs text-white outline-none"></textarea>
+
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="new-q-opt0" required placeholder="A variant" class="bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              <input type="text" id="new-q-opt1" required placeholder="B variant" class="bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              <input type="text" id="new-q-opt2" required placeholder="C variant" class="bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+              <input type="text" id="new-q-opt3" required placeholder="D variant" class="bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            </div>
+
+            <input type="text" id="new-q-exp" placeholder="Qisqa izoh / formula (ixtiyoriy)"
+              class="w-full bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+
+            <button type="submit" class="neon-btn w-full py-3 rounded-xl font-bold text-xs text-white">
+              💾 Savolni bazaga saqlash
+            </button>
+          </form>
+
+          <div class="pt-2 border-t border-white/10">
+            <p class="text-xs font-bold text-slate-300 mb-2">Siz qo‘shgan savollar (<span id="custom-q-count">0</span>):</p>
+            <div id="custom-questions-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <div id="ustoz-panel-news" class="ustoz-panel hidden glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-sm font-extrabold text-white">📢 Yangilik va E'lon qo‘shish</h3>
+          <form onsubmit="addNewsItem(event)" class="space-y-2.5">
+            <input type="text" id="new-news-title" required placeholder="Yangilik sarlavhasi (masalan: Olimpiada sanasi)"
+              class="w-full bg-space-900 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            <textarea id="new-news-body" rows="2" required placeholder="Batafsil matn..."
+              class="w-full bg-space-900 border border-white/15 rounded-xl p-3 text-xs text-white outline-none"></textarea>
+            <button type="submit" class="neon-btn w-full py-2.5 rounded-xl font-bold text-xs text-white">
+              ➕ Bosh sahifaga chiqarish
+            </button>
+          </form>
+
+          <div id="news-manage-list" class="space-y-2 pt-2 border-t border-white/10"></div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300">💾 Ma'lumotlar zaxirasi (Backup)</h3>
+          <p class="text-[11px] text-slate-400">Barcha qo‘shilgan testlar, yangiliklar va BSB natijalarini JSON ko‘rinishida nusxalab olishingiz mumkin.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="exportAppData()" class="py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-bold">
+              📤 JSON Nusxalash
+            </button>
+            <button type="button" onclick="resetAllDemoData()" class="py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 text-xs font-bold">
+              🔄 Standart holat
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-cyan-400/50 text-xs font-bold text-white shadow-2xl transition-all">
+    </div>
+
+    <!-- ==================== 4. PASTKI NAVIGATSIYA PANELI ==================== -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 max-w-[480px] mx-auto px-2 pb-2 pt-1">
+      <div class="glass-card rounded-3xl p-1.5 grid grid-cols-5 gap-1 border border-purple-500/30 bg-[#0D1025]/95">
+        <button type="button" onclick="switchTab('home')" id="nav-home" class="nav-btn active flex flex-col items-center justify-center py-2 rounded-2xl bg-gradient-to-b from-cyan-400/25 to-purple-500/25 border border-cyan-400/40 text-white transition">
+          <span class="text-lg leading-none">⚛️</span>
+          <span class="text-[10px] font-bold mt-1">Bosh sahifa</span>
+        </button>
+
+        <button type="button" onclick="switchTab('learn')" id="nav-learn" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-white transition">
+          <span class="text-lg leading-none">📖</span>
+          <span class="text-[10px] font-semibold mt-1">O‘rganish</span>
+        </button>
+
+        <button type="button" onclick="switchTab('mashq')" id="nav-mashq" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-white transition">
+          <span class="text-lg leading-none">📝</span>
+          <span class="text-[10px] font-semibold mt-1">Mashq</span>
+        </button>
+
+        <button type="button" onclick="switchTab('games')" id="nav-games" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-white transition">
+          <span class="text-lg leading-none">🎮</span>
+          <span class="text-[10px] font-semibold mt-1">O‘yinlar</span>
+        </button>
+
+        <button type="button" onclick="switchTab('ustoz')" id="nav-ustoz" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-white transition">
+          <span class="text-lg leading-none">🧑‍🏫</span>
+          <span class="text-[10px] font-semibold mt-1">Ustoz</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ==================== ASOSIY JAVASCRIPT MANTIQI ==================== -->
+  <script>
+    const MECHANICS_TOPICS_56 = [
+      "Mexanikadagi asosiy tushunchalar",
+      "To'g'ri chiziqli tekis harakat",
+      "To'g'ri chiziqli tekis harakatni grafik tasvirlash",
+      "Harakatning nisbiyligi",
+      "Notekis harakat",
+      "Tekis o'zgaruvchan harakat. Tezlanish. Oniy tezlik",
+      "Tekis o'zgaruvchan harakatda ko'chish",
+      "Ikki jismning harakati",
+      "Tekis o'zgaruvchan harakatni grafik tasvirlash",
+      "Egri chiziqli harakat",
+      "Egri chiziqli harakatda tezlanish",
+      "Aylanma harakatni uzatish",
+      "Aylana bo'ylab notekis harakat",
+      "Kuch. Nyutonning birinchi qonuni",
+      "Massa. Zichlik",
+      "Nyutonning ikkinchi qonuni",
+      "Nyutonning uchinchi qonuni",
+      "Butun olam tortishish qonuni",
+      "Og'irlik kuchi",
+      "Elastiklik kuchi",
+      "Vazn",
+      "Vaznsizlik",
+      "Jismning og'irlik kuchi ta'siridagi vertikal harakati",
+      "Gorizontal otilgan jismning harakati",
+      "Gorizontga burchak ostida otilgan jismning harakati",
+      "Yerning sun'iy yo'ldoshlari",
+      "Ishqalanish kuchi. Tinchlikdagi ishqalanish",
+      "Sirpanish ishqalanish kuchi",
+      "Bir necha kuch ta'siridagi harakat",
+      "Jismning og'irlik markazi",
+      "Muvozanat shartlari",
+      "Kuch va impuls",
+      "Impulsning saqlanish qonuni",
+      "Mexanik ish",
+      "Kinetik energiya",
+      "Potensial energiya",
+      "Deformatsiyalangan prujinaning potensial energiyasi",
+      "To'liq mexanik energiyaning saqlanish qonuni",
+      "Mexanik energiyaning issiqlikka aylanishi",
+      "Quvvat",
+      "Foydali ish koeffitsienti (FIK)",
+      "Bosim. Paskal qonuni",
+      "Gidrostatik bosim",
+      "Tutash idishlar",
+      "Atmosfera bosimi",
+      "Gidravlik press",
+      "Arximed kuchi",
+      "Bernulli qonuni",
+      "Tebranma harakatning asosiy tushunchalari",
+      "Prujinali mayatnik",
+      "Matematik mayatnik",
+      "Garmonik tebranishlar tenglamasi",
+      "Tebranma jismning energiyasi",
+      "Rezonans",
+      "Mexanik to'lqinlar",
+      "Tovush to'lqinlari"
+    ];
+
+    function goToMechanics() {
+      window.location.href = "./mexanika.html";
+    }
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const REGIONS_DATA = {
+      "Surxondaryo viloyati": ["Termiz shahri", "Angor tumani", "Boysun tumani", "Denov tumani", "Jarqo'rg'on tumani", "Muzrabot tumani", "Oltinsoy tumani", "Qiziriq tumani", "Qumqo'rg'on tumani", "Sariosiyo tumani", "Sherobod tumani", "Sho'rchi tumani", "Termiz tumani", "Uzun tumani"],
+      "Toshkent shahri": ["Chilonzor tumani", "Mirzo Ulug'bek tumani", "Yunusobod tumani", "Shayxontohur tumani", "Yakkasaroy tumani", "Olmazor tumani", "Sergeli tumani"],
+      "Toshkent viloyati": ["Nurafshon shahri", "Chirchiq shahri", "Olmaliq shahri", "Angren shahri", "Zangiota tumani", "Qibray tumani"],
+      "Farg'ona viloyati": ["Farg'ona shahri", "Quvasoy shahri", "Marg'ilon shahri", "Qo'qon shahri", "Oltiariq tumani", "Rishton tumani"],
+      "Andijon viloyati": ["Andijon shahri", "Asaka tumani", "Shahrixon tumani", "Xonobod shahri"],
+      "Namangan viloyati": ["Namangan shahri", "Chust tumani", "Pop tumani", "Kosonsoy tumani"],
+      "Samarqand viloyati": ["Samarqand shahri", "Urgut tumani", "Kattaqo'rg'on shahri", "Bulung'ur tumani"],
+      "Buxoro viloyati": ["Buxoro shahri", "G'ijduvon tumani", "Kogon shahri", "Qorako'l tumani"],
+      "Qashqadaryo viloyati": ["Qarshi shahri", "Shahrisabz shahri", "Kitob tumani", "Koson tumani"],
+      "Xorazm viloyati": ["Urganch shahri", "Xiva shahri", "Xonqa tumani"],
+      "Navoiy viloyati": ["Navoiy shahri", "Zarafshon shahri", "Karmana tumani"],
+      "Jizzax viloyati": ["Jizzax shahri", "Zomin tumani", "G'allaorol tumani"],
+      "Sirdaryo viloyati": ["Guliston shahri", "Yangiyer shahri", "Sirdaryo tumani"],
+      "Qoraqalpog'iston Respublikasi": ["Nukus shahri", "To'rtko'l tumani", "Beruniy tumani", "Qo'ng'irot tumani"]
+    };
+
+    const GRADES_LIST = [
+      { id: 'Umumiy fizika', label: '🌐 Umumiy fizika' },
+      { id: '6-sinf', label: '📘 6-sinf' },
+      { id: '7-sinf', label: '📘 7-sinf' },
+      { id: '8-sinf', label: '📘 8-sinf' },
+      { id: '9-sinf', label: '📘 9-sinf' },
+      { id: '10-sinf', label: '📘 10-sinf' },
+      { id: '11-sinf', label: '📘 11-sinf' },
+      { id: 'Ixtisoslashgan dastur', label: '🏫 Ixtisoslashgan' }
+    ];
+
+    const PHYSICS_CATEGORIES = [
+      { name: 'Mexanika', range: '1–56-mavzular', total: 56, icon: '⚙️', color: 'text-cyan-400' },
+      { name: 'Molekulyar fizika', range: '57–76-mavzular', total: 20, icon: '🌡️', color: 'text-orange-400' },
+      { name: 'Elektr va magnit', range: '77–122-mavzular', total: 46, icon: '🧲', color: 'text-amber-400' },
+      { name: 'Optika', range: '123–140-mavzular', total: 16, icon: '🌈', color: 'text-emerald-400' },
+      { name: 'Atom va yadro', range: '141–146-mavzular', total: 6, icon: '⚛️', color: 'text-pink-400' },
+      { name: 'Astronomiya', range: '147–186-mavzular', total: 40, icon: '🪐', color: 'text-purple-400' }
+    ];
+
+    const DEFAULT_QUESTIONS = [
+      {
+        id: 1,
+        category: 'Mexanika',
+        question: 'Massasi 4 kg bo‘lgan jismga 12 N kuch ta’sir etsa, u qanday tezlanish oladi?',
+        options: ['3 m/s²', '48 m/s²', '0.33 m/s²', '16 m/s²'],
+        correct: 0,
+        explanation: 'Nyutonning 2-qonuniga ko‘ra: a = F / m = 12 / 4 = 3 m/s².'
+      },
+      {
+        id: 2,
+        category: 'Elektr va magnit',
+        question: 'Zanjirning bir qismida kuchlanish 24 V, qarshilik 8 Ω bo‘lsa, tok kuchini toping.',
+        options: ['192 A', '3 A', '16 A', '0.33 A'],
+        correct: 1,
+        explanation: 'Om qonuni: I = U / R = 24 / 8 = 3 A.'
+      },
+      {
+        id: 3,
+        category: 'Molekulyar fizika',
+        question: 'Selsiy shkalasi bo‘yicha 27 °C temperatura Kelvin shkalasida nechaga teng?',
+        options: ['273 K', '246 K', '300 K', '327 K'],
+        correct: 2,
+        explanation: 'Mutlaq temperatura: T = t + 273 = 27 + 273 = 300 K.'
+      },
+      {
+        id: 4,
+        category: 'Optika',
+        question: 'Fokus masofasi 0.25 m bo‘lgan yig‘uvchi linzaning optik kuchini toping.',
+        options: ['4 dptr', '0.25 dptr', '2.5 dptr', '25 dptr'],
+        correct: 0,
+        explanation: 'Linzaning optik kuchi: D = 1 / F = 1 / 0.25 = 4 dptr.'
+      },
+      {
+        id: 5,
+        category: 'Atom va yadro',
+        question: 'Atom yadrosi qanday zarralardan tashkil topgan?',
+        options: ['Elektron va proton', 'Proton va neytron', 'Faqat elektron', 'Foton va neytron'],
+        correct: 1,
+        explanation: 'Atom yadrosi musbat zaryadli protonlar va zaryadsiz neytronlardan (nuklonlardan) iborat.'
+      },
+      {
+        id: 6,
+        category: 'Astronomiya',
+        question: 'Quyosh sistemasidagi eng katta sayyora qaysi?',
+        options: ['Saturn', 'Yer', 'Yupiter', 'Mars'],
+        correct: 2,
+        explanation: 'Yupiter Quyosh sistemasidagi eng yirik gaz giganti hisoblanadi.'
+      }
+    ];
+
+    const DEFAULT_NEWS = [
+      {
+        id: 1,
+        date: 'Bugun',
+        title: 'Fizika PRO platformasi ishga tushdi!',
+        body: 'Barcha sinflar uchun testlar, virtual laboratoriya va Ustoz bo‘limida BSB/CHSB hisobot tizimi faol.'
+      },
+      {
+        id: 2,
+        date: 'E’lon',
+        title: 'BSB / CHSB natijalarini avtomatik hisoblang',
+        body: 'Ustoz bo‘limiga o‘tib o‘quvchilar ballarini kiriting va sifat ko‘rsatkichini bir zumda oling.'
+      }
+    ];
+
+    const DEFAULT_BSB = [
+      { name: 'Aliyev Azizbek', score: 23 },
+      { name: 'Karimova Madina', score: 25 },
+      { name: 'Tursunov Javohir', score: 18 },
+      { name: 'Raxmonova Nilufar', score: 14 }
+    ];
+
+    let state = {
+      profile: JSON.parse(localStorage.getItem('fpro_profile')) || null,
+      books: parseInt(localStorage.getItem('fpro_books')) || 0,
+      solvedMap: JSON.parse(localStorage.getItem('fpro_solved_map')) || {
+        'Mexanika': 4,
+        'Molekulyar fizika': 2,
+        'Elektr va magnit': 3,
+        'Optika': 1,
+        'Atom va yadro': 1,
+        'Astronomiya': 2
+      },
+      customQuestions: JSON.parse(localStorage.getItem('fpro_custom_questions')) || [],
+      news: JSON.parse(localStorage.getItem('fpro_news')) || DEFAULT_NEWS,
+      bsbRecords: JSON.parse(localStorage.getItem('fpro_bsb')) || DEFAULT_BSB,
+      activeGrade: 'Umumiy fizika',
+      fontScaleIndex: 0,
+      newsIndex: 0
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2600);
+    }
+
+    function enterApp() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      if (!state.profile) {
+        openProfileModal(false);
+      }
+    }
+
+    function openProfileModal(canClose) {
+      const modal = document.getElementById('profile-modal');
+      const closeBtn = document.getElementById('close-profile-btn');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (canClose) closeBtn.classList.remove('hidden');
+      else closeBtn.classList.add('hidden');
+
+      if (state.profile) {
+        document.getElementById('input-name').value = state.profile.name || '';
+        document.getElementById('input-region').value = state.profile.region || '';
+        populateDistricts();
+        document.getElementById('input-district').value = state.profile.district || '';
+        document.getElementById('input-school').value = state.profile.school || '';
+        const roleInput = document.querySelector(`input[name="role"][value="${state.profile.role}"]`);
+        if (roleInput) roleInput.checked = true;
+      } else if (tg?.initDataUnsafe?.user) {
+        const u = tg.initDataUnsafe.user;
+        document.getElementById('input-name').value = [u.first_name, u.last_name].filter(Boolean).join(' ');
+      }
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById('profile-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function populateDistricts() {
+      const region = document.getElementById('input-region').value;
+      const distSelect = document.getElementById('input-district');
+      distSelect.innerHTML = '';
+
+      if (!region || !REGIONS_DATA[region]) {
+        distSelect.innerHTML = '<option value="">Avval viloyatni tanlang</option>';
+        return;
+      }
+
+      REGIONS_DATA[region].forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.textContent = d;
+        distSelect.appendChild(opt);
+      });
+    }
+
+    function saveUserProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('input-name').value.
+<script>
+(function(){const _rc=renderCategoriesGrid;renderCategoriesGrid=function(){_rc();document.querySelectorAll('#categories-grid h4').forEach(function(h){if(h.textContent.trim()==='Molekulyar fizika'){h.parentElement.onclick=function(){location.href='molekulyar.html'}}})}})();
+</script>
