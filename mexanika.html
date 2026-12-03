@@ -3,61 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mexanika — Fizika PRO</title>
+  <title>Mexanika (1–56 mavzular) — Fizika PRO</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35); }
+      50% { box-shadow: 0 0 22px 2px rgba(168, 85, 247, 0.45); }
+    }
     body {
-      background: radial-gradient(circle at top, #171c47 0%, #090c1e 60%, #060814 100%);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 85% 18%, rgba(168, 85, 247, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at top, #171c47 0%, #090c1e 62%, #050712 100%);
       color: #f8fafc;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       min-height: 100vh;
     }
     .card-dark {
       background: rgba(17, 23, 54, 0.88);
       border: 1px solid rgba(99, 102, 241, 0.25);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+    }
+    .card-glow {
+      animation: pulseGlow 3.2s infinite;
+    }
+    .float-badge {
+      animation: floatSlow 3.6s ease-in-out infinite;
     }
     .paper-note {
-      background: #fef9c3;
+      background: linear-gradient(180deg, #fefce8 0%, #fef9c3 100%);
       color: #1e293b;
       border-left: 5px solid #eab308;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+    .topic-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
   </style>
 </head>
 <body class="max-w-[480px] mx-auto px-4 pt-3 pb-24">
 
-  <!-- 1-EKRAN: MAVZULAR RO'YXATI -->
+  <!-- 1-EKRAN: 56 TA MAVZU RO'YXATI -->
   <div id="mech-list-view" class="space-y-4">
     <div class="flex items-center justify-between">
       <button type="button" onclick="window.location.href='./index.html'"
-        class="px-3.5 py-2 rounded-2xl card-dark text-xs font-bold text-white flex items-center gap-1.5">
+        class="px-3.5 py-2 rounded-2xl card-dark text-xs font-bold text-white flex items-center gap-1.5 hover:border-cyan-400/50 transition">
         <span>←</span><span>Orqaga</span>
       </button>
+      <div id="overall-progress-badge" class="px-3 py-1.5 rounded-2xl card-dark text-[11px] font-extrabold text-amber-300">
+        ⭐ 0 / 168 yulduz
+      </div>
       <button type="button" onclick="window.location.href='./index.html'"
-        class="w-10 h-10 rounded-2xl card-dark flex items-center justify-center text-base">
+        class="w-10 h-10 rounded-2xl card-dark flex items-center justify-center text-base hover:border-cyan-400/50 transition">
         🏠
       </button>
     </div>
 
-    <div class="rounded-3xl p-4 bg-gradient-to-r from-cyan-950/90 via-sky-900/75 to-indigo-950/90 border border-cyan-400/35 flex items-center gap-4">
-      <div class="w-16 h-16 rounded-2xl bg-slate-950/60 border border-cyan-300/30 flex items-center justify-center text-3xl shrink-0">
-        ⚙️
+    <div class="rounded-3xl p-4 bg-gradient-to-r from-cyan-950/95 via-sky-900/80 to-indigo-950/95 border border-cyan-400/40 flex items-center gap-4 card-glow">
+      <div class="w-16 h-16 rounded-2xl bg-slate-950/70 border border-cyan-300/35 flex items-center justify-center text-3xl shrink-0 float-badge">
+        🚀
       </div>
-      <div>
-        <h1 class="text-lg font-black tracking-wide text-white uppercase">MEXANIKA</h1>
-        <p class="text-xs text-cyan-100/90 mt-0.5">Kinematika · Dinamika · Statika · Suyuqlik · Tebranish</p>
+      <div class="min-w-0">
+        <span class="inline-block px-2 py-0.5 rounded-full bg-cyan-400/15 border border-cyan-300/30 text-[10px] font-extrabold text-cyan-300 uppercase tracking-wider">
+          Interaktiv Fizika Laboratoriyasi
+        </span>
+        <h1 class="text-lg font-black tracking-wide text-white uppercase mt-1">MEXANIKA · 56 MAVZU</h1>
+        <p class="text-xs text-cyan-100/90 mt-0.5 truncate">Kinematika · Dinamika · Impuls · Energiya · Bosim · To‘lqin</p>
       </div>
     </div>
+
+    <!-- Bo'lim bo'yicha tezkor filtrlar -->
+    <div id="category-chips" class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar"></div>
 
     <div class="grid grid-cols-12 gap-2.5">
       <div class="col-span-7 relative">
         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
-        <input id="mech-search" type="text" oninput="renderTopics()" placeholder="Mavzu nomi yoki raqam"
+        <input id="mech-search" type="text" oninput="renderTopics()" placeholder="1–56 mavzu yoki nom"
           class="w-full card-dark rounded-2xl pl-9 pr-3 py-3 text-xs text-white outline-none focus:border-cyan-400" />
       </div>
-      <button type="button" onclick="openTopicTest(1, true)"
-        class="col-span-5 py-3 px-3 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+      <button type="button" onclick="openTopicTest(activeTopicNum, 'mixed')"
+        class="col-span-5 py-3 px-3 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition">
         <span>🎲</span><span>Aralash test</span>
       </button>
     </div>
@@ -65,34 +95,44 @@
     <div id="topics-container" class="space-y-3"></div>
   </div>
 
-  <!-- 2-EKRAN: 1-MAVZU KETMA-KETLIGI -->
+  <!-- 2-EKRAN: TANLANGAN MAVZU DARS KETMA-KETLIGI -->
   <div id="topic-detail-view" class="hidden space-y-5">
     <div class="flex items-center justify-between">
       <button type="button" onclick="showTopicsList()"
-        class="px-3.5 py-2 rounded-2xl card-dark text-xs font-bold text-white flex items-center gap-1.5">
+        class="px-3.5 py-2 rounded-2xl card-dark text-xs font-bold text-white flex items-center gap-1.5 hover:border-cyan-400/50 transition">
         <span>←</span><span>Mavzular</span>
       </button>
       <div id="detail-stars" class="text-xl tracking-widest text-slate-500">★★★</div>
       <button type="button" onclick="window.location.href='./index.html'"
-        class="w-10 h-10 rounded-2xl card-dark flex items-center justify-center text-base">
+        class="w-10 h-10 rounded-2xl card-dark flex items-center justify-center text-base hover:border-cyan-400/50 transition">
         🏠
       </button>
+    </div>
+
+    <!-- Mavzu sarlavha banneri -->
+    <div class="rounded-3xl p-4 bg-gradient-to-br from-indigo-950/95 via-slate-900/90 to-cyan-950/90 border border-indigo-400/35">
+      <div class="flex items-center justify-between gap-2">
+        <span id="detail-topic-badge" class="px-2.5 py-1 rounded-xl bg-cyan-500/20 text-cyan-300 text-[11px] font-extrabold">1-MAVZU</span>
+        <span id="detail-cat-badge" class="px-2.5 py-1 rounded-xl bg-purple-500/20 text-purple-200 text-[10px] font-bold">Kinematika</span>
+      </div>
+      <h2 id="detail-topic-title" class="text-base font-black text-white mt-2 leading-snug"></h2>
+      <p id="detail-hook" class="text-xs text-amber-200/95 mt-1.5 font-medium"></p>
     </div>
 
     <!-- Vositalar kartochkalari -->
     <div class="space-y-2.5">
       <div class="grid grid-cols-3 gap-2">
-        <button type="button" onclick="scrollToSection('sec-darslik')" class="card-dark rounded-2xl p-3 text-center">
+        <button type="button" onclick="scrollToSection('sec-darslik')" class="card-dark rounded-2xl p-3 text-center hover:border-cyan-400/50 transition active:scale-95">
           <div class="text-2xl mb-1">📖</div>
           <p class="text-xs font-extrabold text-white">Darslik</p>
-          <p class="text-[10px] text-slate-400">§1</p>
+          <p id="card-sec-num" class="text-[10px] text-slate-400">§1</p>
         </button>
-        <button type="button" onclick="scrollToSection('sec-simulyatsiya')" class="card-dark rounded-2xl p-3 text-center">
+        <button type="button" onclick="scrollToSection('sec-simulyatsiya')" class="card-dark rounded-2xl p-3 text-center hover:border-cyan-400/50 transition active:scale-95">
           <div class="text-2xl mb-1">🧪</div>
           <p class="text-xs font-extrabold text-white">Laboratoriya</p>
-          <p class="text-[10px] text-slate-400 truncate">Tekis o‘zgaruvcha...</p>
+          <p id="card-sim-name" class="text-[10px] text-slate-400 truncate">Simulyatsiya</p>
         </button>
-        <button type="button" onclick="scrollToSection('sec-formulalar')" class="card-dark rounded-2xl p-3 text-center">
+        <button type="button" onclick="scrollToSection('sec-formulalar')" class="card-dark rounded-2xl p-3 text-center hover:border-cyan-400/50 transition active:scale-95">
           <div class="text-2xl mb-1">📐</div>
           <p class="text-xs font-extrabold text-white">Formulalar</p>
           <p class="text-[10px] text-slate-400">MEXANIKA</p>
@@ -100,183 +140,132 @@
       </div>
 
       <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" onclick="scrollToSection('sec-darslik')" class="card-dark rounded-2xl p-3.5 text-center">
+        <button type="button" onclick="scrollToSection('sec-darslik')" class="card-dark rounded-2xl p-3.5 text-center hover:border-amber-400/50 transition active:scale-95">
           <div class="text-2xl mb-1">🗂️</div>
           <p class="text-xs font-extrabold text-amber-300">INTERAKTIV DARS</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Konspekt · Chizma · Qoidalar</p>
         </button>
-        <button type="button" onclick="scrollToSection('sec-formulalar')" class="card-dark rounded-2xl p-3.5 text-center">
+        <button type="button" onclick="openPresentationModal()" class="card-dark rounded-2xl p-3.5 text-center hover:border-pink-400/50 transition active:scale-95">
           <div class="text-2xl mb-1">📊</div>
           <p class="text-xs font-extrabold text-pink-300">TAQDIMOT</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Asosiy formulalar va SI</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Slaydlar · Formulalar va SI</p>
         </button>
-        <button type="button" onclick="openTopicTest(1, false)" class="card-dark rounded-2xl p-3.5 text-center">
+        <button type="button" onclick="openTeamBattle()" class="card-dark rounded-2xl p-3.5 text-center hover:border-indigo-400/50 transition active:scale-95">
           <div class="text-2xl mb-1">⚔️</div>
           <p class="text-xs font-extrabold text-indigo-300">JAMOAVIY JANG</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">2–4 jamoa tezkor savol-javob</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">2 jamoa tezkor savol-javob</p>
         </button>
-        <button type="button" onclick="openTopicTest(1, false)" class="card-dark rounded-2xl p-3.5 text-center">
+        <button type="button" onclick="openTopicTest(activeTopicNum, 'quiz')" class="card-dark rounded-2xl p-3.5 text-center hover:border-purple-400/50 transition active:scale-95">
           <div class="text-2xl mb-1">🧠</div>
           <p class="text-xs font-extrabold text-purple-300">QUIZ</p>
           <p class="text-[10px] text-slate-400 mt-0.5">Mavzu savollari · Yulduzlar</p>
         </button>
       </div>
 
-      <button type="button" onclick="openTopicTest(1, true)" class="w-full card-dark rounded-2xl p-3.5 text-center">
+      <button type="button" onclick="openTopicTest(activeTopicNum, 'blitz')" class="w-full card-dark rounded-2xl p-3.5 text-center hover:border-amber-400/50 transition active:scale-95">
         <div class="text-2xl mb-0.5">⏱️</div>
         <p class="text-xs font-extrabold text-amber-300">BLITS</p>
         <p class="text-[10px] text-slate-400">60 soniyada iloji boricha ko‘p to‘g‘ri javob</p>
       </button>
     </div>
 
-    <!-- Ta'rif, qonun va formulalar + Darslik -->
+    <!-- Konspekt-varaq va darslik -->
     <div id="sec-darslik" class="space-y-3">
       <div class="rounded-2xl overflow-hidden border border-emerald-500/40">
         <button type="button" onclick="toggleFormulaSheet()"
           class="w-full bg-emerald-900/90 px-4 py-3 flex items-center justify-between text-left">
           <div>
             <p class="text-xs font-extrabold text-white">📘 Ta'rif, qonun va formulalar</p>
-            <p class="text-[10px] text-emerald-200">1-mavzu bo‘yicha qisqa konspekt-varaq</p>
+            <p id="sheet-sub" class="text-[10px] text-emerald-200">Mavzu bo‘yicha qisqa konspekt-varaq</p>
           </div>
           <span id="sheet-toggle-label" class="text-[11px] font-bold text-emerald-200">▲ yopish</span>
         </button>
-
-        <div id="formula-sheet-body" class="paper-note p-4 space-y-2.5 text-xs leading-relaxed">
-          <h3 class="text-sm font-black text-amber-900">1. Mexanikadagi asosiy tushunchalar</h3>
-          <p><b>Mexanik harakat</b> — jismning fazodagi vaziyati boshqa jismlarga nisbatan vaqt o‘tishi bilan o‘zgarishi. Uch turi mavjud: <i>ilgarilanma, aylanma va tebranma harakat</i>.</p>
-          <p><b>Moddiy nuqta</b> — berilgan masala sharoitida o‘lchamlari hisobga olinmaydigan jism. <b>Sanoq sistemasi</b> — sanoq jismi, koordinatalar sistemasi va vaqt o‘lchagichdan iborat majmua.</p>
-          <p><b>Trayektoriya</b> — moddiy nuqta harakati davomida chizgan chizig‘i. <b>Yo‘l (s)</b> — trayektoriyaning uzunligi (skalyar). <b>Ko‘chish (s⃗)</b> — boshlang‘ich va oxirgi vaziyatni tutashtiruvchi yo‘nalgan kesma (vektor).</p>
-          <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
-            <span>s = √((x − x₀)² + (y − y₀)²)</span>
-            <span>|s⃗| ≤ l</span>
-          </div>
-        </div>
+        <div id="formula-sheet-body" class="paper-note p-4 space-y-2.5 text-xs leading-relaxed"></div>
       </div>
 
-      <div class="card-dark rounded-3xl p-4 space-y-2.5 text-xs text-slate-200 leading-relaxed">
-        <p>Mexanika jismlarning harakati va o‘zaro ta’sirini o‘rganadi. Jismning fazodagi vaziyati boshqa jismlarga nisbatan vaqt o‘tishi bilan o‘zgarishi <b>mexanik harakat</b> deyiladi.</p>
-        <p>Yo‘l hech qachon kamaymaydi va har doim ko‘chish modulidan katta yoki unga teng: <b class="text-cyan-300">s ≥ |s⃗|</b>. Aylana bo‘ylab to‘liq aylanib chiqqanda ko‘chish nolga teng, yo‘l esa <b class="text-cyan-300">2πR</b>.</p>
-      </div>
+      <div id="lesson-extra-text" class="card-dark rounded-3xl p-4 space-y-2.5 text-xs text-slate-200 leading-relaxed"></div>
     </div>
 
     <!-- Asosiy formulalar -->
     <div id="sec-formulalar" class="space-y-2.5">
       <h3 class="text-sm font-extrabold text-white">📐 Asosiy formulalar</h3>
-      <div class="card-dark rounded-2xl p-3.5 space-y-1">
-        <p class="text-[11px] text-slate-400">Ko‘chish moduli (tekislikda)</p>
-        <p class="text-lg font-mono font-extrabold text-white">s = √(Δx² + Δy²)</p>
-        <p class="text-[11px] text-slate-300">Δx, Δy — koordinatalar o‘zgarishi [m]</p>
-      </div>
-      <div class="card-dark rounded-2xl p-3.5 space-y-1">
-        <p class="text-[11px] text-slate-400">Aylana bo‘ylab yarim aylanish</p>
-        <p class="text-lg font-mono font-extrabold text-white">s = πR,  |s⃗| = 2R</p>
-        <p class="text-[11px] text-slate-300">R — aylana radiusi [m]</p>
-      </div>
-      <div class="card-dark rounded-2xl p-3.5 space-y-1">
-        <p class="text-[11px] text-slate-400">Asosiy SI birliklari</p>
-        <p class="text-base font-mono font-extrabold text-cyan-300">[l] = m,  [m] = kg,  [t] = s</p>
-        <p class="text-[11px] text-slate-300">m — metr · kg — kilogramm · s — sekund</p>
-      </div>
+      <div id="formulas-list" class="space-y-2.5"></div>
     </div>
 
     <!-- Mavzuga oid simulyatsiya -->
     <div id="sec-simulyatsiya" class="space-y-3">
-      <h3 class="text-sm font-extrabold text-white">🧪 Mavzuga oid simulyatsiya</h3>
-      <div class="card-dark rounded-3xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-xs font-extrabold text-white">🚗 Tekis o‘zgaruvchan harakat</p>
-            <p class="text-[10px] text-slate-400">x-t va v-t grafiklari jonli chiziladi</p>
-          </div>
-          <button type="button" onclick="newSimMission()" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-bold text-cyan-300">
-            🔄 Yangisi
-          </button>
-        </div>
-
-        <div class="rounded-2xl bg-indigo-950/90 border border-indigo-400/30 p-3 text-xs">
-          <p id="sim-mission-text" class="font-bold text-white">🎯 Mashina 10 s da aniq 50 m yo‘l bossin (±1 m). v₀ va a ni tanlang.</p>
-          <p id="sim-mission-status" class="text-[11px] text-amber-300 mt-1"></p>
-        </div>
-
-        <div onclick="runCarSimulation()" class="cursor-pointer rounded-2xl bg-[#070B1E] border border-cyan-400/25 p-3 space-y-2">
-          <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-bold">
-            👆 Ekranni bosing — mashina yo‘lga chiqadi
-          </span>
-          <div class="relative h-14 border-b-2 border-dashed border-slate-600 flex items-end">
-            <div id="sim-flag" style="left: 20%;" class="absolute bottom-0 -translate-x-1/2 text-lg">🏁</div>
-            <div id="sim-car" style="left: 0%;" class="absolute bottom-0 text-2xl transition-all duration-75">🚗</div>
-          </div>
-          <div class="flex justify-between text-[10px] text-slate-400 font-mono">
-            <span>0 m</span><span>50 m</span><span>100 m</span><span>150 m</span><span>200 m</span><span>250 m</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <canvas id="xt-canvas" width="180" height="110" class="w-full rounded-xl bg-slate-950/90 border border-white/10"></canvas>
-            <canvas id="vt-canvas" width="180" height="110" class="w-full rounded-xl bg-slate-950/90 border border-white/10"></canvas>
-          </div>
-        </div>
-
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-slate-300">Boshlang‘ich tezlik v₀</span>
-            <span id="sim-v0-label" class="font-bold text-cyan-300">4 m/s</span>
-          </div>
-          <input id="sim-v0" type="range" min="0" max="15" step="1" value="4" oninput="updateSimValues()" class="w-full accent-cyan-400" />
-        </div>
-
-        <div>
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-slate-300">Tezlanish a</span>
-            <span id="sim-a-label" class="font-bold text-cyan-300">1.0 m/s²</span>
-          </div>
-          <input id="sim-a" type="range" min="0" max="4" step="0.2" value="1.0" oninput="updateSimValues()" class="w-full accent-purple-400" />
-        </div>
-
-        <button type="button" onclick="runCarSimulation()"
-          class="w-full py-3 rounded-2xl bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 text-white font-extrabold text-xs">
-          ▶ Harakatni boshlash
-        </button>
-
-        <div class="rounded-2xl bg-[#0D1330] border border-amber-400/35 p-3.5 space-y-2 text-xs">
-          <p class="font-extrabold text-amber-300">📐 Bajarilayotgan qonun — hozirgi qiymatlar bilan</p>
-          <p id="sim-x-formula" class="font-mono text-cyan-300 font-bold">x = 4·10 + 1·10²/2 = 90 m</p>
-          <p id="sim-v-formula" class="font-mono text-cyan-300 font-bold">v = 4 + 1·10 = 14 m/s</p>
-          <div class="grid grid-cols-3 gap-2 pt-1">
-            <div class="card-dark rounded-xl p-2">
-              <p class="text-[10px] text-slate-400">x(10 s)</p>
-              <p id="sim-x-box" class="text-sm font-extrabold text-cyan-300">90 m</p>
-            </div>
-            <div class="card-dark rounded-xl p-2">
-              <p class="text-[10px] text-slate-400">v(10 s)</p>
-              <p id="sim-v-box" class="text-sm font-extrabold text-cyan-300">14 m/s</p>
-            </div>
-            <div class="card-dark rounded-xl p-2">
-              <p class="text-[10px] text-slate-400">Harakat turi</p>
-              <p id="sim-type-box" class="text-[11px] font-extrabold text-emerald-300">tekis tezlanuvchan</p>
-            </div>
-          </div>
-        </div>
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-white">🧪 Mavzuga oid simulyatsiya</h3>
+        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">JONLI</span>
       </div>
+      <div id="sim-container" class="card-dark rounded-3xl p-4 space-y-3"></div>
     </div>
 
     <!-- Test va keyingi mavzu -->
     <div class="space-y-3">
-      <button type="button" onclick="openTopicTest(1, false)"
-        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs">
+      <button type="button" onclick="openTopicTest(activeTopicNum, 'quiz')"
+        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs shadow-lg active:scale-95 transition">
         📝 Mavzu bo‘yicha test yechish
       </button>
-      <button type="button" onclick="showTopicsList()"
-        class="w-full py-3 rounded-2xl card-dark text-xs font-bold text-cyan-300">
-        §2 To‘g‘ri chiziqli tekis harakat →
+      <button id="next-topic-btn" type="button" onclick="goNextTopic()"
+        class="w-full py-3 rounded-2xl card-dark text-xs font-bold text-cyan-300 hover:border-cyan-400/50 transition">
+        Keyingi mavzu →
       </button>
     </div>
   </div>
 
-  <!-- TEST MODALI -->
+  <!-- TAQDIMOT MODALI -->
+  <div id="presentation-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="w-full max-w-[440px] rounded-3xl bg-[#0D1128] border border-pink-400/40 p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <h3 id="pres-title" class="text-sm font-extrabold text-pink-300">📊 Taqdimot</h3>
+        <button type="button" onclick="closePresentationModal()" class="w-8 h-8 rounded-xl bg-white/10 text-xs font-bold">✕</button>
+      </div>
+      <div class="rounded-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 border border-purple-400/30 p-4 space-y-2.5">
+        <p id="pres-step" class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">Slayd 1 / 3</p>
+        <h4 id="pres-slide-title" class="text-base font-extrabold text-white"></h4>
+        <p id="pres-slide-body" class="text-xs text-slate-200 leading-relaxed"></p>
+        <div id="pres-slide-note" class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-400/25 rounded-xl p-2.5"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="changeSlide(-1)" class="py-2.5 rounded-xl bg-white/10 text-xs font-bold">← Oldingi</button>
+        <button type="button" onclick="changeSlide(1)" class="py-2.5 rounded-xl bg-pink-600 text-xs font-bold">Keyingi →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAMOAVIY JANG MODALI -->
+  <div id="battle-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="w-full max-w-[440px] rounded-3xl bg-[#0D1128] border border-indigo-400/40 p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <h3 class="text-sm font-extrabold text-indigo-300">⚔️ Jamoaviy Jang</h3>
+        <button type="button" onclick="closeBattleModal()" class="w-8 h-8 rounded-xl bg-white/10 text-xs font-bold">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-center">
+        <div id="team1-box" class="p-2.5 rounded-2xl bg-cyan-500/20 border border-cyan-400">
+          <p class="text-[11px] font-bold text-cyan-200">🔵 1-Jamoa</p>
+          <p id="team1-score" class="text-lg font-black text-white">0</p>
+        </div>
+        <div id="team2-box" class="p-2.5 rounded-2xl bg-white/5 border border-white/10">
+          <p class="text-[11px] font-bold text-pink-200">🟣 2-Jamoa</p>
+          <p id="team2-score" class="text-lg font-black text-white">0</p>
+        </div>
+      </div>
+      <p id="battle-turn" class="text-center text-xs font-extrabold text-amber-300">Navbat: 1-Jamoa</p>
+      <p id="battle-q" class="text-sm font-bold text-white bg-slate-900/90 p-3.5 rounded-2xl border border-white/10"></p>
+      <div id="battle-opts" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- TEST / BLITS MODALI -->
   <div id="test-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
     <div class="w-full max-w-[440px] rounded-3xl bg-[#0D1128] border border-cyan-400/35 p-4 space-y-3">
       <div class="flex items-center justify-between border-b border-white/10 pb-2">
-        <h3 id="modal-title" class="text-sm font-extrabold text-white">1-mavzu testi</h3>
-        <button type="button" onclick="closeTestModal()" class="w-8 h-8 rounded-xl bg-white/10 text-xs font-bold">✕</button>
+        <h3 id="modal-title" class="text-sm font-extrabold text-white">Mavzu testi</h3>
+        <div class="flex items-center gap-2">
+          <span id="blitz-timer" class="hidden px-2.5 py-1 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-extrabold">60s</span>
+          <button type="button" onclick="closeTestModal()" class="w-8 h-8 rounded-xl bg-white/10 text-xs font-bold">✕</button>
+        </div>
       </div>
       <div id="modal-play" class="space-y-3">
         <div class="flex justify-between text-xs text-slate-400">
@@ -312,17 +301,313 @@
       { num: 3, title: "To'g'ri chiziqli tekis harakatni grafik tasvirlash", inf: true },
       { num: 4, title: "Harakatning nisbiyligi", inf: true },
       { num: 5, title: "Notekis harakat", inf: true },
-      { num: 6, title: "Tekis o'zgaruvchan harakat", inf: true },
+      { num: 6, title: "Tekis o'zgaruvchan harakat. Tezlanish. Oniy tezlik", inf: true },
       { num: 7, title: "Tekis o'zgaruvchan harakatda ko'chish", inf: true },
-      { num: 8, title: "Erkin tushish tezlanishi", inf: true }
+      { num: 8, title: "Ikki jismning harakati", inf: true },
+      { num: 9, title: "Tekis o'zgaruvchan harakatni grafik tasvirlash", inf: true },
+      { num: 10, title: "Egri chiziqli harakat", inf: true },
+      { num: 11, title: "Egri chiziqli harakatda tezlanish", inf: true },
+      { num: 12, title: "Aylanma harakatni uzatish", inf: true },
+      { num: 13, title: "Aylana bo'ylab notekis harakat", inf: true },
+      { num: 14, title: "Kuch. Nyutonning birinchi qonuni", inf: true },
+      { num: 15, title: "Massa. Zichlik", inf: true },
+      { num: 16, title: "Nyutonning ikkinchi qonuni", inf: true },
+      { num: 17, title: "Nyutonning uchinchi qonuni", inf: true },
+      { num: 18, title: "Butun olam tortishish qonuni", inf: true },
+      { num: 19, title: "Og'irlik kuchi", inf: true },
+      { num: 20, title: "Elastiklik kuchi", inf: true },
+      { num: 21, title: "Vazn", inf: true },
+      { num: 22, title: "Vaznsizlik", inf: true },
+      { num: 23, title: "Jismning og'irlik kuchi ta'siridagi vertikal harakati", inf: true },
+      { num: 24, title: "Gorizontal otilgan jismning harakati", inf: true },
+      { num: 25, title: "Gorizontga burchak ostida otilgan jismning harakati", inf: true },
+      { num: 26, title: "Yerning sun'iy yo'ldoshlari", inf: true },
+      { num: 27, title: "Ishqalanish kuchi. Tinchlikdagi ishqalanish", inf: true },
+      { num: 28, title: "Sirpanish ishqalanish kuchi", inf: true },
+      { num: 29, title: "Bir necha kuch ta'siridagi harakat", inf: true },
+      { num: 30, title: "Jismning og'irlik markazi", inf: true },
+      { num: 31, title: "Muvozanat shartlari", inf: true },
+      { num: 32, title: "Kuch va impuls", inf: true },
+      { num: 33, title: "Impulsning saqlanish qonuni", inf: true },
+      { num: 34, title: "Mexanik ish", inf: true },
+      { num: 35, title: "Kinetik energiya", inf: true },
+      { num: 36, title: "Potensial energiya", inf: true },
+      { num: 37, title: "Deformatsiyalangan prujinaning potensial energiyasi", inf: true },
+      { num: 38, title: "To'liq mexanik energiyaning saqlanish qonuni", inf: true },
+      { num: 39, title: "Mexanik energiyaning issiqlikka aylanishi", inf: true },
+      { num: 40, title: "Quvvat", inf: true },
+      { num: 41, title: "Foydali ish koeffitsienti (FIK)", inf: true },
+      { num: 42, title: "Bosim. Paskal qonuni", inf: true },
+      { num: 43, title: "Gidrostatik bosim", inf: true },
+      { num: 44, title: "Tutash idishlar", inf: true },
+      { num: 45, title: "Atmosfera bosimi", inf: true },
+      { num: 46, title: "Gidravlik press", inf: true },
+      { num: 47, title: "Arximed kuchi", inf: true },
+      { num: 48, title: "Bernulli qonuni", inf: true },
+      { num: 49, title: "Tebranma harakatning asosiy tushunchalari", inf: true },
+      { num: 50, title: "Prujinali mayatnik", inf: true },
+      { num: 51, title: "Matematik mayatnik", inf: true },
+      { num: 52, title: "Garmonik tebranishlar tenglamasi", inf: true },
+      { num: 53, title: "Tebranma jismning energiyasi", inf: true },
+      { num: 54, title: "Rezonans", inf: true },
+      { num: 55, title: "Mexanik to'lqinlar", inf: true },
+      { num: 56, title: "Tovush to'lqinlari", inf: true }
     ];
 
-    const TOPIC1_QUESTIONS = [
-      { q: "Jismning fazodagi vaziyati boshqa jismlarga nisbatan vaqt o‘tishi bilan o‘zgarishi nima deyiladi?", opts: ["Mexanik harakat", "Diffuziya", "Issiqlik almashinuvi", "Deformatsiya"], ans: 0 },
-      { q: "Trayektoriya uzunligi qanday fizik kattalik?", opts: ["Yo‘l (skalyar)", "Ko‘chish (vektor)", "Tezlanish", "Kuch"], ans: 0 },
-      { q: "Radiusi R bo‘lgan aylana bo‘ylab yarim aylanish bajargan jismning ko‘chish moduli nimaga teng?", opts: ["2R", "πR", "2πR", "0"], ans: 0 },
-      { q: "Mexanikada Xalqaro birliklar sistemasi (SI) ning asosiy birliklari qaysilar?", opts: ["m, kg, s", "km, g, soat", "sm, N, J", "m/s, kg, Vt"], ans: 0 }
+    const CATEGORIES = [
+      { id: "all", label: "Barchasi (56)", range: [1, 56] },
+      { id: "kin", label: "Kinematika (1–13)", range: [1, 13] },
+      { id: "dyn", label: "Dinamika (14–31)", range: [14, 31] },
+      { id: "imp", label: "Ish & Energiya (32–41)", range: [32, 41] },
+      { id: "liq", label: "Suyuqlik & Gaz (42–48)", range: [42, 48] },
+      { id: "wav", label: "Tebranish & To‘lqin (49–56)", range: [49, 56] }
     ];
+
+    let activeCategory = "all";
+
+    function renderCategoryChips() {
+      const wrap = document.getElementById("category-chips");
+      wrap.innerHTML = CATEGORIES.map(c => {
+        const active = c.id === activeCategory;
+        return `<button type="button" onclick="selectCategory('${c.id}')" class="shrink-0 px-3 py-1.5 rounded-2xl text-[11px] font-extrabold transition ${
+          active
+            ? "bg-gradient-to-r from-cyan-500 to-indigo-500 text-white shadow"
+            : "topic-pill text-slate-300 hover:text-white"
+        }">${c.label}</button>`;
+      }).join("");
+    }
+
+    function selectCategory(id) {
+      activeCategory = id;
+      renderCategoryChips();
+      renderTopics();
+    }
+
+    function getCategoryMeta(num) {
+      if (num <= 13) return { name: "Kinematika", hook: "⚡ Harakat qanday sodir bo‘ladi? Grafik va tezlik sirlari!" };
+      if (num <= 31) return { name: "Dinamika & Statika", hook: "🧲 Kuch, tortishish, vazn va muvozanat qonunlari!" };
+      if (num <= 41) return { name: "Impuls & Energiya", hook: "💥 To‘qnashuv, ish, quvvat va energiya aylanishlari!" };
+      if (num <= 48) return { name: "Suyuqlik & Bosim", hook: "🌊 Gidravlika, suzish sharti, Arximed va Bernulli sirlari!" };
+      return { name: "Tebranish & To‘lqin", hook: "🎵 Mayatnik, rezonans va tovush to‘lqinlarining kuchi!" };
+    }
+
+    const SPECIFIC_LESSONS = {
+      1: {
+        simType: "car",
+        simLabel: "Tekis o‘zgaruvcha...",
+        noteHtml: `<p><b>Mexanik harakat</b> — jismning fazodagi vaziyati boshqa jismlarga nisbatan vaqt o‘tishi bilan o‘zgarishi.</p>
+          <p><b>Yo‘l (s)</b> — trayektoriya uzunligi (skalyar), <b>ko‘chish (s⃗)</b> — boshlang‘ich va oxirgi nuqtani tutashtiruvchi vektor.</p>
+          <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
+            <span>s ≥ |s⃗|</span><span>[l]=m, [m]=kg, [t]=s</span>
+          </div>`,
+        extraHtml: `<p>Sanoq sistemasi sanoq jismi, koordinatalar sistemasi va vaqt o‘lchagichdan iborat. Aylana bo‘ylab to‘liq aylanishda ko‘chish 0, yo‘l esa <b class="text-cyan-300">2πR</b>.</p>`,
+        formulas: [
+          { desc: "Ko‘chish moduli", expr: "s = √(Δx² + Δy²)", unit: "Δx, Δy — koordinatalar o‘zgarishi [m]" },
+          { desc: "Yarim aylana bo‘ylab", expr: "s = πR ,  |s⃗| = 2R", unit: "R — radius [m]" },
+          { desc: "SI asosiy birliklari", expr: "[l] = m,  [m] = kg,  [t] = s", unit: "metr · kilogramm · sekund" }
+        ],
+        questions: [
+          { q: "Jismning boshqa jismlarga nisbatan vaziyatining vaqt o‘tishi bilan o‘zgarishi nima?", opts: ["Mexanik harakat", "Diffuziya", "Erish", "Bug‘lanish"], ans: 0 },
+          { q: "Trayektoriya uzunligi qanday kattalik?", opts: ["Yo‘l (skalyar)", "Ko‘chish (vektor)", "Tezlanish", "Kuch"], ans: 0 },
+          { q: "Radiusi R aylana bo‘ylab yarim aylanishda ko‘chish moduli nechaga teng?", opts: ["2R", "πR", "2πR", "0"], ans: 0 },
+          { q: "Mexanikada SI asosiy birliklari qaysilar?", opts: ["m, kg, s", "km, g, soat", "N, J, Vt", "m/s, kg, Pa"], ans: 0 }
+        ]
+      },
+      18: {
+        simType: "gravity",
+        simLabel: "Tortishish kuchi",
+        noteHtml: `<p><b>Butun olam tortishish qonuni:</b> Ikki moddiy nuqta orasidagi tortishish kuchi ular massalari ko‘paytmasiga to‘g‘ri, orasidagi masofa kvadratiga teskari proporsional.</p>
+          <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
+            <span>F = G·m₁·m₂ / r²</span><span>G ≈ 6.67·10⁻¹¹ N·m²/kg²</span>
+          </div>`,
+        extraHtml: `<p>Masofa <b class="text-cyan-300">2 marta</b> ortsa, tortishish kuchi <b class="text-cyan-300">4 marta</b> kamayadi.</p>`,
+        formulas: [
+          { desc: "Nyuton tortishish qonuni", expr: "F = G · (m₁ · m₂) / r²", unit: "G = 6.67·10⁻¹¹ N·m²/kg²" },
+          { desc: "Sayyora sirtidagi erkin tushish", expr: "g = G · M / R²", unit: "M — sayyora massasi, R — radiusi" }
+        ],
+        questions: [
+          { q: "Jismlar orasidagi masofa 2 marta ortsa, tortishish kuchi qanday o‘zgaradi?", opts: ["4 marta kamayadi", "2 marta kamayadi", "4 marta ortadi", "O‘zgarmaydi"], ans: 0 },
+          { q: "Gravitatsion doimiy G ning qiymati taxminan qancha?", opts: ["6.67·10⁻¹¹ N·m²/kg²", "9.8 m/s²", "3·10⁸ m/s", "10 N/kg"], ans: 0 },
+          { q: "Tortishish kuchi qanday kuch?", opts: ["Faqat tortishish kuchidir", "Faqat itarish kuchidir", "Ham tortish, ham itarish", "Elektr kuchidir"], ans: 0 },
+          { q: "Har bir massaning ko‘paytmasi 2 martadan ortsa (r o‘zgarmasa), kuch necha marta ortadi?", opts: ["4 marta", "2 marta", "8 marta", "16 marta"], ans: 0 }
+        ]
+      },
+      24: {
+        simType: "projectile",
+        simLabel: "Gorizontal otilish",
+        noteHtml: `<p><b>Gorizontal otilgan jism:</b> Gorizontal yo‘nalishda <b class="text-amber-900">vₓ = v₀</b> (tekis harakat), vertikal yo‘nalishda esa <b class="text-amber-900">y = gt²/2</b> (erkin tushish) sodir bo‘ladi.</p>
+          <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
+            <span>t = √(2h/g)</span><span>L = v₀ · t</span>
+          </div>`,
+        extraHtml: `<p>Uchish davomiyligi faqat <b class="text-cyan-300">balandlik h</b> va <b class="text-cyan-300">g</b> ga bog‘liq, boshlang‘ich tezlik v₀ esa uchish uzoqligini belgilaydi.</p>`,
+        formulas: [
+          { desc: "Tushish vaqti", expr: "t = √(2h / g)", unit: "[t] = s, [h] = m" },
+          { desc: "Gorizontal uchish uzoqligi", expr: "L = v₀ · √(2h / g)", unit: "[L] = m, [v₀] = m/s" }
+        ],
+        questions: [
+          { q: "Gorizontal otilgan jismning tushish vaqti nimaga bog‘liq?", opts: ["Balandlik h va g ga", "Faqat v₀ ga", "Faqat massaga", "Havo haroratiga"], ans: 0 },
+          { q: "Gorizontal yo‘nalishdagi tezlik (havo qarshiligisiz) qanday o‘zgaradi?", opts: ["O‘zgarmaydi (v₀)", "Doim ortadi", "Nolga teng", "g·t ga teng"], ans: 0 },
+          { q: "v₀ = 10 m/s, t = 3 s bo‘lsa, gorizontal masofa L qancha?", opts: ["30 m", "15 m", "45 m", "13 m"], ans: 0 },
+          { q: "Vertikal yo‘nalishda jism qanday harakat qiladi?", opts: ["Erkin tushadi (a = g)", "Tekis harakatlanadi", "Tinch turadi", "Aylana chizadi"], ans: 0 }
+        ]
+      },
+      47: {
+        simType: "buoyancy",
+        simLabel: "Arximed kuchi",
+        noteHtml: `<p><b>Arximed kuchi:</b> Suyuqlik yoki gazga botirilgan jismga siqib chiqarilgan suyuqlik (yoki gaz) og‘irligiga teng bo‘lgan <b>itaruvchi kuch</b> ta’sir etadi.</p>
+          <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
+            <span>Fₐ = ρ_suy · g · V_bot</span><span>[Fₐ] = N</span>
+          </div>`,
+        extraHtml: `<p>Agar <b class="text-cyan-300">ρ_jism &lt; ρ_suyuqlik</b> bo‘lsa jism suzadi, <b class="text-cyan-300">ρ_jism &gt; ρ_suyuqlik</b> bo‘lsa cho‘kadi.</p>`,
+        formulas: [
+          { desc: "Arximed kuchi", expr: "Fₐ = ρ_suy · g · V_bot", unit: "[Fₐ] = N, [V_bot] = m³" },
+          { desc: "Suzish sharti", expr: "Fₐ = m · g  ⇒  ρ_jism = ρ_suy", unit: "Zichliklar tengligida muallaq turadi" }
+        ],
+        questions: [
+          { q: "Arximed kuchi qaysi formulaga teng?", opts: ["Fₐ = ρ_suy · g · V", "Fₐ = m · g / V", "Fₐ = p / S", "Fₐ = k · x"], ans: 0 },
+          { q: "Qachon jism suyuqlik yuzasiga qalqib chiqadi?", opts: ["ρ_jism < ρ_suyuqlik", "ρ_jism > ρ_suyuqlik", "g = 0 bo‘lganda", "V = 0 bo‘lganda"], ans: 0 },
+          { q: "Arximed kuchi qayerga yo‘nalgan?", opts: ["Vertikal yuqoriga", "Vertikal pastga", "Gorizontal o‘ngga", "Markazga"], ans: 0 },
+          { q: "Suv zichligi 1000 kg/m³, g = 10 N/kg, botgan hajm 0.002 m³ bo‘lsa, Fₐ qancha?", opts: ["20 N", "200 N", "2 N", "500 N"], ans: 0 }
+        ]
+      }
+    };
+
+    function getCategoryPack(num, title) {
+      if (SPECIFIC_LESSONS[num]) return SPECIFIC_LESSONS[num];
+
+      if (num <= 13) {
+        return {
+          simType: num >= 10 ? "rotation" : "car",
+          simLabel: num >= 10 ? "Aylanma harakat" : "Kinematika grafigi",
+          noteHtml: `<p><b>${title}</b> — harakat trayektoriyasi, tezlik, tezlanish va grafiklar orasidagi bog‘lanishlarni o‘rganadi.</p>
+            <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
+              <span>x = x₀ + v₀t + at²/2</span><span>v = ω·R</span>
+            </div>`,
+          extraHtml: `<p>Harakat tenglamalari va grafiklar yordamida jismning istalgan vaqtdagi vaziyati va tezligini topish mumkin.</p>`,
+          formulas: [
+            { desc: "Koordinata va tezlik", expr: "x = x₀ + v₀t + a·t²/2 ,  v = v₀ + a·t", unit: "[x] = m, [v] = m/s, [a] = m/s²" },
+            { desc: "Aylanma harakat", expr: "v = ω·R ,  aₙ = v²/R", unit: "[ω] = rad/s, [R] = m" }
+          ],
+          questions: [
+            { q: `${num}-mavzu (${title}) bo‘yicha tezlikning SI birligi nima?`, opts: ["m/s", "m/s²", "km/soat²", "m·s"], ans: 0 },
+            { q: "v₀ = 2 m/s, a = 3 m/s² bo‘lsa, 2 s dagi tezlik qancha?", opts: ["8 m/s", "6 m/s", "5 m/s", "12 m/s"], ans: 0 },
+            { q: "Aylanish davri T = 0.5 s bo‘lsa, chastota ν nechaga teng?", opts: ["2 Hz", "0.5 Hz", "5 Hz", "1 Hz"], ans: 0 },
+            { q: "Tezlanishning SI birligi qaysi?", opts: ["m/s²", "m/s", "N", "J"], ans: 0 }
+          ]
+        };
+      }
+      if (num <= 31) {
+        return {
+          simType: num === 24 || num === 25 ? "projectile" : (num === 18 ? "gravity" : "newton"),
+          simLabel: "Dinamika & Kuchlar",
+          noteHtml: `<p><b>${title}</b> — kuchlar ta’sirida jismlarning harakati, vazn, tortishish va muvozanat qonunlarini o‘rganadi.</p>
+            <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
+              <span>F = m·a</span><span>Fₑ = k·x</span>
+            </div>`,
+          extraHtml: `<p>Nyuton qonunlari, og‘irlik, elastiklik, ishqalanish va muvozanat shartlari dinamikaning asosidir.</p>`,
+          formulas: [
+            { desc: "Nyutonning 2-qonuni", expr: "F = m · a", unit: "[F] = N, [m] = kg, [a] = m/s²" },
+            { desc: "Guk va ishqalanish", expr: "Fₑ = k·x ,  Fᵢₛₕ = μ·N", unit: "[k] = N/m, [μ] — o‘lchovsiz" }
+          ],
+          questions: [
+            { q: `${title}: kuchning SI birligi nima?`, opts: ["Nyuton (N)", "Joul (J)", "Vatt (Vt)", "Kilogramm (kg)"], ans: 0 },
+            { q: "m = 2 kg jismga F = 10 N kuch ta’sir etsa, tezlanish qancha?", opts: ["5 m/s²", "20 m/s²", "8 m/s²", "0.2 m/s²"], ans: 0 },
+            { q: "Guk qonuni formulasi qaysi?", opts: ["F = k·x", "F = m·g", "F = p·S", "F = G·m₁m₂/r²"], ans: 0 },
+            { q: "Jism tinch yoki tekis harakatda bo‘lsa, natijaviy kuch qanday?", opts: ["Muvozanatlashgan (0)", "Cheksiz katta", "Faqat pastga", "Doim o‘zgaruvchan"], ans: 0 }
+          ]
+        };
+      }
+      if (num <= 41) {
+        return {
+          simType: num <= 33 ? "momentum" : "energy",
+          simLabel: num <= 33 ? "Impuls" : "Ish & Energiya",
+          noteHtml: `<p><b>${title}</b> — impuls, mexanik ish, quvvat, energiya turlari, FIK va saqlanish qonunlarini qamrab oladi.</p>
+            <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
+              <span>p = m·v</span><span>Eₖ = mv²/2 , Eₚ = mgh</span>
+            </div>`,
+          extraHtml: `<p>Yopiq sistemada impuls va energiyaning saqlanish qonunlari murakkab masalalarni tez yechishga yordam beradi.</p>`,
+          formulas: [
+            { desc: "Impuls va ish", expr: "p = m·v ,  A = F·s·cosα", unit: "[p] = kg·m/s, [A] = J" },
+            { desc: "Energiya va quvvat", expr: "Eₖ = mv²/2 ,  N = A / t", unit: "[E] = J, [N] = Vt" }
+          ],
+          questions: [
+            { q: `${title}: energiyaning SI birligi qaysi?`, opts: ["Joul (J)", "Nyuton (N)", "Vatt (Vt)", "Paskal (Pa)"], ans: 0 },
+            { q: "m = 2 kg, v = 3 m/s bo‘lsa, kinetik energiya qancha?", opts: ["9 J", "6 J", "18 J", "3 J"], ans: 0 },
+            { q: "Quvvat birligi nima?", opts: ["Vatt (Vt)", "Joul (J)", "Nyuton (N)", "Om (Ω)"], ans: 0 },
+            { q: "Impulsning SI birligi qaysi?", opts: ["kg·m/s", "J/s", "N/m", "kg/m²"], ans: 0 }
+          ]
+        };
+      }
+      if (num <= 48) {
+        return {
+          simType: "buoyancy",
+          simLabel: "Bosim & Arximed",
+          noteHtml: `<p><b>${title}</b> — suyuqlik va gazlarda bosim, Paskal qonuni, gidrostatik bosim, Arximed kuchi va Bernulli qonunini o‘rganadi.</p>
+            <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
+              <span>p = ρ·g·h</span><span>Fₐ = ρ·g·V</span>
+            </div>`,
+          extraHtml: `<p>Suyuqlik ichidagi bosim chuqurlik oshgan sari ortadi: <b class="text-cyan-300">p = ρgh</b>.</p>`,
+          formulas: [
+            { desc: "Bosim va gidrostatik bosim", expr: "p = F / S ,  p = ρ·g·h", unit: "[p] = Pa (Paskal)" },
+            { desc: "Arximed kuchi", expr: "Fₐ = ρ · g · V", unit: "[Fₐ] = N" }
+          ],
+          questions: [
+            { q: `${title}: bosimning SI birligi nima?`, opts: ["Paskal (Pa)", "Nyuton (N)", "Joul (J)", "Gers (Hz)"], ans: 0 },
+            { q: "Gidrostatik bosim formulasi qaysi?", opts: ["p = ρgh", "p = mgh", "p = mv²/2", "p = F·s"], ans: 0 },
+            { q: "Suyuqlik ichiga botirilgan jismga itaruvchi kuch nima?", opts: ["Arximed kuchi", "Elastiklik kuchi", "Tortishish kuchi", "Magnit kuchi"], ans: 0 },
+            { q: "Paskal qonuni nimaga taalluqli?", opts: ["Suyuqlik va gazlarda bosimning uzatilishi", "Erkin tushish", "Mayatnik", "Tovush tezligi"], ans: 0 }
+          ]
+        };
+      }
+
+      return {
+        simType: "wave",
+        simLabel: "Tebranish & To‘lqin",
+        noteHtml: `<p><b>${title}</b> — davriy tebranma harakat, mayatniklar, rezonans hamda mexanik va tovush to‘lqinlarini o‘rganadi.</p>
+          <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
+            <span>T = 2π√(l/g)</span><span>λ = v · T = v / ν</span>
+          </div>`,
+        extraHtml: `<p>To‘lqin tezligi <b class="text-cyan-300">v = λ · ν</b> ga teng. Havoda tovush tezligi taxminan <b class="text-cyan-300">340 m/s</b>.</p>`,
+        formulas: [
+          { desc: "Matematik va prujinali mayatnik", expr: "T = 2π√(l/g) ,  T = 2π√(m/k)", unit: "[T] = s" },
+          { desc: "To‘lqin uzunligi va tezligi", expr: "λ = v / ν = v · T", unit: "[λ] = m, [v] = m/s" }
+        ],
+        questions: [
+          { q: `${title}: to‘lqin uzunligi λ, tezlik v va chastota ν orasidagi bog‘lanish qaysi?`, opts: ["λ = v / ν", "λ = v · ν", "λ = ν / v", "λ = v + ν"], ans: 0 },
+          { q: "Matematik mayatnikning tebranish davri nimaga bog‘liq?", opts: ["Uzunlik l va g ga", "Massaga", "Amplitudaga", "Zichlikka"], ans: 0 },
+          { q: "Tashqi majburlovchi kuch chastotasi xususiy chastotaga tenglashganda nima ro‘y beradi?", opts: ["Rezonans", "Diffuziya", "Sindirish", "Qotish"], ans: 0 },
+          { q: "Tovush to‘lqinlari qanday to‘lqinlar sirasiga kiradi?", opts: ["Bo‘ylama mexanik to‘lqin", "Ko‘ndalang elektromagnit", "Faqat vakuumda tarqaladi", "Yorug‘lik to‘lqini"], ans: 0 }
+        ]
+      };
+    }
+
+    function getLesson(num) {
+      const meta = TOPICS.find(t => t.num === num) || TOPICS[0];
+      const pack = getCategoryPack(meta.num, meta.title);
+      const catMeta = getCategoryMeta(meta.num);
+      return {
+        num: meta.num,
+        title: meta.title,
+        inf: meta.inf,
+        catName: catMeta.name,
+        hook: catMeta.hook,
+        simType: pack.simType,
+        simLabel: pack.simLabel,
+        noteTitle: `${meta.num}-mavzu. ${meta.title}`,
+        noteHtml: pack.noteHtml,
+        extraHtml: pack.extraHtml,
+        formulas: pack.formulas,
+        slides: [
+          { title: `${meta.num}-mavzu: ${meta.title}`, body: pack.noteHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), note: "Asosiy formulalar va SI birliklarini yodda tuting." },
+          { title: "Formulalar va hisoblash", body: pack.formulas.map(f => `${f.desc}: ${f.expr} (${f.unit})`).join(" · "), note: "Masalani yechishdan avval barcha qiymatlarni SI tizimiga o‘tkazing." },
+          { title: "Amaliy xulosa va mashq", body: pack.extraHtml.replace(/<[^>]+>/g, " ").trim(), note: "Laboratoriya va Quiz bo‘limlarida bilimingizni tekshiring." }
+        ],
+        questions: pack.questions
+      };
+    }
+
+    let activeTopicNum = 1;
+    let currentSlideIdx = 0;
 
     const STARS_STORAGE = "fizika_pro_mech_stars_v1";
     function getStarsMap() {
@@ -334,42 +619,96 @@
         m[num] = stars;
         localStorage.setItem(STARS_STORAGE, JSON.stringify(m));
       }
+      updateOverallStars();
+    }
+    function updateOverallStars() {
+      const m = getStarsMap();
+      const total = Object.values(m).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const el = document.getElementById("overall-progress-badge");
+      if (el) el.textContent = `⭐ ${total} / ${TOPICS.length * 3} yulduz`;
     }
 
     function renderTopics() {
       const q = (document.getElementById("mech-search").value || "").trim().toLowerCase();
       const starsMap = getStarsMap();
+      const catObj = CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
       const box = document.getElementById("topics-container");
-      box.innerHTML = TOPICS
-        .filter(t => !q || (t.num + "-mavzu").includes(q) || String(t.num) === q || t.title.toLowerCase().includes(q))
-        .map(t => {
-          const s = starsMap[t.num] || 0;
-          const starsHtml = [1, 2, 3].map(i => '<span class="' + (i <= s ? "text-amber-400" : "text-slate-500") + '">★</span>').join("");
-          return '<button type="button" onclick="openTopicDetail(' + t.num + ')" class="w-full text-left rounded-3xl p-4 card-dark hover:border-cyan-400/60 transition">' +
-            '<div class="flex items-center justify-between text-xs">' +
-            '<span class="font-bold text-cyan-300">' + t.num + '-mavzu' + (t.inf ? " · ∞" : "") + '</span>' +
-            '<span class="text-sm tracking-wider">' + starsHtml + '</span>' +
-            '</div>' +
-            '<p class="text-sm font-extrabold text-white mt-1.5">' + t.title + '</p>' +
-            '</button>';
-        }).join("");
+
+      const list = TOPICS.filter(t => {
+        const inRange = t.num >= catObj.range[0] && t.num <= catObj.range[1];
+        const matchesQuery = !q || (t.num + "-mavzu").includes(q) || String(t.num) === q || t.title.toLowerCase().includes(q);
+        return inRange && matchesQuery;
+      });
+
+      box.innerHTML = list.map(t => {
+        const s = starsMap[t.num] || 0;
+        const catName = getCategoryMeta(t.num).name;
+        const starsHtml = [1, 2, 3].map(i => '<span class="' + (i <= s ? "text-amber-400" : "text-slate-500") + '">★</span>').join("");
+        return '<button type="button" onclick="openTopicDetail(' + t.num + ')" class="w-full text-left rounded-3xl p-4 card-dark hover:border-cyan-400/60 transition active:scale-[0.99]">' +
+          '<div class="flex items-center justify-between text-xs gap-2">' +
+          '<div class="flex items-center gap-2"><span class="font-bold text-cyan-300">' + t.num + '-mavzu' + (t.inf ? " · ∞" : "") + '</span>' +
+          '<span class="px-2 py-0.5 rounded-lg bg-white/5 text-[10px] text-slate-300">' + catName + '</span></div>' +
+          '<span class="text-sm tracking-wider">' + starsHtml + '</span>' +
+          '</div>' +
+          '<p class="text-sm font-extrabold text-white mt-1.5">' + t.title + '</p>' +
+          '</button>';
+      }).join("");
+      updateOverallStars();
     }
 
     function openTopicDetail(num) {
-      if (num !== 1) {
-        openTopicTest(num, false);
-        return;
-      }
+      activeTopicNum = num;
+      const lesson = getLesson(num);
+
       document.getElementById("mech-list-view").classList.add("hidden");
       document.getElementById("topic-detail-view").classList.remove("hidden");
-      const s = getStarsMap()[1] || 0;
+
+      document.getElementById("detail-topic-badge").textContent = num + "-MAVZU";
+      document.getElementById("detail-cat-badge").textContent = lesson.catName;
+      document.getElementById("detail-topic-title").textContent = lesson.title;
+      document.getElementById("detail-hook").textContent = lesson.hook;
+
+      const s = getStarsMap()[num] || 0;
       document.getElementById("detail-stars").innerHTML =
         [1, 2, 3].map(i => '<span class="' + (i <= s ? "text-amber-400" : "text-slate-500") + '">★</span>').join("");
-      updateSimValues();
+
+      document.getElementById("card-sec-num").textContent = "§" + num;
+      document.getElementById("card-sim-name").textContent = lesson.simLabel;
+      document.getElementById("sheet-sub").textContent = num + "-mavzu bo‘yicha qisqa konspekt-varaq";
+
+      document.getElementById("formula-sheet-body").innerHTML =
+        '<h3 class="text-sm font-black text-amber-900">' + lesson.noteTitle + '</h3>' + lesson.noteHtml;
+      document.getElementById("lesson-extra-text").innerHTML = lesson.extraHtml;
+
+      document.getElementById("formulas-list").innerHTML = lesson.formulas.map(f =>
+        '<div class="card-dark rounded-2xl p-3.5 space-y-1">' +
+        '<p class="text-[11px] text-slate-400">' + f.desc + '</p>' +
+        '<p class="text-lg font-mono font-extrabold text-white">' + f.expr + '</p>' +
+        '<p class="text-[11px] text-slate-300">' + f.unit + '</p>' +
+        '</div>'
+      ).join("");
+
+      const nextTopic = TOPICS.find(t => t.num === num + 1);
+      const nextBtn = document.getElementById("next-topic-btn");
+      if (nextTopic) {
+        nextBtn.textContent = "§" + nextTopic.num + " " + nextTopic.title + " →";
+      } else {
+        nextBtn.textContent = "← Mavzular ro‘yxatiga qaytish";
+      }
+
+      renderTopicSimulation(lesson.simType);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function goNextTopic() {
+      const next = TOPICS.find(t => t.num === activeTopicNum + 1);
+      if (next) openTopicDetail(next.num);
+      else showTopicsList();
+    }
+
     function showTopicsList() {
+      if (carTimer) clearInterval(carTimer);
+      if (customSimAnim) cancelAnimationFrame(customSimAnim);
       document.getElementById("topic-detail-view").classList.add("hidden");
       document.getElementById("mech-list-view").classList.remove("hidden");
       renderTopics();
@@ -386,8 +725,161 @@
       lbl.textContent = hidden ? "▼ ochish" : "▲ yopish";
     }
 
+    // ==================== SIMULYATSIYALAR ====================
     let targetDist = 50;
     let carTimer = null;
+    let customSimAnim = null;
+
+    function renderTopicSimulation(type) {
+      if (carTimer) clearInterval(carTimer);
+      if (customSimAnim) cancelAnimationFrame(customSimAnim);
+      const box = document.getElementById("sim-container");
+
+      if (type === "car") {
+        box.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-extrabold text-white">🚗 Harakat va Grafik laboratoriyasi</p>
+              <p class="text-[10px] text-slate-400">x-t va v-t grafiklari jonli chiziladi</p>
+            </div>
+            <button type="button" onclick="newSimMission()" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-[11px] font-bold text-cyan-300">🔄 Yangisi</button>
+          </div>
+          <div class="rounded-2xl bg-indigo-950/90 border border-indigo-400/30 p-3 text-xs">
+            <p id="sim-mission-text" class="font-bold text-white">🎯 Mashina 10 s da aniq ${targetDist} m yo‘l bossin (±1 m). v₀ va a ni tanlang.</p>
+            <p id="sim-mission-status" class="text-[11px] text-amber-300 mt-1"></p>
+          </div>
+          <div onclick="runCarSimulation()" class="cursor-pointer rounded-2xl bg-[#070B1E] border border-cyan-400/25 p-3 space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-bold">👆 Ekranni bosing — mashina yo‘lga chiqadi</span>
+            <div class="relative h-14 border-b-2 border-dashed border-slate-600 flex items-end">
+              <div id="sim-flag" style="left: ${(targetDist / 250) * 100}%;" class="absolute bottom-0 -translate-x-1/2 text-lg">🏁</div>
+              <div id="sim-car" style="left: 0%;" class="absolute bottom-0 text-2xl transition-all duration-75">🚗</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <canvas id="xt-canvas" width="180" height="105" class="w-full rounded-xl bg-slate-950/90 border border-white/10"></canvas>
+              <canvas id="vt-canvas" width="180" height="105" class="w-full rounded-xl bg-slate-950/90 border border-white/10"></canvas>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Boshlang‘ich tezlik v₀</span><span id="sim-v0-label" class="font-bold text-cyan-300">4 m/s</span></div>
+            <input id="sim-v0" type="range" min="0" max="15" step="1" value="4" oninput="updateSimValues()" class="w-full accent-cyan-400" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Tezlanish a</span><span id="sim-a-label" class="font-bold text-cyan-300">1.0 m/s²</span></div>
+            <input id="sim-a" type="range" min="0" max="4" step="0.2" value="1.0" oninput="updateSimValues()" class="w-full accent-purple-400" />
+          </div>
+          <button type="button" onclick="runCarSimulation()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 text-white font-extrabold text-xs">▶ Harakatni boshlash</button>
+          <div class="rounded-2xl bg-[#0D1330] border border-amber-400/35 p-3.5 space-y-2 text-xs">
+            <p id="sim-x-formula" class="font-mono text-cyan-300 font-bold"></p>
+            <p id="sim-v-formula" class="font-mono text-cyan-300 font-bold"></p>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="card-dark rounded-xl p-2"><p class="text-[10px] text-slate-400">x(10 s)</p><p id="sim-x-box" class="text-sm font-extrabold text-cyan-300"></p></div>
+              <div class="card-dark rounded-xl p-2"><p class="text-[10px] text-slate-400">v(10 s)</p><p id="sim-v-box" class="text-sm font-extrabold text-cyan-300"></p></div>
+              <div class="card-dark rounded-xl p-2"><p class="text-[10px] text-slate-400">Turi</p><p id="sim-type-box" class="text-[11px] font-extrabold text-emerald-300"></p></div>
+            </div>
+          </div>`;
+        updateSimValues();
+        return;
+      }
+
+      const configs = {
+        rotation: { title: "🎡 Aylanma harakat stendi", p1: "Burchak tezlik ω (rad/s)", min1: 1, max1: 6, val1: 3, p2: "Radius R (m)", min2: 1, max2: 5, val2: 2 },
+        newton: { title: "⚖️ Kuch va Harakat stendi", p1: "Kuch F (N)", min1: 5, max1: 50, val1: 20, p2: "Massa m (kg)", min2: 1, max2: 10, val2: 4 },
+        gravity: { title: "🌍 Tortishish kuchi stendi", p1: "Masofa r (shartli)", min1: 1, max1: 5, val1: 2, p2: "Massa m₂ (shartli)", min2: 1, max2: 6, val2: 3 },
+        projectile: { title: "🎯 Gorizontal otilish trayektoriyasi", p1: "Boshlang‘ich tezlik v₀ (m/s)", min1: 4, max1: 20, val1: 12, p2: "Balandlik h (m)", min2: 10, max2: 100, val2: 45 },
+        momentum: { title: "💥 Impuls to‘qnashuvi", p1: "Tezlik v₁ (m/s)", min1: 1, max1: 10, val1: 6, p2: "Massa m₂ (kg)", min2: 1, max2: 6, val2: 2 },
+        energy: { title: "⚡ Ish va Energiya stendi", p1: "Kuch F (N)", min1: 5, max1: 40, val1: 15, p2: "Ko‘chish s (m)", min2: 2, max2: 20, val2: 10 },
+        buoyancy: { title: "⚓ Arximed kuchi va Bosim", p1: "Suyuqlik zichligi (100×kg/m³)", min1: 6, max1: 16, val1: 10, p2: "Hajm V (litr)", min2: 1, max2: 10, val2: 4 },
+        wave: { title: "🌊 Tebranish va To‘lqin generatori", p1: "Chastota ν (Hz)", min1: 1, max1: 8, val1: 3, p2: "To‘lqin tezligi v (m/s)", min2: 6, max2: 30, val2: 15 }
+      };
+
+      const cfg = configs[type] || configs.newton;
+      box.innerHTML = `
+        <p class="text-xs font-extrabold text-white">${cfg.title}</p>
+        <canvas id="topic-sim-canvas" width="380" height="165" class="w-full rounded-2xl bg-[#070B1E] border border-cyan-400/25"></canvas>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">${cfg.p1}</span><span id="c-p1-lbl" class="font-bold text-cyan-300">${cfg.val1}</span></div>
+          <input id="c-p1" type="range" min="${cfg.min1}" max="${cfg.max1}" step="1" value="${cfg.val1}" oninput="document.getElementById('c-p1-lbl').textContent=this.value" class="w-full accent-cyan-400" />
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">${cfg.p2}</span><span id="c-p2-lbl" class="font-bold text-purple-300">${cfg.val2}</span></div>
+          <input id="c-p2" type="range" min="${cfg.min2}" max="${cfg.max2}" step="1" value="${cfg.val2}" oninput="document.getElementById('c-p2-lbl').textContent=this.value" class="w-full accent-purple-400" />
+        </div>
+        <div id="c-sim-readout" class="rounded-2xl bg-[#0D1330] border border-amber-400/35 p-3 font-mono text-xs text-cyan-300 font-bold"></div>`;
+
+      let tick = 0;
+      const canvas = document.getElementById("topic-sim-canvas");
+      const ctx = canvas.getContext("2d");
+
+      function renderFrame() {
+        tick += 0.035;
+        const p1 = Number(document.getElementById("c-p1").value);
+        const p2 = Number(document.getElementById("c-p2").value);
+        const readout = document.getElementById("c-sim-readout");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        if (type === "rotation") {
+          const cx = 120, cy = 84, rPx = 18 + p2 * 6;
+          ctx.strokeStyle = "rgba(56,189,248,0.45)"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(cx, cy, rPx, 0, Math.PI * 2); ctx.stroke();
+          const ang = tick * p1 * 0.45;
+          const bx = cx + Math.cos(ang) * rPx, by = cy + Math.sin(ang) * rPx;
+          ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(bx, by, 8, 0, Math.PI * 2); ctx.fill();
+          readout.textContent = `v = ω·R = ${(p1 * p2).toFixed(1)} m/s  |  aₙ = ${(p1 * p1 * p2).toFixed(1)} m/s²`;
+        } else if (type === "projectile") {
+          const tFlight = Math.sqrt((2 * p2) / 10);
+          const rangeM = p1 * tFlight;
+          ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.beginPath();
+          for (let i = 0; i <= 30; i++) {
+            const frac = i / 30;
+            const px = 30 + frac * 310;
+            const py = 24 + frac * frac * 118;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          const curFrac = (tick * 0.45) % 1;
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath(); ctx.arc(30 + curFrac * 310, 24 + curFrac * curFrac * 118, 7, 0, Math.PI * 2); ctx.fill();
+          readout.textContent = `t = ${tFlight.toFixed(2)} s  |  Uzoqlik L = ${rangeM.toFixed(1)} m`;
+        } else if (type === "wave") {
+          const lambda = p2 / p1;
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.beginPath();
+          for (let x = 20; x <= 360; x += 4) {
+            const y = 82 + Math.sin((x * 0.04 * p1) - tick * 3) * 32;
+            if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          readout.textContent = `λ = v / ν = ${lambda.toFixed(2)} m  |  T = ${(1 / p1).toFixed(2)} s`;
+        } else if (type === "buoyancy") {
+          const fa = (p1 * 100) * 10 * (p2 / 1000);
+          const yOff = Math.sin(tick * 2) * 4;
+          ctx.fillStyle = "rgba(56,189,248,0.25)"; ctx.fillRect(20, 82, 340, 65);
+          ctx.fillStyle = "#f59e0b"; ctx.fillRect(160, 68 + yOff, 54, 34);
+          readout.textContent = `Fₐ = ρ·g·V = ${fa.toFixed(2)} N  |  p(1m) = ${(p1 * 1000).toFixed(0)} Pa`;
+        } else if (type === "gravity") {
+          const relForce = p2 / (p1 * p1);
+          ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(85, 82, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(85 + p1 * 48, 82, 9 + p2, 0, Math.PI * 2); ctx.fill();
+          readout.textContent = `Nisbiy tortishish kuchi (m₂/r²) = ${relForce.toFixed(2)}`;
+        } else if (type === "momentum") {
+          const u = (2 * p1) / (2 + p2);
+          const x1 = 55 + ((tick * p1 * 14) % 120);
+          ctx.fillStyle = "#10b981"; ctx.beginPath(); ctx.arc(x1, 82, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ec4899"; ctx.beginPath(); ctx.arc(235, 82, 14, 0, Math.PI * 2); ctx.fill();
+          readout.textContent = `p₁ = ${2 * p1} kg·m/s  |  u = ${u.toFixed(2)} m/s`;
+        } else if (type === "energy") {
+          const x = 30 + ((tick * 40) % 280);
+          ctx.fillStyle = "#38bdf8"; ctx.fillRect(x, 72, 30, 30);
+          readout.textContent = `A = F·s = ${p1 * p2} J  |  Eₖ(m=2,v=4) = 16 J`;
+        } else {
+          const a = p1 / p2;
+          const x = 30 + ((tick * a * 18) % 280);
+          ctx.fillStyle = "#8b5cf6"; ctx.fillRect(x, 72, 34, 34);
+          readout.textContent = `a = F/m = ${a.toFixed(2)} m/s²  |  F = ${p1} N, m = ${p2} kg`;
+        }
+        customSimAnim = requestAnimationFrame(renderFrame);
+      }
+      renderFrame();
+    }
 
     function newSimMission() {
       const options = [40, 50, 60, 80, 90, 100, 120];
@@ -402,44 +894,34 @@
     function updateSimValues() {
       const v0 = Number(document.getElementById("sim-v0").value);
       const a = Number(document.getElementById("sim-a").value);
-      const t = 10;
-      const x = v0 * t + 0.5 * a * t * t;
-      const v = v0 + a * t;
-
+      const x = v0 * 10 + 0.5 * a * 100;
+      const v = v0 + a * 10;
       document.getElementById("sim-v0-label").textContent = v0 + " m/s";
       document.getElementById("sim-a-label").textContent = a.toFixed(1) + " m/s²";
       document.getElementById("sim-x-formula").textContent = "x = " + v0 + "·10 + " + a + "·10²/2 = " + x.toFixed(0) + " m";
       document.getElementById("sim-v-formula").textContent = "v = " + v0 + " + " + a + "·10 = " + v.toFixed(0) + " m/s";
       document.getElementById("sim-x-box").textContent = x.toFixed(0) + " m";
       document.getElementById("sim-v-box").textContent = v.toFixed(0) + " m/s";
-      document.getElementById("sim-type-box").textContent = a > 0 ? "tekis tezlanuvchan" : "tekis harakat";
-
+      document.getElementById("sim-type-box").textContent = a > 0 ? "tezlanuvchan" : "tekis";
       drawGraphs(v0, a);
     }
 
     function drawGraphs(v0, a) {
       const xt = document.getElementById("xt-canvas").getContext("2d");
       const vt = document.getElementById("vt-canvas").getContext("2d");
-      xt.clearRect(0, 0, 180, 110);
-      vt.clearRect(0, 0, 180, 110);
-
-      xt.fillStyle = "#94a3b8"; xt.font = "10px monospace"; xt.fillText("x(t), m", 8, 14);
-      vt.fillStyle = "#94a3b8"; vt.font = "10px monospace"; vt.fillText("v(t), m/s", 8, 14);
-
+      xt.clearRect(0, 0, 180, 105); vt.clearRect(0, 0, 180, 105);
+      xt.fillStyle = "#94a3b8"; xt.font = "10px monospace"; xt.fillText("x(t)", 8, 14);
+      vt.fillStyle = "#94a3b8"; vt.font = "10px monospace"; vt.fillText("v(t)", 8, 14);
       xt.strokeStyle = "#38bdf8"; xt.lineWidth = 2; xt.beginPath();
-      vt.strokeStyle = "#c084fc"; vt.lineWidth = 2; vt.beginPath();
-
+      vt.strokeStyle = "#c084fc"; xt.lineWidth = 2; vt.beginPath();
       for (let t = 0; t <= 10; t += 0.5) {
         const px = 12 + (t / 10) * 155;
-        const xVal = v0 * t + 0.5 * a * t * t;
-        const vVal = v0 + a * t;
-        const pyX = 98 - Math.min(80, (xVal / 250) * 80);
-        const pyV = 98 - Math.min(80, (vVal / 55) * 80);
+        const pyX = 94 - Math.min(76, ((v0 * t + 0.5 * a * t * t) / 250) * 76);
+        const pyV = 94 - Math.min(76, ((v0 + a * t) / 55) * 76);
         if (t === 0) { xt.moveTo(px, pyX); vt.moveTo(px, pyV); }
         else { xt.lineTo(px, pyX); vt.lineTo(px, pyV); }
       }
-      xt.stroke();
-      vt.stroke();
+      xt.stroke(); vt.stroke();
     }
 
     function runCarSimulation() {
@@ -448,12 +930,10 @@
       const a = Number(document.getElementById("sim-a").value);
       const car = document.getElementById("sim-car");
       let elapsed = 0;
-
       carTimer = setInterval(() => {
         elapsed += 0.2;
         const x = v0 * elapsed + 0.5 * a * elapsed * elapsed;
         car.style.left = Math.min(92, (x / 250) * 100) + "%";
-
         if (elapsed >= 10) {
           clearInterval(carTimer);
           const finalX = v0 * 10 + 0.5 * a * 100;
@@ -462,23 +942,99 @@
             status.textContent = "✅ Barakalla! Mashina aniq " + finalX.toFixed(0) + " m ga yetdi!";
             status.className = "text-[11px] text-emerald-300 font-bold mt-1";
           } else {
-            status.textContent = "⚠️ Mashina " + finalX.toFixed(0) + " m bosdi (maqsad: " + targetDist + " m). Qayta sozlang.";
+            status.textContent = "⚠️ Mashina " + finalX.toFixed(0) + " m bosdi (maqsad: " + targetDist + " m).";
             status.className = "text-[11px] text-amber-300 mt-1";
           }
         }
       }, 40);
     }
 
-    let qList = [], qIdx = 0, qScore = 0, qLock = false;
-    function openTopicTest(num, isMixed) {
-      qList = TOPIC1_QUESTIONS.slice().sort(() => Math.random() - 0.5);
+    // ==================== TAQDIMOT & JANG & TEST ====================
+    function openPresentationModal() {
+      currentSlideIdx = 0;
+      document.getElementById("pres-title").textContent = "📊 " + activeTopicNum + "-mavzu taqdimoti";
+      document.getElementById("presentation-modal").classList.remove("hidden");
+      renderPresentationSlide();
+    }
+    function closePresentationModal() { document.getElementById("presentation-modal").classList.add("hidden"); }
+    function changeSlide(dir) {
+      const slides = getLesson(activeTopicNum).slides;
+      currentSlideIdx = (currentSlideIdx + dir + slides.length) % slides.length;
+      renderPresentationSlide();
+    }
+    function renderPresentationSlide() {
+      const slides = getLesson(activeTopicNum).slides;
+      const s = slides[currentSlideIdx];
+      document.getElementById("pres-step").textContent = "Slayd " + (currentSlideIdx + 1) + " / " + slides.length;
+      document.getElementById("pres-slide-title").textContent = s.title;
+      document.getElementById("pres-slide-body").textContent = s.body;
+      document.getElementById("pres-slide-note").textContent = "💡 " + s.note;
+    }
+
+    let battleList = [], battleIdx = 0, t1Score = 0, t2Score = 0, battleTeam = 1;
+    function openTeamBattle() {
+      battleList = getLesson(activeTopicNum).questions.slice().sort(() => Math.random() - 0.5);
+      battleIdx = 0; t1Score = 0; t2Score = 0; battleTeam = 1;
+      document.getElementById("battle-modal").classList.remove("hidden");
+      renderBattleQ();
+    }
+    function closeBattleModal() { document.getElementById("battle-modal").classList.add("hidden"); }
+    function renderBattleQ() {
+      document.getElementById("team1-score").textContent = t1Score;
+      document.getElementById("team2-score").textContent = t2Score;
+      document.getElementById("battle-turn").textContent = "Navbat: " + battleTeam + "-Jamoa";
+      document.getElementById("team1-box").className = battleTeam === 1 ? "p-2.5 rounded-2xl bg-cyan-500/20 border border-cyan-400" : "p-2.5 rounded-2xl bg-white/5 border border-white/10";
+      document.getElementById("team2-box").className = battleTeam === 2 ? "p-2.5 rounded-2xl bg-pink-500/20 border border-pink-400" : "p-2.5 rounded-2xl bg-white/5 border border-white/10";
+      const item = battleList[battleIdx % battleList.length];
+      document.getElementById("battle-q").textContent = item.q;
+      document.getElementById("battle-opts").innerHTML = item.opts.map((o, i) =>
+        '<button type="button" onclick="pickBattleOpt(' + i + ')" class="w-full text-left p-3 rounded-2xl bg-slate-900 hover:bg-indigo-900/50 border border-white/10 text-xs font-semibold">' +
+        ["A","B","C","D"][i] + ") " + o + "</button>"
+      ).join("");
+    }
+    function pickBattleOpt(i) {
+      const item = battleList[battleIdx % battleList.length];
+      if (i === item.ans) {
+        if (battleTeam === 1) t1Score += 10;
+        else t2Score += 10;
+      }
+      battleTeam = battleTeam === 1 ? 2 : 1;
+      battleIdx++;
+      renderBattleQ();
+    }
+
+    let qList = [], qIdx = 0, qScore = 0, qLock = false, blitzInterval = null, blitzSec = 60;
+    function openTopicTest(num, mode) {
+      clearInterval(blitzInterval);
+      const timerBadge = document.getElementById("blitz-timer");
+      timerBadge.classList.add("hidden");
+
+      if (mode === "mixed") {
+        qList = TOPICS.map(t => getLesson(t.num).questions[0]).sort(() => Math.random() - 0.5).slice(0, 6);
+        document.getElementById("modal-title").textContent = "🎲 Aralash test (1–56)";
+      } else if (mode === "blitz") {
+        qList = TOPICS.map(t => getLesson(t.num).questions[0]).sort(() => Math.random() - 0.5);
+        document.getElementById("modal-title").textContent = "⏱️ 60 soniyalik Blits";
+        blitzSec = 60;
+        timerBadge.textContent = "60s";
+        timerBadge.classList.remove("hidden");
+        blitzInterval = setInterval(() => {
+          blitzSec--;
+          timerBadge.textContent = blitzSec + "s";
+          if (blitzSec <= 0) finishModalTest();
+        }, 1000);
+      } else {
+        qList = getLesson(num).questions.slice().sort(() => Math.random() - 0.5);
+        document.getElementById("modal-title").textContent = num + "-mavzu testi";
+      }
+
       qIdx = 0; qScore = 0;
-      document.getElementById("modal-title").textContent = isMixed ? "🎲 Aralash test" : (num + "-mavzu testi");
       document.getElementById("modal-play").classList.remove("hidden");
       document.getElementById("modal-done").classList.add("hidden");
       document.getElementById("test-modal").classList.remove("hidden");
       renderModalQ();
     }
+
     function renderModalQ() {
       qLock = false;
       const item = qList[qIdx];
@@ -492,6 +1048,7 @@
         ["A","B","C","D"][i] + ") " + o + "</button>"
       ).join("");
     }
+
     function pickModalOpt(i) {
       if (qLock) return; qLock = true;
       const item = qList[qIdx];
@@ -509,22 +1066,29 @@
       fb.classList.remove("hidden");
       document.getElementById("modal-next").classList.remove("hidden");
     }
+
     function nextModalQ() {
       if (qIdx + 1 < qList.length) { qIdx++; renderModalQ(); }
-      else {
-        const stars = qScore >= 4 ? 3 : qScore >= 2 ? 2 : qScore >= 1 ? 1 : 0;
-        setTopicStars(1, stars);
-        document.getElementById("modal-play").classList.add("hidden");
-        document.getElementById("modal-done").classList.remove("hidden");
-        document.getElementById("modal-stars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
-        document.getElementById("modal-summary").textContent = qList.length + " ta savoldan " + qScore + " tasiga to‘g‘ri javob berdingiz.";
-      }
+      else finishModalTest();
     }
+
+    function finishModalTest() {
+      clearInterval(blitzInterval);
+      const stars = qScore >= 4 ? 3 : qScore >= 2 ? 2 : qScore >= 1 ? 1 : 0;
+      setTopicStars(activeTopicNum, stars);
+      document.getElementById("modal-play").classList.add("hidden");
+      document.getElementById("modal-done").classList.remove("hidden");
+      document.getElementById("modal-stars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+      document.getElementById("modal-summary").textContent = qList.length + " ta savoldan " + qScore + " tasiga to‘g‘ri javob berdingiz.";
+    }
+
     function closeTestModal() {
+      clearInterval(blitzInterval);
       document.getElementById("test-modal").classList.add("hidden");
       renderTopics();
     }
 
+    renderCategoryChips();
     renderTopics();
   </script>
 </body>
