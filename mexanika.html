@@ -70,10 +70,10 @@
       </div>
       <div class="min-w-0">
         <span class="inline-block px-2 py-0.5 rounded-full bg-cyan-400/15 border border-cyan-300/30 text-[10px] font-extrabold text-cyan-300 uppercase tracking-wider">
-          Interaktiv Fizika Laboratoriyasi
+          4K Interaktiv Fizika Laboratoriyasi
         </span>
         <h1 class="text-lg font-black tracking-wide text-white uppercase mt-1">MEXANIKA · 56 MAVZU</h1>
-        <p class="text-xs text-cyan-100/90 mt-0.5 truncate">Kinematika · Dinamika · Impuls · Energiya · Bosim · To‘lqin</p>
+        <p class="text-xs text-cyan-100/90 mt-0.5 truncate">1K Kuzatish · 2K Kashf · 3K Test · 4K Kafolat</p>
       </div>
     </div>
 
@@ -140,10 +140,10 @@
       </div>
 
       <div class="grid grid-cols-2 gap-2.5">
-        <button type="button" onclick="scrollToSection('sec-darslik')" class="card-dark rounded-2xl p-3.5 text-center hover:border-amber-400/50 transition active:scale-95">
+        <button type="button" onclick="scrollToSection('sec-4k-lesson')" class="card-dark rounded-2xl p-3.5 text-center border-amber-400/50 hover:border-amber-300 transition active:scale-95">
           <div class="text-2xl mb-1">🗂️</div>
-          <p class="text-xs font-extrabold text-amber-300">INTERAKTIV DARS</p>
-          <p class="text-[10px] text-slate-400 mt-0.5">Konspekt · Chizma · Qoidalar</p>
+          <p class="text-xs font-extrabold text-amber-300">4K INTERAKTIV DARS</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">Kuzat · Kashf · Test · Vazifa</p>
         </button>
         <button type="button" onclick="openPresentationModal()" class="card-dark rounded-2xl p-3.5 text-center hover:border-pink-400/50 transition active:scale-95">
           <div class="text-2xl mb-1">📊</div>
@@ -167,6 +167,132 @@
         <p class="text-xs font-extrabold text-amber-300">BLITS</p>
         <p class="text-[10px] text-slate-400">60 soniyada iloji boricha ko‘p to‘g‘ri javob</p>
       </button>
+    </div>
+
+    <!-- ==================== 4K INTERAKTIV DARS MODULI (TEST + UYGA VAZIFA BILAN) ==================== -->
+    <div id="sec-4k-lesson" class="rounded-3xl p-4 bg-gradient-to-b from-slate-900/95 to-indigo-950/90 border border-cyan-400/40 space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider">
+            O‘quvchi bilan jonli ishlash
+          </span>
+          <h3 class="text-sm font-black text-white mt-1">🎯 4K Interaktiv Dars Bosqichlari</h3>
+        </div>
+        <span id="fk-step-badge" class="px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold">
+          0/4 K
+        </span>
+      </div>
+
+      <!-- 4K Bosqich tugmalari -->
+      <div class="grid grid-cols-4 gap-1.5 bg-slate-950/90 p-1 rounded-2xl border border-white/10">
+        <button type="button" onclick="selectFourKStep(1)" id="fk-tab-1"
+          class="py-2 px-1 rounded-xl text-[11px] font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-500 text-white">
+          1K. Kuzatish
+        </button>
+        <button type="button" onclick="selectFourKStep(2)" id="fk-tab-2"
+          class="py-2 px-1 rounded-xl text-[11px] font-bold text-slate-300">
+          2K. Kashf
+        </button>
+        <button type="button" onclick="selectFourKStep(3)" id="fk-tab-3"
+          class="py-2 px-1 rounded-xl text-[11px] font-bold text-slate-300">
+          3K. Test
+        </button>
+        <button type="button" onclick="selectFourKStep(4)" id="fk-tab-4"
+          class="py-2 px-1 rounded-xl text-[11px] font-bold text-slate-300">
+          4K. Vazifa
+        </button>
+      </div>
+
+      <!-- 1K: KUZATISH -->
+      <div id="fk-panel-1" class="fk-panel space-y-3">
+        <div class="rounded-2xl bg-slate-950/80 border border-cyan-400/25 p-3.5 space-y-2">
+          <p class="text-xs font-extrabold text-cyan-300">👁️ 1K — KUZATISH (Muammoli vaziyat)</p>
+          <p id="fk-observe-text" class="text-xs text-slate-200 leading-relaxed"></p>
+          <div class="rounded-xl bg-cyan-500/10 border border-cyan-400/25 p-2.5 text-xs text-cyan-200">
+            <b>Sinfga muammoli savol:</b> <span id="fk-observe-q"></span>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <label class="block text-[11px] font-bold text-slate-300">O‘quvchi gipotezasi / kuzatuv fikri:</label>
+          <textarea id="fk-observe-input" rows="2" placeholder="O‘quvchilar javobi yoki kuzatuv xulosasini yozing..."
+            class="w-full rounded-xl bg-slate-950 border border-white/15 p-2.5 text-xs text-white outline-none focus:border-cyan-400"></textarea>
+          <button type="button" onclick="completeFourKStep(1)"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white text-xs font-extrabold active:scale-95 transition">
+            ✓ 1K yakunlandi → 2K (Kashf etish) ga o‘tish
+          </button>
+        </div>
+      </div>
+
+      <!-- 2K: KASHF ETISH -->
+      <div id="fk-panel-2" class="fk-panel hidden space-y-3">
+        <div class="rounded-2xl bg-slate-950/80 border border-purple-400/25 p-3.5 space-y-2">
+          <p class="text-xs font-extrabold text-purple-300">🔎 2K — KASHF ETISH (Qonuniyat va tajriba)</p>
+          <p id="fk-discover-text" class="text-xs text-slate-200 leading-relaxed"></p>
+          <div id="fk-discover-formula" class="rounded-xl bg-purple-500/10 border border-purple-400/25 p-2.5 font-mono text-xs font-extrabold text-purple-200"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="scrollToSection('sec-darslik')"
+            class="py-2.5 px-3 rounded-xl card-dark text-[11px] font-bold text-amber-300 hover:border-amber-400/50">
+            📘 Konspektni ko‘rish
+          </button>
+          <button type="button" onclick="scrollToSection('sec-simulyatsiya')"
+            class="py-2.5 px-3 rounded-xl card-dark text-[11px] font-bold text-emerald-300 hover:border-emerald-400/50">
+            🧪 Tajribani sinash
+          </button>
+        </div>
+        <button type="button" onclick="completeFourKStep(2)"
+          class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-xs font-extrabold active:scale-95 transition">
+          ✓ 2K yakunlandi → 3K (Dars testlari) ga o‘tish
+        </button>
+      </div>
+
+      <!-- 3K: QO'LLASH — ICHKI TESTLAR BO'LIMI -->
+      <div id="fk-panel-3" class="fk-panel hidden space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-extrabold text-amber-300">⚡ 3K — QO‘LLASH (Dars ichidagi testlar)</p>
+          <span id="fk-inline-score" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">0 / 4</span>
+        </div>
+        <div id="fk-inline-quiz" class="space-y-2.5"></div>
+        <button type="button" onclick="completeFourKStep(3)"
+          class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-extrabold active:scale-95 transition">
+          ✓ Testlar bajarildi → 4K (Kafolat va Uyga vazifa) ga o‘tish
+        </button>
+      </div>
+
+      <!-- 4K: KAFOLAT VA UYGA VAZIFA BO'LIMI -->
+      <div id="fk-panel-4" class="fk-panel hidden space-y-3">
+        <div class="rounded-2xl bg-emerald-950/50 border border-emerald-400/35 p-3.5 space-y-1.5">
+          <p class="text-xs font-extrabold text-emerald-300">🛡️ 4K — DARS KAFOLATI (O‘quvchi bilishi shart)</p>
+          <p id="fk-guarantee-text" class="text-xs text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <!-- Uyga vazifa bloki -->
+        <div class="rounded-2xl bg-slate-950/90 border border-indigo-400/35 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-extrabold text-white">🏠 Uyga vazifa topshiriqlari</p>
+            <span id="fk-hw-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-slate-300">Kutilmoqda</span>
+          </div>
+          <ul id="fk-hw-list" class="list-disc list-inside text-xs text-slate-200 space-y-1"></ul>
+          <textarea id="fk-hw-input" rows="3" placeholder="Uyga vazifa yechimi yoki javobingizni kiriting..."
+            class="w-full rounded-xl bg-slate-900 border border-white/15 p-2.5 text-xs text-white outline-none focus:border-cyan-400"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="saveTopicHomework()"
+              class="py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-extrabold">
+              💾 Vazifani saqlash
+            </button>
+            <button type="button" onclick="copyTopicHomework()"
+              class="py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold">
+              📋 Nusxalash
+            </button>
+          </div>
+          <p id="fk-hw-msg" class="hidden text-[11px] text-emerald-300 font-semibold"></p>
+        </div>
+
+        <button type="button" onclick="completeFourKStep(4)"
+          class="w-full py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 text-xs font-extrabold">
+          🏆 4K Darsni to‘liq yakunlash (⭐ yulduz olish)
+        </button>
+      </div>
     </div>
 
     <!-- Konspekt-varaq va darslik -->
@@ -395,6 +521,8 @@
       1: {
         simType: "car",
         simLabel: "Tekis o‘zgaruvcha...",
+        observe: "Avtobus bekatdan yo‘lga chiqqanda undagi yo‘lovchi bekatga nisbatan harakatlanadi, lekin yonidagi o‘rindiqqa nisbatan tinch turadi.",
+        observeQ: "Nima uchun bir xil jism bir kuzatuvchiga harakatda, boshqasiga esa tinch holatda ko‘rinadi?",
         noteHtml: `<p><b>Mexanik harakat</b> — jismning fazodagi vaziyati boshqa jismlarga nisbatan vaqt o‘tishi bilan o‘zgarishi.</p>
           <p><b>Yo‘l (s)</b> — trayektoriya uzunligi (skalyar), <b>ko‘chish (s⃗)</b> — boshlang‘ich va oxirgi nuqtani tutashtiruvchi vektor.</p>
           <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
@@ -406,6 +534,10 @@
           { desc: "Yarim aylana bo‘ylab", expr: "s = πR ,  |s⃗| = 2R", unit: "R — radius [m]" },
           { desc: "SI asosiy birliklari", expr: "[l] = m,  [m] = kg,  [t] = s", unit: "metr · kilogramm · sekund" }
         ],
+        homework: [
+          "Uyingizdan maktabgacha bo‘lgan taxminiy yo‘l va ko‘chishni solishtirib yozing.",
+          "Radiusi 5 m bo‘lgan aylana bo‘ylab yarim va to‘liq aylanishdagi yo‘l hamda ko‘chishni hisoblang."
+        ],
         questions: [
           { q: "Jismning boshqa jismlarga nisbatan vaziyatining vaqt o‘tishi bilan o‘zgarishi nima?", opts: ["Mexanik harakat", "Diffuziya", "Erish", "Bug‘lanish"], ans: 0 },
           { q: "Trayektoriya uzunligi qanday kattalik?", opts: ["Yo‘l (skalyar)", "Ko‘chish (vektor)", "Tezlanish", "Kuch"], ans: 0 },
@@ -416,6 +548,8 @@
       18: {
         simType: "gravity",
         simLabel: "Tortishish kuchi",
+        observe: "Yer Oy atrofida emas, Oy Yer atrofida aylanadi va daraxtdan uzilgan olma doimo pastga — Yer markaziga tomon tushadi.",
+        observeQ: "Nima uchun Oy Yerga qulab tushmaydi, lekin Yer uni o‘z orbitasida ushlab turadi?",
         noteHtml: `<p><b>Butun olam tortishish qonuni:</b> Ikki moddiy nuqta orasidagi tortishish kuchi ular massalari ko‘paytmasiga to‘g‘ri, orasidagi masofa kvadratiga teskari proporsional.</p>
           <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
             <span>F = G·m₁·m₂ / r²</span><span>G ≈ 6.67·10⁻¹¹ N·m²/kg²</span>
@@ -424,6 +558,10 @@
         formulas: [
           { desc: "Nyuton tortishish qonuni", expr: "F = G · (m₁ · m₂) / r²", unit: "G = 6.67·10⁻¹¹ N·m²/kg²" },
           { desc: "Sayyora sirtidagi erkin tushish", expr: "g = G · M / R²", unit: "M — sayyora massasi, R — radiusi" }
+        ],
+        homework: [
+          "Jismlar orasidagi masofa 3 marta ortsa, tortishish kuchi necha marta o‘zgarishini isbotlang.",
+          "Darslikdagi Butun olam tortishish qonuniga oid 2 ta masalani yeching."
         ],
         questions: [
           { q: "Jismlar orasidagi masofa 2 marta ortsa, tortishish kuchi qanday o‘zgaradi?", opts: ["4 marta kamayadi", "2 marta kamayadi", "4 marta ortadi", "O‘zgarmaydi"], ans: 0 },
@@ -435,6 +573,8 @@
       24: {
         simType: "projectile",
         simLabel: "Gorizontal otilish",
+        observe: "Stol chetidan dumalab tushgan sharcha tik pastga emas, egri chiziq (parabola) bo‘ylab oldinga uchib tushadi.",
+        observeQ: "Bir xil balandlikdan biri qo‘yib yuborilgan, ikkinchisi gorizontal otilgan ikki sharchadan qaysi biri yerga oldin tushadi?",
         noteHtml: `<p><b>Gorizontal otilgan jism:</b> Gorizontal yo‘nalishda <b class="text-amber-900">vₓ = v₀</b> (tekis harakat), vertikal yo‘nalishda esa <b class="text-amber-900">y = gt²/2</b> (erkin tushish) sodir bo‘ladi.</p>
           <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
             <span>t = √(2h/g)</span><span>L = v₀ · t</span>
@@ -444,6 +584,10 @@
           { desc: "Tushish vaqti", expr: "t = √(2h / g)", unit: "[t] = s, [h] = m" },
           { desc: "Gorizontal uchish uzoqligi", expr: "L = v₀ · √(2h / g)", unit: "[L] = m, [v₀] = m/s" }
         ],
+        homework: [
+          "20 m balandlikdan 15 m/s gorizontal tezlik bilan otilgan jismning uchish vaqti va uzoqligini toping (g = 10 m/s²).",
+          "Laboratoriya bo‘limida v₀ va h ni o‘zgartirib, trayektoriya qanday o‘zgarishini yozing."
+        ],
         questions: [
           { q: "Gorizontal otilgan jismning tushish vaqti nimaga bog‘liq?", opts: ["Balandlik h va g ga", "Faqat v₀ ga", "Faqat massaga", "Havo haroratiga"], ans: 0 },
           { q: "Gorizontal yo‘nalishdagi tezlik (havo qarshiligisiz) qanday o‘zgaradi?", opts: ["O‘zgarmaydi (v₀)", "Doim ortadi", "Nolga teng", "g·t ga teng"], ans: 0 },
@@ -451,9 +595,36 @@
           { q: "Vertikal yo‘nalishda jism qanday harakat qiladi?", opts: ["Erkin tushadi (a = g)", "Tekis harakatlanadi", "Tinch turadi", "Aylana chizadi"], ans: 0 }
         ]
       },
+      33: {
+        simType: "momentum",
+        simLabel: "Impuls saqlanishi",
+        observe: "Silliq stolda turgan ikki aravacha o‘zaro itarilganda yengil aravacha kattaroq tezlik, og‘ir aravacha esa kichikroq tezlik oladi.",
+        observeQ: "Nima uchun to‘qnashuv yoki itarilishda yengil jism tezroq harakatlanadi?",
+        noteHtml: `<p><b>Impulsning saqlanish qonuni:</b> Yopiq sistemani tashkil etuvchi jismlar impulslarining vektor yig‘indisi o‘zgarmas saqlanadi.</p>
+          <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
+            <span>m₁v₁ + m₂v₂ = m₁v₁' + m₂v₂'</span><span>[p] = kg·m/s</span>
+          </div>`,
+        extraHtml: `<p>Raketa harakati (reaktiv harakat) aynan <b class="text-cyan-300">impuls saqlanish qonuni</b> asosida ishlaydi.</p>`,
+        formulas: [
+          { desc: "Jism impulsi", expr: "p = m · v", unit: "[p] = kg·m/s" },
+          { desc: "Noelastik to‘qnashuv tezligi", expr: "u = (m₁v₁ + m₂v₂) / (m₁ + m₂)", unit: "Jismlar birgalikda harakatlanganda" }
+        ],
+        homework: [
+          "Massasi 4 kg va tezligi 3 m/s bo‘lgan shar tinch turgan 2 kg sharga urilib yopishib qoldi. Umumiy tezlikni toping.",
+          "Reaktiv harakatga tabiat va texnikadan 2 ta misol yozing."
+        ],
+        questions: [
+          { q: "Impuls saqlanish qonuni qanday sistemada bajariladi?", opts: ["Yopiq sistemada", "Ishqalanish katta bo‘lganda", "Faqat erkin tushishda", "Hech qachon"], ans: 0 },
+          { q: "Massasi 3 kg va tezligi 5 m/s bo‘lgan jism impulsini toping.", opts: ["15 kg·m/s", "8 kg·m/s", "1.67 kg·m/s", "30 kg·m/s"], ans: 0 },
+          { q: "Raketa parvozi qaysi qonunga asoslangan?", opts: ["Impuls saqlanish qonuni", "Arximed qonuni", "Paskal qonuni", "Guk qonuni"], ans: 0 },
+          { q: "Tezlik 2 marta ortsa, jism impulsi qanday o‘zgaradi?", opts: ["2 marta ortadi", "2 marta kamayadi", "O‘zgarmaydi", "4 marta ortadi"], ans: 0 }
+        ]
+      },
       47: {
         simType: "buoyancy",
         simLabel: "Arximed kuchi",
+        observe: "Suvga botirilgan yog‘och bo‘lagi yuqoriga qalqib chiqadi, temir mix esa tubiga cho‘kadi; suv ichida og‘ir toshni ko‘tarish osonroq tuyuladi.",
+        observeQ: "Nima uchun suv ostida narsalar havodagiga qaraganda yengilroq tuyuladi?",
         noteHtml: `<p><b>Arximed kuchi:</b> Suyuqlik yoki gazga botirilgan jismga siqib chiqarilgan suyuqlik (yoki gaz) og‘irligiga teng bo‘lgan <b>itaruvchi kuch</b> ta’sir etadi.</p>
           <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
             <span>Fₐ = ρ_suy · g · V_bot</span><span>[Fₐ] = N</span>
@@ -462,6 +633,10 @@
         formulas: [
           { desc: "Arximed kuchi", expr: "Fₐ = ρ_suy · g · V_bot", unit: "[Fₐ] = N, [V_bot] = m³" },
           { desc: "Suzish sharti", expr: "Fₐ = m · g  ⇒  ρ_jism = ρ_suy", unit: "Zichliklar tengligida muallaq turadi" }
+        ],
+        homework: [
+          "Hajmi 0.005 m³ bo‘lgan jism suvga to‘liq botirildi. Unga ta’sir etuvchi Arximed kuchini toping (ρ = 1000 kg/m³, g = 10 N/kg).",
+          "Uyda bir stakan suv va tuz yordamida tuxumning suzish tajribasini kuzating."
         ],
         questions: [
           { q: "Arximed kuchi qaysi formulaga teng?", opts: ["Fₐ = ρ_suy · g · V", "Fₐ = m · g / V", "Fₐ = p / S", "Fₐ = k · x"], ans: 0 },
@@ -479,6 +654,8 @@
         return {
           simType: num >= 10 ? "rotation" : "car",
           simLabel: num >= 10 ? "Aylanma harakat" : "Kinematika grafigi",
+          observe: `${title} mavzusida jismning vaziyati va tezligi vaqt o‘tishi bilan qonuniy ravishda o‘zgaradi.`,
+          observeQ: "Grafik yoki trayektoriya ko‘rinishiga qarab harakatning tezlanuvchan yoki tekisligini qanday aniqlaymiz?",
           noteHtml: `<p><b>${title}</b> — harakat trayektoriyasi, tezlik, tezlanish va grafiklar orasidagi bog‘lanishlarni o‘rganadi.</p>
             <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
               <span>x = x₀ + v₀t + at²/2</span><span>v = ω·R</span>
@@ -487,6 +664,10 @@
           formulas: [
             { desc: "Koordinata va tezlik", expr: "x = x₀ + v₀t + a·t²/2 ,  v = v₀ + a·t", unit: "[x] = m, [v] = m/s, [a] = m/s²" },
             { desc: "Aylanma harakat", expr: "v = ω·R ,  aₙ = v²/R", unit: "[ω] = rad/s, [R] = m" }
+          ],
+          homework: [
+            `${num}-mavzu (${title}) bo‘yicha asosiy formulalarni daftarga yozing va birliklarini tekshiring.`,
+            "Laboratoriya simulyatsiyasida 2 xil qiymat bilan hisoblash o‘tkazib natijani yozing."
           ],
           questions: [
             { q: `${num}-mavzu (${title}) bo‘yicha tezlikning SI birligi nima?`, opts: ["m/s", "m/s²", "km/soat²", "m·s"], ans: 0 },
@@ -500,6 +681,8 @@
         return {
           simType: num === 24 || num === 25 ? "projectile" : (num === 18 ? "gravity" : "newton"),
           simLabel: "Dinamika & Kuchlar",
+          observe: `${title} mavzusida jismlarning o‘zaro ta’siri natijasida tezlanish yoki deformatsiya yuzaga keladi.`,
+          observeQ: "Jismga bir nechta kuch ta’sir etganda uning harakat yo‘nalishi qaysi tomonga bo‘ladi?",
           noteHtml: `<p><b>${title}</b> — kuchlar ta’sirida jismlarning harakati, vazn, tortishish va muvozanat qonunlarini o‘rganadi.</p>
             <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
               <span>F = m·a</span><span>Fₑ = k·x</span>
@@ -508,6 +691,10 @@
           formulas: [
             { desc: "Nyutonning 2-qonuni", expr: "F = m · a", unit: "[F] = N, [m] = kg, [a] = m/s²" },
             { desc: "Guk va ishqalanish", expr: "Fₑ = k·x ,  Fᵢₛₕ = μ·N", unit: "[k] = N/m, [μ] — o‘lchovsiz" }
+          ],
+          homework: [
+            `${num}-mavzu (${title}) bo‘yicha darslikdagi 2 ta mashqni mustaqil yeching.`,
+            "Kundalik hayotdan ushbu mavzuga mos 1 ta amaliy misol yozing."
           ],
           questions: [
             { q: `${title}: kuchning SI birligi nima?`, opts: ["Nyuton (N)", "Joul (J)", "Vatt (Vt)", "Kilogramm (kg)"], ans: 0 },
@@ -521,6 +708,8 @@
         return {
           simType: num <= 33 ? "momentum" : "energy",
           simLabel: num <= 33 ? "Impuls" : "Ish & Energiya",
+          observe: `${title} jarayonida kuch ta’sirida jism ko‘chadi va energiya bir turdan ikkinchi turga aylanadi.`,
+          observeQ: "Qachon kuch ta’sir etsa ham mexanik ish nolga teng bo‘ladi?",
           noteHtml: `<p><b>${title}</b> — impuls, mexanik ish, quvvat, energiya turlari, FIK va saqlanish qonunlarini qamrab oladi.</p>
             <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
               <span>p = m·v</span><span>Eₖ = mv²/2 , Eₚ = mgh</span>
@@ -529,6 +718,10 @@
           formulas: [
             { desc: "Impuls va ish", expr: "p = m·v ,  A = F·s·cosα", unit: "[p] = kg·m/s, [A] = J" },
             { desc: "Energiya va quvvat", expr: "Eₖ = mv²/2 ,  N = A / t", unit: "[E] = J, [N] = Vt" }
+          ],
+          homework: [
+            `${num}-mavzu (${title}) bo‘yicha 2 ta hisoblash masalasini yeching.`,
+            "Ish, quvvat va energiya birliklarini o‘zaro bog‘lab yozing."
           ],
           questions: [
             { q: `${title}: energiyaning SI birligi qaysi?`, opts: ["Joul (J)", "Nyuton (N)", "Vatt (Vt)", "Paskal (Pa)"], ans: 0 },
@@ -542,6 +735,8 @@
         return {
           simType: "buoyancy",
           simLabel: "Bosim & Arximed",
+          observe: `${title} hodisasida suyuqlik va gazlar o‘ziga berilgan bosimni barcha yo‘nalishlarga uzatadi.`,
+          observeQ: "Nima uchun to‘g‘onlarning pastki qismi yuqori qismiga qaraganda ancha qalin quriladi?",
           noteHtml: `<p><b>${title}</b> — suyuqlik va gazlarda bosim, Paskal qonuni, gidrostatik bosim, Arximed kuchi va Bernulli qonunini o‘rganadi.</p>
             <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
               <span>p = ρ·g·h</span><span>Fₐ = ρ·g·V</span>
@@ -550,6 +745,10 @@
           formulas: [
             { desc: "Bosim va gidrostatik bosim", expr: "p = F / S ,  p = ρ·g·h", unit: "[p] = Pa (Paskal)" },
             { desc: "Arximed kuchi", expr: "Fₐ = ρ · g · V", unit: "[Fₐ] = N" }
+          ],
+          homework: [
+            `${num}-mavzu (${title}) bo‘yicha bosim yoki Arximed kuchiga oid 2 ta masala yeching.`,
+            "Simulyatsiyada suyuqlik zichligini o‘zgartirib, natijani yozib oling."
           ],
           questions: [
             { q: `${title}: bosimning SI birligi nima?`, opts: ["Paskal (Pa)", "Nyuton (N)", "Joul (J)", "Gers (Hz)"], ans: 0 },
@@ -563,6 +762,8 @@
       return {
         simType: "wave",
         simLabel: "Tebranish & To‘lqin",
+        observe: `${title} jarayonida muvozanat vaziyati atrofida takrorlanuvchi harakat va energiya tarqalishi kuzatiladi.`,
+        observeQ: "Matematik mayatnikning ipini uzaytirsak, uning tebranish davri qanday o‘zgaradi?",
         noteHtml: `<p><b>${title}</b> — davriy tebranma harakat, mayatniklar, rezonans hamda mexanik va tovush to‘lqinlarini o‘rganadi.</p>
           <div class="pt-2 border-t border-amber-400/60 flex items-center justify-between font-bold text-slate-900">
             <span>T = 2π√(l/g)</span><span>λ = v · T = v / ν</span>
@@ -571,6 +772,10 @@
         formulas: [
           { desc: "Matematik va prujinali mayatnik", expr: "T = 2π√(l/g) ,  T = 2π√(m/k)", unit: "[T] = s" },
           { desc: "To‘lqin uzunligi va tezligi", expr: "λ = v / ν = v · T", unit: "[λ] = m, [v] = m/s" }
+        ],
+        homework: [
+          `${num}-mavzu (${title}) bo‘yicha davr, chastota va to‘lqin uzunligiga oid 2 ta masala yeching.`,
+          "Rezonans hodisasining foydali va zararli tomonlariga 1 tadan misol yozing."
         ],
         questions: [
           { q: `${title}: to‘lqin uzunligi λ, tezlik v va chastota ν orasidagi bog‘lanish qaysi?`, opts: ["λ = v / ν", "λ = v · ν", "λ = ν / v", "λ = v + ν"], ans: 0 },
@@ -585,6 +790,7 @@
       const meta = TOPICS.find(t => t.num === num) || TOPICS[0];
       const pack = getCategoryPack(meta.num, meta.title);
       const catMeta = getCategoryMeta(meta.num);
+      const plainNote = pack.noteHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
       return {
         num: meta.num,
         title: meta.title,
@@ -593,12 +799,16 @@
         hook: catMeta.hook,
         simType: pack.simType,
         simLabel: pack.simLabel,
+        observe: pack.observe,
+        observeQ: pack.observeQ,
+        plainNote: plainNote,
+        homework: pack.homework,
         noteTitle: `${meta.num}-mavzu. ${meta.title}`,
         noteHtml: pack.noteHtml,
         extraHtml: pack.extraHtml,
         formulas: pack.formulas,
         slides: [
-          { title: `${meta.num}-mavzu: ${meta.title}`, body: pack.noteHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(), note: "Asosiy formulalar va SI birliklarini yodda tuting." },
+          { title: `${meta.num}-mavzu: ${meta.title}`, body: plainNote, note: "Asosiy formulalar va SI birliklarini yodda tuting." },
           { title: "Formulalar va hisoblash", body: pack.formulas.map(f => `${f.desc}: ${f.expr} (${f.unit})`).join(" · "), note: "Masalani yechishdan avval barcha qiymatlarni SI tizimiga o‘tkazing." },
           { title: "Amaliy xulosa va mashq", body: pack.extraHtml.replace(/<[^>]+>/g, " ").trim(), note: "Laboratoriya va Quiz bo‘limlarida bilimingizni tekshiring." }
         ],
@@ -609,6 +819,166 @@
     let activeTopicNum = 1;
     let currentSlideIdx = 0;
 
+    // ==================== 4K INTERAKTIV DARS LOGIKASI ====================
+    let fkCompleted = new Set();
+    let fkInlineAnswers = {};
+    const HW_STORAGE = "fizika_pro_mech_hw_v1";
+
+    function getHwMap() {
+      try { return JSON.parse(localStorage.getItem(HW_STORAGE) || "{}"); } catch (e) { return {}; }
+    }
+
+    function initFourKLesson(lesson) {
+      fkCompleted = new Set();
+      fkInlineAnswers = {};
+      document.getElementById("fk-step-badge").textContent = "0/4 K";
+      document.getElementById("fk-observe-text").textContent = lesson.observe;
+      document.getElementById("fk-observe-q").textContent = lesson.observeQ;
+      document.getElementById("fk-observe-input").value = "";
+
+      document.getElementById("fk-discover-text").textContent = lesson.plainNote;
+      document.getElementById("fk-discover-formula").innerHTML = lesson.formulas
+        .map(f => `<div>• ${f.desc}: <span class="text-white">${f.expr}</span></div>`)
+        .join("");
+
+      renderFourKInlineQuiz(lesson);
+
+      document.getElementById("fk-guarantee-text").textContent =
+        `Men "${lesson.title}" mavzusining asosiy qonuniyatini tushuntira olaman, ${lesson.formulas[0]?.expr || "asosiy formula"} ni masalalarga qo‘llay olaman va birliklarini SI tizimida to‘g‘ri yoza olaman.`;
+
+      const hwUl = document.getElementById("fk-hw-list");
+      hwUl.innerHTML = lesson.homework.map(h => `<li>${h}</li>`).join("");
+
+      const savedHw = getHwMap()[lesson.num] || "";
+      document.getElementById("fk-hw-input").value = savedHw;
+      const badge = document.getElementById("fk-hw-badge");
+      if (savedHw) {
+        badge.textContent = "✓ Saqlangan";
+        badge.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 text-[10px] text-emerald-300 font-bold";
+      } else {
+        badge.textContent = "Kutilmoqda";
+        badge.className = "px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-slate-300";
+      }
+      document.getElementById("fk-hw-msg").classList.add("hidden");
+
+      selectFourKStep(1);
+    }
+
+    function selectFourKStep(step) {
+      document.querySelectorAll(".fk-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("fk-panel-" + step)?.classList.remove("hidden");
+
+      [1, 2, 3, 4].forEach(n => {
+        const btn = document.getElementById("fk-tab-" + n);
+        if (!btn) return;
+        if (n === step) {
+          btn.className = "py-2 px-1 rounded-xl text-[11px] font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-500 text-white";
+        } else if (fkCompleted.has(n)) {
+          btn.className = "py-2 px-1 rounded-xl text-[11px] font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-300";
+        } else {
+          btn.className = "py-2 px-1 rounded-xl text-[11px] font-bold text-slate-300";
+        }
+      });
+    }
+
+    function completeFourKStep(step) {
+      fkCompleted.add(step);
+      document.getElementById("fk-step-badge").textContent = `${fkCompleted.size}/4 K`;
+
+      if (step < 4) {
+        selectFourKStep(step + 1);
+      } else {
+        const correct = Object.entries(fkInlineAnswers).filter(([qi, ans]) => {
+          const qObj = getLesson(activeTopicNum).questions[Number(qi)];
+          return qObj && qObj.ans === ans;
+        }).length;
+        const earnedStars = correct >= 3 ? 3 : correct >= 2 ? 2 : 1;
+        setTopicStars(activeTopicNum, earnedStars);
+        const s = getStarsMap()[activeTopicNum] || earnedStars;
+        document.getElementById("detail-stars").innerHTML =
+          [1, 2, 3].map(i => '<span class="' + (i <= s ? "text-amber-400" : "text-slate-500") + '">★</span>').join("");
+        const msgEl = document.getElementById("fk-hw-msg");
+        msgEl.textContent = `🏆 4K dars yakunlandi! Mavzu uchun ${earnedStars} ta yulduz berildi.`;
+        msgEl.classList.remove("hidden");
+      }
+    }
+
+    function renderFourKInlineQuiz(lesson) {
+      const wrap = document.getElementById("fk-inline-quiz");
+      const letters = ["A", "B", "C", "D"];
+      let okCount = 0;
+
+      wrap.innerHTML = lesson.questions.map((item, qi) => {
+        const chosen = fkInlineAnswers[qi];
+        if (chosen === item.ans) okCount++;
+
+        const optsHtml = item.opts.map((opt, oi) => {
+          let cls = "w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center gap-2 transition ";
+          if (chosen === undefined) {
+            cls += "bg-slate-900 border-white/10 text-slate-200 hover:border-cyan-400/50";
+          } else if (oi === item.ans) {
+            cls += "bg-emerald-500/20 border-emerald-400 text-emerald-200 font-bold";
+          } else if (oi === chosen) {
+            cls += "bg-rose-500/20 border-rose-400 text-rose-200";
+          } else {
+            cls += "bg-slate-950/60 border-white/5 text-slate-400";
+          }
+          return `<button type="button" onclick="pickFourKQuiz(${qi}, ${oi})" class="${cls}">
+            <span class="font-extrabold text-cyan-300">${letters[oi]})</span><span>${opt}</span>
+          </button>`;
+        }).join("");
+
+        return `<div class="rounded-2xl bg-slate-950/85 border border-white/10 p-3 space-y-1.5">
+          <p class="text-xs font-bold text-white">${qi + 1}. ${item.q}</p>
+          <div class="space-y-1">${optsHtml}</div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("fk-inline-score").textContent = `${okCount} / ${lesson.questions.length}`;
+    }
+
+    function pickFourKQuiz(qi, oi) {
+      fkInlineAnswers[qi] = oi;
+      renderFourKInlineQuiz(getLesson(activeTopicNum));
+    }
+
+    function saveTopicHomework() {
+      const val = document.getElementById("fk-hw-input").value.trim();
+      const msgEl = document.getElementById("fk-hw-msg");
+      if (!val) {
+        msgEl.textContent = "⚠️ Avval uyga vazifa yechimi yoki javobingizni yozing.";
+        msgEl.className = "text-[11px] text-amber-300 font-semibold";
+        msgEl.classList.remove("hidden");
+        return;
+      }
+      const map = getHwMap();
+      map[activeTopicNum] = val;
+      localStorage.setItem(HW_STORAGE, JSON.stringify(map));
+
+      const badge = document.getElementById("fk-hw-badge");
+      badge.textContent = "✓ Saqlangan";
+      badge.className = "px-2 py-0.5 rounded-full bg-emerald-500/20 text-[10px] text-emerald-300 font-bold";
+
+      msgEl.textContent = "✅ Uyga vazifa saqlandi!";
+      msgEl.className = "text-[11px] text-emerald-300 font-semibold";
+      msgEl.classList.remove("hidden");
+    }
+
+    function copyTopicHomework() {
+      const lesson = getLesson(activeTopicNum);
+      const val = document.getElementById("fk-hw-input").value.trim();
+      const text = `🏠 UYGA VAZIFA — ${lesson.num}-mavzu. ${lesson.title}\n\nTopshiriqlar:\n- ${lesson.homework.join("\n- ")}\n\nMening javobim:\n${val || "(hali kiritilmagan)"}`;
+      const msgEl = document.getElementById("fk-hw-msg");
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          msgEl.textContent = "📋 Uyga vazifa matni nusxalandi!";
+          msgEl.className = "text-[11px] text-cyan-300 font-semibold";
+          msgEl.classList.remove("hidden");
+        });
+      }
+    }
+
+    // ==================== YULDUZLAR VA RO'YXAT ====================
     const STARS_STORAGE = "fizika_pro_mech_stars_v1";
     function getStarsMap() {
       try { return JSON.parse(localStorage.getItem(STARS_STORAGE) || "{}"); } catch (e) { return {}; }
@@ -631,6 +1001,7 @@
     function renderTopics() {
       const q = (document.getElementById("mech-search").value || "").trim().toLowerCase();
       const starsMap = getStarsMap();
+      const hwMap = getHwMap();
       const catObj = CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
       const box = document.getElementById("topics-container");
 
@@ -642,13 +1013,16 @@
 
       box.innerHTML = list.map(t => {
         const s = starsMap[t.num] || 0;
+        const hasHw = Boolean(hwMap[t.num]);
         const catName = getCategoryMeta(t.num).name;
         const starsHtml = [1, 2, 3].map(i => '<span class="' + (i <= s ? "text-amber-400" : "text-slate-500") + '">★</span>').join("");
         return '<button type="button" onclick="openTopicDetail(' + t.num + ')" class="w-full text-left rounded-3xl p-4 card-dark hover:border-cyan-400/60 transition active:scale-[0.99]">' +
           '<div class="flex items-center justify-between text-xs gap-2">' +
-          '<div class="flex items-center gap-2"><span class="font-bold text-cyan-300">' + t.num + '-mavzu' + (t.inf ? " · ∞" : "") + '</span>' +
-          '<span class="px-2 py-0.5 rounded-lg bg-white/5 text-[10px] text-slate-300">' + catName + '</span></div>' +
-          '<span class="text-sm tracking-wider">' + starsHtml + '</span>' +
+          '<div class="flex items-center gap-1.5 flex-wrap"><span class="font-bold text-cyan-300">' + t.num + '-mavzu' + (t.inf ? " · ∞" : "") + '</span>' +
+          '<span class="px-2 py-0.5 rounded-lg bg-white/5 text-[10px] text-slate-300">' + catName + '</span>' +
+          (hasHw ? '<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-[10px] text-emerald-300 font-bold">🏠 Vazifa ✓</span>' : '') +
+          '</div>' +
+          '<span class="text-sm tracking-wider shrink-0">' + starsHtml + '</span>' +
           '</div>' +
           '<p class="text-sm font-extrabold text-white mt-1.5">' + t.title + '</p>' +
           '</button>';
@@ -696,6 +1070,7 @@
         nextBtn.textContent = "← Mavzular ro‘yxatiga qaytish";
       }
 
+      initFourKLesson(lesson);
       renderTopicSimulation(lesson.simType);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -913,7 +1288,7 @@
       xt.fillStyle = "#94a3b8"; xt.font = "10px monospace"; xt.fillText("x(t)", 8, 14);
       vt.fillStyle = "#94a3b8"; vt.font = "10px monospace"; vt.fillText("v(t)", 8, 14);
       xt.strokeStyle = "#38bdf8"; xt.lineWidth = 2; xt.beginPath();
-      vt.strokeStyle = "#c084fc"; xt.lineWidth = 2; vt.beginPath();
+      vt.strokeStyle = "#c084fc"; vt.lineWidth = 2; vt.beginPath();
       for (let t = 0; t <= 10; t += 0.5) {
         const px = 12 + (t / 10) * 155;
         const pyX = 94 - Math.min(76, ((v0 * t + 0.5 * a * t * t) / 250) * 76);
@@ -1091,6 +1466,6 @@
     renderCategoryChips();
     renderTopics();
   </script>
+  <script src="hub.js"></script>
 </body>
 </html>
-<script src="hub.js"></script>
