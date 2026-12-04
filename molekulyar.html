@@ -6,7 +6,7 @@
 <title>Molekulyar fizika — Fizika PRO</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#070815;--card:rgba(21,25,56,.75);--line:rgba(139,92,246,.28);--tx:#f8fafc;--mut:#94a3b8;--cy:#38bdf8;--gold:#fbbf24;--ok:#10b981;--bad:#f43f5e}
+:root{--bg:#070815;--card:rgba(21,25,56,.75);--line:rgba(236,72,153,.28);--tx:#f8fafc;--mut:#94a3b8;--cy:#38bdf8;--gold:#fbbf24;--ok:#10b981;--bad:#f43f5e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(circle at 15% 8%,rgba(236,72,153,.2),transparent 40%),radial-gradient(circle at 85% 30%,rgba(56,189,248,.16),transparent 45%),var(--bg)}
 .wrap{max-width:480px;margin:0 auto;padding:14px 14px 80px}
@@ -15,22 +15,28 @@ body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:var(-
 .btn.sm{padding:8px 12px;font-size:16px}
 h1{font-size:22px;margin:4px 0}.sub{font-size:12.5px;color:var(--mut);line-height:1.5;margin:0 0 14px}
 .item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;width:100%;text-align:left;color:var(--tx)}
-.item.lock{opacity:.5}
-.item .ic{font-size:24px;width:48px;height:48px;border-radius:14px;background:rgba(236,72,153,.14);display:flex;align-items:center;justify-content:center;flex:none}
+.item.lock{opacity:.45}
+.item .ic{font-size:22px;width:46px;height:46px;border-radius:14px;background:rgba(236,72,153,.14);display:flex;align-items:center;justify-content:center;flex:none}
 .item b{font-size:14px}.item small{display:block;color:var(--mut);font-size:12px;margin-top:3px;line-height:1.35}
-.hero{border-radius:20px;padding:22px 16px;margin-bottom:14px;background:linear-gradient(135deg,#312e81,#be185d 70%,#f59e0b);text-align:center}
-.hero .e{font-size:44px}.hero h2{margin:6px 0 0;font-size:19px;line-height:1.25}.hero small{opacity:.85}
+.hero{border-radius:20px;padding:20px 16px;margin-bottom:14px;background:linear-gradient(135deg,#312e81,#be185d 70%,#f59e0b)}
+.hero .tg{display:inline-block;background:rgba(255,255,255,.18);border-radius:10px;padding:3px 10px;font-size:11px;font-weight:700}
+.hero h2{margin:8px 0 4px;font-size:20px;line-height:1.25}.hero p{margin:0;font-size:12.5px;opacity:.9}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
-.card h3{margin:0 0 8px;font-size:15px}.card p{margin:0 0 8px;font-size:13.5px;line-height:1.6;color:#dbe4f5}
+.card h3{margin:0 0 8px;font-size:15px}.card p{margin:0 0 9px;font-size:13.5px;line-height:1.65;color:#dbe4f5}
+.card ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#dbe4f5}
 .imp{border-color:rgba(16,185,129,.4)}.imp h3{color:#6ee7b7}
 .fm{background:rgba(5,6,18,.8);border-left:3px solid var(--gold);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .fm small{color:var(--mut);font-size:11px}.fm div{font:700 18px Georgia,serif;color:var(--cy);margin:3px 0}.fm span{font-size:12px;color:#cbd5e1}
+.ex{border-color:rgba(251,191,36,.4)}.ex h3{color:var(--gold)}
 canvas{width:100%;display:block;border-radius:14px;background:#050612;border:1px solid rgba(56,189,248,.25)}
 .sl label{display:flex;justify-content:space-between;font-size:13px;color:#cbd5e1;margin:10px 0 6px}.sl label b{color:var(--cy)}
 input[type=range]{width:100%;accent-color:#ec4899;margin:0}
 .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:rgba(5,6,18,.7);color:var(--tx);border-radius:14px;padding:12px;margin-top:8px;font-size:13.5px}
 .opt.ok{background:rgba(16,185,129,.2);border-color:var(--ok)}.opt.no{background:rgba(244,63,94,.18);border-color:var(--bad)}
 .go{width:100%;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,#38bdf8,#8b5cf6 60%,#d946ef);margin-top:10px}
+.go.alt{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.1);margin:8px 0 4px}.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#38bdf8,#a855f7)}
+.exp{font-size:12.5px;color:#a7f3d0;margin-top:10px;line-height:1.5}
 .hide{display:none}
 </style>
 </head>
@@ -39,7 +45,7 @@ input[type=range]{width:100%;accent-color:#ec4899;margin:0}
 <div id="list">
   <div class="top"><a class="btn" href="index.html">← Orqaga</a><span id="books" class="btn">0 📚</span></div>
   <h1>🌡️ Molekulyar fizika</h1>
-  <p class="sub">57–76-mavzular. Mavzularni ketma-ket o‘rganing: nazariya, formulalar, simulyatsiya va mini-test.</p>
+  <p class="sub">57–76-mavzular. Har bir mavzuda maruza, formulalar, masala namunasi, simulyatsiya, test va 60 soniyalik blits.</p>
   <div id="items"></div>
 </div>
 
@@ -52,31 +58,31 @@ input[type=range]{width:100%;accent-color:#ec4899;margin:0}
 <script>
 const $=id=>document.getElementById(id),tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand()}
 const W=700,H=420;
-const f1=n=>(Math.round(n*100)/100).toString().replace('.',',');
 const TITLES={57:'Molekulyar kinetik nazariya',58:'Modda tuzilishi va uning asosiy xossalari',59:'Ideal gaz. Gaz MKN ning asosiy tenglamasi',60:'Absolut temperatura. Molekulalarning o‘rtacha kinetik energiyasi',61:'Gaz molekulalarining o‘rtacha kvadratik tezligi',62:'Ideal gaz holatining tenglamasi',63:'Klapeyron tenglamasi',64:'Gaz massasining o‘zgarishi',65:'Izojarayonlar',66:'Grafikli masalalar',67:'To‘yingan bug‘. Kritik temperatura',68:'Havoning namligi',69:'Kapillarlik hodisalari. Sirt taranglik',70:'Qattiq jismning mexanik xossalari',71:'Issiqlikdan kengayish',72:'Ichki energiya',73:'Termodinamika ishi',74:'Issiqlik miqdori',75:'Termodinamikaning birinchi qonuni',76:'Adiabatik jarayon. Termodinamikaning II qonuni'};
 
 const TOPICS=[
-{n:57,emoji:'🔬',sim:'broun',pres:'https://claude.ai/artifact/1GC2Py4sE6m44KJ3ySccnd',
- imp:'Atirning hidi xonaga diffuziya tufayli tarqaladi, choy va shakar issiq suvda tezroq eriydi, metallarni payvandlash ham diffuziyaga asoslanadi.',
- txt:['Molekulyar-kinetik nazariya (MKN) modda tuzilishini uchta qoida bilan tushuntiradi: 1) barcha moddalar molekula va atomlardan tuzilgan; 2) zarralar tinimsiz va tartibsiz harakatlanadi; 3) zarralar bir-biriga tortishadi va itarishadi.','Bu qoidalarni diffuziya (moddalarning o‘z-o‘zidan aralashishi) va Broun harakati (suyuqlikdagi mayda zarraning tartibsiz harakati) tasdiqlaydi. Temperatura ortsa, harakat va diffuziya tezlashadi.'],
- f:[['Modda miqdori','ν = m / M = N / Nₐ','ν — mol, M — kg/mol, N — molekulalar soni'],['Avogadro doimiysi','Nₐ = 6,02·10²³ mol⁻¹','1 mol moddadagi zarralar soni'],['Bitta molekula massasi','m₀ = M / Nₐ','M = Mᵣ·10⁻³ kg/mol']],
- tip:'Avval molyar massani M = Mᵣ·10⁻³ kg/mol deb toping (Mᵣ — davriy jadvaldan). Masalan, suv uchun Mᵣ = 18.',
- qs:[{q:'Diffuziya nima?',o:['Moddalarning o‘z-o‘zidan aralashishi','Jismning qizishi','Suyuqlikning qaynashi'],a:0},{q:'Broun harakati nimani ko‘rsatadi?',o:['Zarralar harakatsiz','Molekulalar tartibsiz harakatlanadi','Moddalar bir-birini itarmaydi'],a:1},{q:'2 mol moddada nechta molekula bor?',o:['6,02·10²³','1,2·10²⁴','3·10²³'],a:1}]},
-{n:58,emoji:'🧊',sim:'holat',
- imp:'Muz, suv va bug‘ aslida bitta modda. Qurilish, metallurgiya va meteorologiyada moddaning holatlari xossalarini bilish zarur.',
- txt:['Gazlarda molekulalar orasidagi masofa molekulaning o‘lchamidan ancha katta, o‘zaro ta’sir kuchsiz. Shuning uchun gaz shaklini ham, hajmini ham saqlamaydi.','Suyuqlikda molekulalar bir-biriga yaqin, lekin o‘z joyini almashtirib turadi: hajmini saqlaydi, shaklini esa idishga moslaydi (oquvchan).','Qattiq jismda zarralar kristall panjara tugunlari atrofida tebranadi: shakl ham, hajm ham saqlanadi.'],
+{n:57,emoji:'🔬',sim:'broun',tag:'Molekulyar fizika asoslari',hook:'Modda ichida nima sodir bo‘layotganini ko‘ramiz',pres:'https://claude.ai/artifact/1GC2Py4sE6m44KJ3ySccnd',
+ lec:['Molekulyar-kinetik nazariya (MKN) moddaning tuzilishi va xossalarini uni tashkil etgan zarralarning harakati va o‘zaro ta’siri bilan tushuntiradi. U uchta asosiy qoidaga tayanadi.','Birinchi qoida: barcha moddalar molekula, atom yoki ionlardan tuzilgan va zarralar orasida bo‘shliqlar bor. Ikkinchi: zarralar tinimsiz va tartibsiz harakatlanadi. Uchinchi: zarralar orasida tortishish va itarishish kuchlari mavjud.','Diffuziya moddalarning o‘z-o‘zidan aralashishidir. U gazlarda eng tez, suyuqliklarda sekinroq, qattiq jismlarda juda sekin kechadi. Temperatura ortsa, zarralar tezroq harakatlanadi va diffuziya tezlashadi. Atirning hidi xonaga shu tufayli tarqaladi.','Broun harakati suyuqlik yoki gazdagi mayda zarraning tartibsiz harakatidir. Uni 1827-yilda Robert Broun suvdagi gul changida kuzatgan. Zarraga har tomondan molekulalar uriladi, zarbalar bir-birini to‘liq bartaraf etmagani uchun zarra siljiydi. Bu molekulalar harakatining bevosita dalilidir.','Zarralar sonini hisoblash uchun modda miqdori tushunchasi kiritilgan. 1 mol moddada Avogadro soniga teng sondagi zarra bor. Molyar massa M = Mᵣ·10⁻³ kg/mol, bunda Mᵣ — davriy jadvaldagi nisbiy molekulyar massa.'],
+ key:['MKN ning 3 qoidasi: zarralar bor, harakatda, o‘zaro ta’sirda','Diffuziya T ortsa tezlashadi','Broun harakati — molekulalar harakatining dalili','1 mol da Nₐ = 6,02·10²³ zarra'],
+ f:[['Modda miqdori','ν = m / M = N / Nₐ','ν — mol, M — kg/mol, N — molekulalar soni'],['Avogadro doimiysi','Nₐ = 6,02·10²³ mol⁻¹','1 mol dagi zarralar soni'],['Bitta molekula massasi','m₀ = M / Nₐ','kg']],
+ ex:['36 g suvda nechta molekula bor? (Mᵣ = 18)','M = 0,018 kg/mol. ν = m / M = 0,036 / 0,018 = 2 mol. N = ν·Nₐ = 2·6,02·10²³ ≈ 1,2·10²⁴ ta molekula.'],
+ qs:[{q:'MKN ning birinchi qoidasi qaysi?',o:['Barcha moddalar zarralardan tuzilgan','Zarralar harakatsiz','Zarralar ta’sirlashmaydi'],a:0},{q:'Zarralar qanday harakatlanadi?',o:['Tinimsiz va tartibsiz','Faqat to‘g‘ri chiziqda','Tinch turadi'],a:0},{q:'Zarralar orasida qanday kuchlar bor?',o:['Tortishish va itarishish','Faqat tortishish','Hech qanday'],a:0},{q:'Diffuziya nima?',o:['Moddalarning o‘z-o‘zidan aralashishi','Moddaning erishi','Moddaning bug‘lanishi'],a:0},{q:'Diffuziya qayerda eng tez ketadi?',o:['Gazlarda','Suyuqliklarda','Qattiq jismlarda'],a:0},{q:'Temperatura ortsa diffuziya qanday o‘zgaradi?',o:['Tezlashadi','Sekinlashadi','O‘zgarmaydi'],a:0},{q:'Broun harakati nima?',o:['Suyuqlikdagi mayda zarraning tartibsiz harakati','Jismning aylanishi','Gazning kengayishi'],a:0},{q:'Broun harakati nimani isbotlaydi?',o:['Molekulalar tinimsiz harakatlanishini','Zarralar harakatsizligini','Massaning saqlanishini'],a:0},{q:'Avogadro doimiysi qaysi?',o:['6,02·10²³ mol⁻¹','6,02·10²⁰ mol⁻¹','1,38·10⁻²³ J/K'],a:0},{q:'2 mol moddada nechta molekula bor?',o:['1,2·10²⁴','6,02·10²³','3·10²³'],a:0,e:'N = 2·6,02·10²³ ≈ 1,2·10²⁴.'},{q:'Suvning molyar massasi (Mᵣ = 18) qancha?',o:['0,018 kg/mol','18 kg/mol','1,8 kg/mol'],a:0}]},
+{n:58,emoji:'🧊',sim:'holat',tag:'Modda holatlari',hook:'Gaz, suyuqlik va qattiq jismning farqi nimada?',
+ lec:['Modda uch holatda uchraydi: gaz, suyuqlik va qattiq jism. Ularning farqi molekulalar orasidagi masofada, o‘zaro ta’sir kuchida va harakat xarakterida.','Gazlarda molekulalar orasidagi masofa molekula o‘lchamidan ancha katta, o‘zaro ta’sir kuchsiz. Molekulalar erkin uchadi va faqat to‘qnashganda ta’sirlashadi. Shuning uchun gaz shaklini ham, hajmini ham saqlamaydi, idishni to‘liq to‘ldiradi va oson siqiladi.','Suyuqliklarda molekulalar bir-biriga zich joylashgan, masofa molekula o‘lchamiga yaqin. Molekula ma’lum vaqt o‘rnida tebranib turadi, so‘ng sakrab joyini almashtiradi. Suyuqlik hajmini saqlaydi, shaklini saqlamaydi (oquvchan) va deyarli siqilmaydi.','Qattiq jismlarda zarralar kristall panjara tugunlari atrofida tebranadi. Shakl ham, hajm ham saqlanadi. Kristall jismlarning erish temperaturasi aniq bo‘ladi (muz, tuz), amorf jismlar (shisha, smola) esa asta-sekin yumshaydi.','Isitilganda zarralar harakati kuchayadi: qattiq jism eriydi, suyuqlik bug‘lanadi. Moddaning zichligi ρ = m / V bilan topiladi va u holatga bog‘liq.'],
+ key:['Gaz: masofa katta, ta’sir kuchsiz','Suyuqlik: hajm bor, shakl yo‘q','Qattiq jism: panjara tugunlarida tebranish','Kristall — aniq erish temperaturasi, amorf — yo‘q'],
  f:[['Zichlik','ρ = m / V','kg/m³'],['Molekulalar konsentratsiyasi','n = N / V','1/m³']],
- tip:'Moddaning holatini aniqlashda molekulalar orasidagi masofani va ularning harakat turini solishtiring.',
- qs:[{q:'Qaysi holatda zarralar kristall panjara atrofida tebranadi?',o:['Gaz','Suyuqlik','Qattiq jism'],a:2},{q:'Qaysi modda shaklini ham, hajmini ham saqlamaydi?',o:['Gaz','Suyuqlik','Qattiq jism'],a:0},{q:'Suyuqlik nima uchun oquvchan?',o:['Molekulalar o‘rnini almashtirib turadi','Molekulalar harakatsiz','Molekulalar orasi juda katta'],a:0}]},
-{n:59,emoji:'🎈',sim:null,
- imp:'Shinadagi havo bosimi, ballon, gaz balloni va dvigatel silindridagi bosim ideal gaz modeli bilan hisoblanadi.',
- txt:['Ideal gaz modelida molekulalar moddiy nuqta deb olinadi, ular faqat to‘qnashganda ta’sirlashadi va to‘qnashuvlar absolyut elastik bo‘ladi.','Gaz bosimi molekulalarning idish devoriga zarbalari natijasida hosil bo‘ladi. Molekulalar qancha ko‘p va tez bo‘lsa, bosim shuncha katta.'],
- f:[['MKN asosiy tenglamasi','p = (1/3)·n·m₀·v²','v² — o‘rtacha kvadratik tezlik kvadrati'],['Energiya ko‘rinishida','p = (2/3)·n·Ēₖ','Ēₖ — molekulaning o‘rtacha kinetik energiyasi']],
- tip:'n = N / V ekanini unutmang. Konsentratsiya ikki baravar ortsa (Ēₖ o‘zgarmasa), bosim ham ikki baravar ortadi.',
- qs:[{q:'Ideal gazda molekulalar qachon ta’sirlashadi?',o:['Doim','Faqat to‘qnashganda','Hech qachon'],a:1},{q:'Gaz bosimi nima sababdan hosil bo‘ladi?',o:['Molekulalar devorga uriladi','Gaz og‘irligidan','Gaz sovigani uchun'],a:0},{q:'n ikki baravar ortsa, Ēₖ o‘zgarmasa, p qanday o‘zgaradi?',o:['O‘zgarmaydi','2 marta ortadi','2 marta kamayadi'],a:1}]}
+ ex:['Hajmi 0,5 m³ temir bo‘lagining massasi 3900 kg. Temirning zichligi qancha?','ρ = m / V = 3900 / 0,5 = 7800 kg/m³.'],
+ qs:[{q:'Qaysi holatda molekulalar orasi eng katta?',o:['Gaz','Suyuqlik','Qattiq jism'],a:0},{q:'Suyuqlik nimani saqlaydi?',o:['Hajmni','Shaklni','Ikkalasini ham'],a:0},{q:'Qattiq jismda zarralar qanday harakatlanadi?',o:['Panjara tugunlari atrofida tebranadi','Erkin uchadi','Harakatsiz'],a:0},{q:'Gaz idishni qanday to‘ldiradi?',o:['To‘liq','Pastki qismini','Faqat devor yonini'],a:0},{q:'Qaysi holatlar deyarli siqilmaydi?',o:['Suyuqlik va qattiq jism','Faqat gaz','Gaz va suyuqlik'],a:0},{q:'Kristall jismning xossasi qaysi?',o:['Aniq erish temperaturasi bor','Erish temperaturasi yo‘q','Doim shaffof'],a:0},{q:'Amorf jismga misol?',o:['Shisha','Osh tuzi kristali','Muz'],a:0},{q:'Zichlik formulasi qaysi?',o:['ρ = m / V','ρ = m · V','ρ = V / m'],a:0},{q:'3900 kg massa 0,5 m³ hajmda. Zichlik?',o:['7800 kg/m³','1950 kg/m³','3900 kg/m³'],a:0},{q:'n = N / V da n nima?',o:['Molekulalar konsentratsiyasi','Massa','Bosim'],a:0}]},
+{n:59,emoji:'🎈',sim:null,tag:'Gaz nazariyasi',hook:'Gaz bosimi qayerdan paydo bo‘ladi?',
+ lec:['Ideal gaz — fizik model. Unda molekulalar moddiy nuqta deb olinadi, ularning o‘lchami hisobga olinmaydi, o‘zaro tortishish va itarishish faqat to‘qnashuv paytida seziladi va to‘qnashuvlar absolyut elastik bo‘ladi.','Real gazlar past bosimda va yuqori temperaturada ideal gazga yaqin bo‘ladi. Siyrak gazlar uchun bu modeldan foydalanish aniq natija beradi.','Gaz bosimi molekulalarning idish devoriga zarbalarining o‘rtacha natijasidir. Zarbalar qanchalik tez-tez va kuchli bo‘lsa, bosim shunchalik katta bo‘ladi.','MKN ning asosiy tenglamasi bosimni mikroskopik kattaliklar bilan bog‘laydi: p = (1/3)·n·m₀·υ², bunda υ² — molekulalar o‘rtacha kvadratik tezligining kvadrati. Uni kinetik energiya orqali ham yozish mumkin: p = (2/3)·n·Ēₖ.','Xulosa: konsentratsiya n ortsa, bosim ortadi (devorga ko‘proq molekula uriladi). Molekulaning o‘rtacha kinetik energiyasi ortsa ham bosim ortadi (zarbalar kuchliroq bo‘ladi).'],
+ key:['Ideal gaz: moddiy nuqtalar, elastik to‘qnashuv','Bosim — devorga zarbalarning natijasi','p = (2/3)·n·Ēₖ','n va Ēₖ ortsa, p ortadi'],
+ f:[['MKN asosiy tenglamasi','p = (1/3)·n·m₀·υ²','υ² — o‘rtacha kvadratik tezlik kvadrati'],['Energiya ko‘rinishida','p = (2/3)·n·Ēₖ','Ēₖ — o‘rtacha kinetik energiya'],['Konsentratsiya','n = N / V','1/m³']],
+ ex:['Gaz konsentratsiyasi n = 3·10²⁵ m⁻³, molekulaning o‘rtacha kinetik energiyasi 6·10⁻²¹ J. Bosimni toping.','p = (2/3)·n·Ēₖ = (2/3)·3·10²⁵·6·10⁻²¹ = 1,2·10⁵ Pa.'],
+ qs:[{q:'Ideal gazda molekulalar qanday deb olinadi?',o:['Moddiy nuqta','Katta shar','Harakatsiz zarra'],a:0},{q:'Molekulalar qachon ta’sirlashadi?',o:['Faqat to‘qnashganda','Doim','Hech qachon'],a:0},{q:'To‘qnashuvlar qanday?',o:['Absolyut elastik','Noelastik','Yopishqoq'],a:0},{q:'Gaz bosimi nima sababdan paydo bo‘ladi?',o:['Molekulalarning devorga zarbalaridan','Gazning og‘irligidan','Gazning sovishidan'],a:0},{q:'MKN asosiy tenglamasi qaysi?',o:['p = (1/3)·n·m₀·υ²','p = n·m₀·υ','p = m₀ / (n·υ)'],a:0},{q:'p = (2/3)·n·Ēₖ da Ēₖ nima?',o:['Molekulaning o‘rtacha kinetik energiyasi','Gaz massasi','Gaz hajmi'],a:0},{q:'n ikki baravar ortsa (Ēₖ o‘zgarmas), p qanday o‘zgaradi?',o:['2 marta ortadi','2 marta kamayadi','O‘zgarmaydi'],a:0},{q:'Ēₖ ikki baravar ortsa (n o‘zgarmas), p qanday o‘zgaradi?',o:['2 marta ortadi','2 marta kamayadi','O‘zgarmaydi'],a:0},{q:'Qaysi gaz ideal gazga yaqin?',o:['Siyrak va issiq gaz','Zich va sovuq gaz','Suyuqlashgan gaz'],a:0},{q:'n = 3·10²⁵, Ēₖ = 6·10⁻²¹ J bo‘lsa, p qancha?',o:['1,2·10⁵ Pa','6·10⁴ Pa','1,8·10⁵ Pa'],a:0}]}
 ];
 
 /* ---------- Simulyatsiyalar ---------- */
+const f1=n=>(Math.round(n*100)/100).toString().replace('.',',');
 const SIMS={
 broun:{sl:[{k:'T',n:'Temperatura T',u:'K',min:250,max:500,st:10,v:300}],init(){this.m=[];for(let i=0;i<60;i++)this.m.push({x:Math.random()*W,y:Math.random()*H,vx:Math.random()*5-2.5,vy:Math.random()*5-2.5});this.b={x:W/2,y:H/2};this.tr=[]},
  draw(c,v){const k=Math.sqrt(v.T/300),b=this.b;c.fillStyle='#22d3ee';this.m.forEach(m=>{m.x+=m.vx*k;m.y+=m.vy*k;if(m.x<0||m.x>W)m.vx*=-1;if(m.y<0||m.y>H)m.vy*=-1;c.beginPath();c.arc(m.x,m.y,4,0,7);c.fill()});
@@ -89,39 +95,50 @@ holat:{sl:[{k:'s',n:'Isitish darajasi',u:'%',min:0,max:100,st:1,v:10}],init(){th
    c.fillStyle=s<34?'#38bdf8':s<68?'#a855f7':'#f59e0b';c.beginPath();c.arc(x,y,9,0,7);c.fill()});
   c.fillStyle='#fbbf24';c.font='bold 18px sans-serif';c.fillText(st,16,30)}}
 };
-let simRaf=null,simV={},simK=null;
+let simRaf=null,simV={};
 function stopSim(){if(simRaf)cancelAnimationFrame(simRaf);simRaf=null}
-function runSim(k){stopSim();simK=k;const S=SIMS[k];S.init();simV={};S.sl.forEach(s=>simV[s.k]=s.v);const cv=$('cv'),c=cv.getContext('2d');
+function runSim(k){stopSim();const S=SIMS[k];S.init();simV={};S.sl.forEach(s=>simV[s.k]=s.v);const c=$('cv').getContext('2d');
  (function f(){c.clearRect(0,0,W,H);S.draw(c,simV);simRaf=requestAnimationFrame(f)})()}
 function onSl(k,u,v){simV[k]=parseFloat(v);$('v-'+k).textContent=simV[k]+' '+u}
 
-/* ---------- Holat ---------- */
-let cur=0,qi=0,score=0;
+/* ---------- Ro‘yxat va mavzu sahifasi ---------- */
+let cur=0,qs=[],qi=0,sc=0,blits=false,tm=null,bt=60;
 const done=()=>{try{return JSON.parse(localStorage.getItem('fpro_mf_done'))||[]}catch(e){return[]}};
 const books=()=>parseInt(localStorage.getItem('fpro_books'))||0;
 function renderList(){const d=done();$('books').textContent=books()+' 📚';
  $('items').innerHTML=Object.keys(TITLES).map(k=>{const n=+k,t=TOPICS.find(x=>x.n===n);return`<button class="item ${t?'':'lock'}" onclick="${t?'openT('+n+')':'soon()'}"><span class="ic">${t?t.emoji:'🔒'}</span><span><b>${n}-mavzu${d.includes(n)?' ✅':''}</b><small>${TITLES[n]}${t?'':' · tez orada'}</small></span></button>`}).join('')}
 function soon(){alert('Bu mavzu tez orada qo‘shiladi.')}
-function showList(){stopSim();$('topic').classList.add('hide');$('list').classList.remove('hide');renderList();scrollTo(0,0)}
+function showList(){stopSim();clearInterval(tm);$('topic').classList.add('hide');$('list').classList.remove('hide');renderList();scrollTo(0,0)}
 function step(d){const ns=TOPICS.map(t=>t.n).sort((a,b)=>a-b),i=ns.indexOf(cur)+d;if(i>=0&&i<ns.length)openT(ns[i])}
-function openT(n){cur=n;qi=0;score=0;const t=TOPICS.find(x=>x.n===n);stopSim();$('list').classList.add('hide');$('topic').classList.remove('hide');$('tn').textContent=n+' / 76';
- let h=`<div class="hero"><div class="e">${t.emoji}</div><h2>${n}-mavzu. ${TITLES[n]}</h2><small>MOLEKULYAR FIZIKA</small></div>
- <div class="card imp"><h3>🌍 Amaliy ahamiyati</h3><p>${t.imp}</p></div>
- <div class="card"><h3>📖 Nazariya</h3>${t.txt.map(x=>'<p>'+x+'</p>').join('')}</div>
- <div class="card"><h3>📐 Asosiy formulalar</h3>${t.f.map(x=>`<div class="fm"><small>${x[0]}</small><div>${x[1]}</div><span>${x[2]}</span></div>`).join('')}</div>
- <div class="card"><h3>💡 Masala yechishda</h3><p>${t.tip}</p></div>`;
+function openT(n){cur=n;clearInterval(tm);stopSim();const t=TOPICS.find(x=>x.n===n),lec=t.lec||t.txt;$('list').classList.add('hide');$('topic').classList.remove('hide');$('tn').textContent=n+' / 76';
+ let h=`<div class="hero"><span class="tg">${n}-MAVZU · ${(t.tag||'MOLEKULYAR FIZIKA').toUpperCase()}</span><h2>${TITLES[n]}</h2>${t.hook?'<p>⚡ '+t.hook+'</p>':''}</div>`;
+ if(t.imp)h+=`<div class="card imp"><h3>🌍 Amaliy ahamiyati</h3><p>${t.imp}</p></div>`;
+ h+=`<div class="card"><h3>📖 Maruza</h3>${lec.map(x=>'<p>'+x+'</p>').join('')}</div>`;
+ if(t.key)h+=`<div class="card"><h3>🔑 Asosiy tushunchalar</h3><ul>${t.key.map(x=>'<li>'+x+'</li>').join('')}</ul></div>`;
+ h+=`<div class="card"><h3>📐 Formulalar</h3>${t.f.map(x=>`<div class="fm"><small>${x[0]}</small><div>${x[1]}</div><span>${x[2]}</span></div>`).join('')}</div>`;
+ if(t.ex)h+=`<div class="card ex"><h3>💡 Masala namunasi</h3><p><b>${t.ex[0]}</b></p><p>${t.ex[1]}</p></div>`;else if(t.tip)h+=`<div class="card ex"><h3>💡 Masala yechishda</h3><p>${t.tip}</p></div>`;
  if(t.sim){const S=SIMS[t.sim];h+=`<div class="card"><h3>🧪 Simulyatsiya</h3><canvas id="cv" width="700" height="420"></canvas><div class="sl">${S.sl.map(s=>`<label>${s.n}<b id="v-${s.k}">${s.v} ${s.u}</b></label><input type="range" min="${s.min}" max="${s.max}" step="${s.st}" value="${s.v}" oninput="onSl('${s.k}','${s.u}',this.value)">`).join('')}</div></div>`}
  if(t.pres)h+=`<a class="btn" style="display:block;text-align:center;margin-bottom:12px" href="${t.pres}" target="_blank">🎞 Taqdimotni ochish</a>`;
- h+=`<div class="card" id="quiz"></div>`;$('tbody').innerHTML=h;scrollTo(0,0);if(t.sim)runSim(t.sim);renderQ()}
-function renderQ(){const t=TOPICS.find(x=>x.n===cur),q=t.qs[qi],box=$('quiz');
- if(!q){let m='';const d=done();if(score===t.qs.length&&!d.includes(cur)){d.push(cur);localStorage.setItem('fpro_mf_done',JSON.stringify(d));localStorage.setItem('fpro_books',books()+3);m=' <b>+3 📚</b>'}
-  box.innerHTML=`<h3>📝 Mini-test natijasi</h3><p>${score} / ${t.qs.length} to‘g‘ri.${m}</p><button class="go" onclick="qi=0;score=0;renderQ()">🔄 Qayta ishlash</button>`;return}
- box.innerHTML=`<h3>📝 Mini-test · ${qi+1}/${t.qs.length}</h3><p>${q.q}</p>`+q.o.map((o,i)=>`<button class="opt" onclick="ans(${i})">${'ABC'[i]}. ${o}</button>`).join('')}
-function ans(i){const t=TOPICS.find(x=>x.n===cur),q=t.qs[qi],bs=document.querySelectorAll('#quiz .opt');if(bs[0].disabled)return;
- bs.forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('ok');else if(k===i)b.classList.add('no')});if(i===q.a)score++;
- setTimeout(()=>{qi++;renderQ()},1100)}
+ h+=`<div class="card" id="quiz"><h3>📝 Mavzu testi</h3><p>${t.qs.length} ta savol. 80% va undan yuqori natija uchun +5 📚.</p><button class="go" onclick="startQ(false)">Testni boshlash</button><button class="go alt" onclick="startQ(true)">⚡ Blits (60 soniya)</button></div>`;
+ $('tbody').innerHTML=h;scrollTo(0,0);if(t.sim)runSim(t.sim)}
+
+/* ---------- Test va blits ---------- */
+function startQ(b){clearInterval(tm);blits=b;const t=TOPICS.find(x=>x.n===cur);qs=[...t.qs].sort(()=>Math.random()-.5);qi=0;sc=0;
+ if(b){bt=60;tm=setInterval(()=>{bt--;const e=$('bt');if(e)e.textContent=bt+' s';if(bt<=0){clearInterval(tm);endQ()}},1000)}
+ renderQ()}
+function renderQ(){const box=$('quiz');if(!blits&&qi>=qs.length){endQ();return}if(blits&&qi>=qs.length){qs=[...qs].sort(()=>Math.random()-.5);qi=0}
+ const q=qs[qi],tot=qs.length;
+ box.innerHTML=`<h3>${blits?'⚡ Blits · <span id="bt">'+bt+' s</span> · to‘g‘ri: '+sc:'📝 Savol '+(qi+1)+' / '+tot}</h3>${blits?'':'<div class="bar"><i style="width:'+(qi/tot*100)+'%"></i></div>'}<p><b>${q.q}</b></p>`+q.o.map((o,i)=>`<button class="opt" onclick="ans(${i})">${'ABC'[i]}. ${o}</button>`).join('')}
+function ans(i){const q=qs[qi],bs=document.querySelectorAll('#quiz .opt');if(bs[0].disabled)return;
+ bs.forEach((b,k)=>{b.disabled=true;if(k===q.a)b.classList.add('ok');else if(k===i)b.classList.add('no')});if(i===q.a)sc++;
+ if(blits){setTimeout(()=>{qi++;if(bt>0)renderQ()},350);return}
+ const e=q.e?`<div class="exp">💡 ${q.e}</div>`:'';$('quiz').insertAdjacentHTML('beforeend',e+`<button class="go" onclick="qi++;renderQ()">${qi+1<qs.length?'Keyingi savol →':'Natijani ko‘rish'}</button>`)}
+function endQ(){clearInterval(tm);const box=$('quiz');
+ if(blits){box.innerHTML=`<h3>⚡ Blits yakunlandi</h3><p>60 soniyada <b>${sc}</b> ta to‘g‘ri javob berdingiz.</p><button class="go alt" onclick="startQ(true)">🔄 Yana urinish</button><button class="go" onclick="startQ(false)">📝 Testni ishlash</button>`;return}
+ const pct=Math.round(sc/qs.length*100);let m='';const d=done();
+ if(pct>=80&&!d.includes(cur)){d.push(cur);localStorage.setItem('fpro_mf_done',JSON.stringify(d));localStorage.setItem('fpro_books',books()+5);m=' <b>+5 📚</b>'}
+ box.innerHTML=`<h3>🏆 Test natijasi</h3><p>${sc} / ${qs.length} to‘g‘ri (${pct}%).${m}</p><p>${pct>=80?'Ajoyib!':'Maruzani qayta o‘qib, yana urinib ko‘ring.'}</p><button class="go" onclick="startQ(false)">🔄 Qayta ishlash</button><button class="go alt" onclick="startQ(true)">⚡ Blits (60 soniya)</button>`}
 renderList();
 </script>
 </body>
 </html>
-<script src="mf2.js"></script>
